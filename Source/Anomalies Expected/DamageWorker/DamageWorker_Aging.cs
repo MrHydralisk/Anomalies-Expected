@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
+using static HarmonyLib.Code;
+using Verse.Noise;
 
 namespace AnomaliesExpected
 {
@@ -39,10 +41,15 @@ namespace AnomaliesExpected
                 {
                     if (thing is Plant plant)
                     {
-                        float daysAged = ticksAged / 60000f;
-                        float growDays = plant.def.plant.growDays;
-                        plant.Age += (int)ticksAged;
-                        plant.Growth = Mathf.Min(growDays, daysAged) / growDays;
+                        int TicksAged = (int)ticksAged;
+                        float oldGrowth = plant.Growth;
+                        bool isMature = plant.LifeStage == PlantLifeStage.Mature;
+                        plant.Age += TicksAged;
+                        plant.Growth += TicksAged * plant.GrowthPerTick;
+                        if (((!isMature && plant.LifeStage == PlantLifeStage.Mature) || (int)(oldGrowth * 10f) != (int)(plant.Growth * 10f)) && plant.CurrentlyCultivated())
+                        {
+                            plant.Map.mapDrawer.MapMeshDirty(plant.Position, MapMeshFlagDefOf.Things);
+                        }
                     }
                     dinfo.SetAmount(thing.MaxHitPoints * (dinfo.Amount / 100));
                 }

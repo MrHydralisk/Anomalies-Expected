@@ -54,6 +54,7 @@
 	
 	<ItemGroup>
 		<Publicize Include="Assembly-CSharp" MemberPattern="^Verse\.AI\.(MentalBreaker\.(GetBreaksForIntensity|ChooseAnomalyBreak)|Group\.PsychicRitualToil_InvokeHorax\.(invokerPositions|targetPositions|chanterPositions|defenderPositions))"/>
+    <Publicize Include="Assembly-CSharp" MemberPattern="^RimWorld\.Plant\.(GrowthPerTick|CurrentlyCultivated)" />
 		<Publicize Include="Assembly-CSharp:RimWorld.PsychicRitualDef_InvocationCircle+RitualQualityOffsetCount"/>
 	</ItemGroup>
 
