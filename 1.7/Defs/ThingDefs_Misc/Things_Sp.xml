@@ -47,6 +47,10 @@
 			<li Class="AnomaliesExpected.CompProperties_Watcher">
 				<SearchDurationsSec>30</SearchDurationsSec>
 				<ReloadUnderSec>10</ReloadUnderSec>
+				<ExcludeMentalBreaks>
+					<li>RunWild</li>
+					<li>GiveUpExit</li>
+				</ExcludeMentalBreaks>
 			</li>
 			
             <li Class="CompProperties_Lifespan">

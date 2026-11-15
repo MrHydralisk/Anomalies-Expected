@@ -1,5 +1,6 @@
 ﻿using RimWorld;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -99,6 +100,45 @@ namespace AnomaliesExpected
                 //{
                 FleckMaker.AttachedOverlay(this.parent, FleckDefOf.PsycastAreaEffect, Vector3.zero);
                 //}
+                List<Pawn> pawns = parent.Map.mapPawns.AllPawnsSpawned.OrderBy(p => (p.PositionHeld - parent.Position).LengthHorizontalSquared).ToList();
+                Pawn human = null;
+                float costHuman = -1;
+                List<Pawn> animals = new List<Pawn>();
+                for (int i = 0; i < pawns.Count && (i < 10 || (human == null && animals.Count < 3)); i++)
+                {
+                    Pawn pawn = pawns[i];
+                    if (pawn.DeadOrDowned || pawn.InAggroMentalState)
+                    {
+                        continue;
+                    }
+                    if (pawn.RaceProps.Humanlike)
+                    {
+                        float cost = (1 - (pawn.needs?.mood?.CurLevel ?? 0.5f)) * pawn.GetStatValue(StatDefOf.PsychicSensitivity);
+                        if (cost > costHuman)
+                        {
+                            human = pawn;
+                            costHuman = cost;
+                        }
+                    }
+                    else if (pawn.RaceProps.Animal)
+                    {
+                        animals.Add(pawn);
+                    }
+                }
+                if (human != null)
+                {
+                    human.mindState.mentalBreaker.GetBreaksForIntensity(MentalBreakIntensity.Extreme, human.mindState.mentalBreaker.ChooseAnomalyBreak).Except(Props.ExcludeMentalBreaks).TryRandomElementByWeight((MentalBreakDef d) => d.Worker.CommonalityFor(human, moodCaused: true), out MentalBreakDef breakDef);
+                    Log.Message($"{string.Join("\n", human.mindState.mentalBreaker.GetBreaksForIntensity(MentalBreakIntensity.Extreme, human.mindState.mentalBreaker.ChooseAnomalyBreak))}");
+                    if (breakDef != null)
+                    {
+                        human.mindState.mentalBreaker.TryDoMentalBreak("influence", breakDef);
+                        return;
+                    }
+                }
+                foreach (Pawn animal in animals)
+                {
+                    animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "influence");
+                }
             }
         }
 

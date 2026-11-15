@@ -1,4 +1,5 @@
-﻿using Verse;
+﻿using System.Collections.Generic;
+using Verse;
 
 namespace AnomaliesExpected
 {
@@ -8,6 +9,7 @@ namespace AnomaliesExpected
         public SoundDef soundWorking;
         public int SearchDurationsSec = 30;
         public int ReloadUnderSec = 10;
+        public List<MentalBreakDef> ExcludeMentalBreaks = new List<MentalBreakDef>();
 
         public CompProperties_Watcher()
         {
