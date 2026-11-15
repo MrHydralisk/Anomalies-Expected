@@ -18,6 +18,10 @@ namespace AnomaliesExpected
         public float observedDuration = 0;
         public WatcherState state;
 
+        public GraphicData graphicIris => parent.Graphic.data.attachments[0];
+
+        public GraphicData graphicSclera => parent.Graphic.data.attachments[1];
+
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
@@ -60,11 +64,6 @@ namespace AnomaliesExpected
                             }
                             break;
                         }
-                    case WatcherState.Activating:
-                        {
-                            //parent.DrawColor = Color.red; //eyeveins
-                            break;
-                        }
                     case WatcherState.Recharging:
                         {
                             if (isVisible)
@@ -75,7 +74,7 @@ namespace AnomaliesExpected
                             {
                                 observedDuration = Mathf.Max(observedDuration - 0.25f, 0);
                             }
-                            if (observedDuration <= Props.SearchDurationsSec / 2)
+                            if (observedDuration <= Props.ReloadUnderSec)
                             {
                                 state = WatcherState.Searching;
                             }
@@ -84,6 +83,18 @@ namespace AnomaliesExpected
                 }
                 parent.overrideGraphicIndex = Mathf.Clamp(Mathf.FloorToInt((observedDuration / Props.SearchDurationsSec) * subGraphicsMaxIndex), 0, subGraphicsMaxIndex - 1);
                 Log.Message($"isVisible {isVisible} {Find.TickManager.TicksGame}: {observedDuration} {parent.overrideGraphicIndex}");
+            }
+            if (isVisible)
+            {
+                Vector3 drawPos = parent.DrawPos;
+                Rot4 rot = parent.Rotation;
+                Vector3 scleraPos = drawPos + new Vector3(0, -0.03f, 0);
+                (graphicSclera.Graphic as Graphic_Indexed).SubGraphicAtIndex(state == WatcherState.Activating ? 1 : 0).Draw(scleraPos, rot, parent);
+                Vector3 mousePos = Input.mousePosition;
+                Vector3 eyePos = Find.Camera.WorldToScreenPoint(drawPos);
+                Vector2 irisOffset = Vector2.ClampMagnitude(new Vector2((mousePos.x - eyePos.x) / Screen.width, (mousePos.y - eyePos.y) / Screen.height), 1);
+                Vector3 irisPos = drawPos + new Vector3(irisOffset.x, -0.015f, irisOffset.y);
+                graphicIris.Graphic.Draw(irisPos, rot, parent);
             }
         }
 
