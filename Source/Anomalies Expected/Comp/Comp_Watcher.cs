@@ -1,0 +1,116 @@
+﻿using RimWorld;
+using System.Collections.Generic;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+
+namespace AnomaliesExpected
+{
+    public class Comp_Watcher : ThingComp
+    {
+        public CompProperties_Watcher Props => (CompProperties_Watcher)props;
+        private int subGraphicsMaxIndex;
+        private CellRect eyeRect;
+        private float visableCheckTimer = 0f;
+        private const float VisableCheckInterval = 0.333f;
+        public bool isVisible;
+        public float observedDuration = 0;
+        public WatcherState state;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            eyeRect = parent.OccupiedRect();
+            subGraphicsMaxIndex = (parent.Graphic as Graphic_Indexed).SubGraphicsCount - 1;
+            Log.Message($"Watcher spawned {subGraphicsMaxIndex}");
+            parent.overrideGraphicIndex = 0;
+            state = WatcherState.Searching;
+        }
+
+        public override bool DontDrawParent()
+        {
+            return !isVisible;
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            float dt = Time.unscaledDeltaTime;
+            visableCheckTimer += dt;
+            if (visableCheckTimer >= VisableCheckInterval)
+            {
+                visableCheckTimer = 0;//-= VisableCheckInterval;
+                isVisible = eyeRect.Overlaps(Find.CameraDriver.CurrentViewRect);
+                switch (state)
+                {
+                    case WatcherState.Searching:
+                        {
+                            if (isVisible)
+                            {
+                                observedDuration = Mathf.Min(observedDuration + 1, Props.SearchDurationsSec);
+                                if (observedDuration >= Props.SearchDurationsSec)
+                                {
+                                    state = WatcherState.Activating;
+                                }
+                            }
+                            else
+                            {
+                                observedDuration = Mathf.Max(observedDuration - 0.25f, 0);
+                            }
+                            break;
+                        }
+                    case WatcherState.Activating:
+                        {
+                            parent.DrawColor = Color.red; //eyeveins
+                            break;
+                        }
+                    case WatcherState.Recharging:
+                        {
+                            if (isVisible)
+                            {
+                                observedDuration = Mathf.Max(observedDuration - 1, 0);
+                            }
+                            else
+                            {
+                                observedDuration = Mathf.Max(observedDuration - 0.25f, 0);
+                            }
+                            if (observedDuration <= Props.SearchDurationsSec / 2)
+                            {
+                                state = WatcherState.Searching;
+                            }
+                            break;
+                        }
+                }
+                parent.overrideGraphicIndex = Mathf.Clamp(Mathf.FloorToInt(observedDuration / subGraphicsMaxIndex), 0, subGraphicsMaxIndex);
+                Log.Message($"isVisible {isVisible} {Find.TickManager.TicksGame}: {observedDuration} {parent.overrideGraphicIndex}");
+            }
+        }
+
+        public override void CompTick()
+        {
+            if (state == WatcherState.Activating)
+            {
+                state = WatcherState.Recharging;
+                //if (!Props.soundActivate.NullOrUndefined())
+                //{
+                SoundDefOf.FlickSwitch.PlayOneShot(SoundInfo.InMap(parent));
+                //}
+                //if (Props.fleckOnUsed != null)
+                //{
+                FleckMaker.AttachedOverlay(this.parent, FleckDefOf.PsycastAreaEffect, Vector3.zero);
+                //}
+            }
+        }
+
+        //public override void PostExposeData()
+        //{
+        //    base.PostExposeData();
+        //    Scribe_Values.Look(ref startTick, "startTick", 0);
+        //    Scribe_Values.Look(ref totalDuration, "totalDuration", 0);
+        //    Scribe_Values.Look(ref fadeOutDuration, "fadeOutDuration", 0);
+        //    Scribe_Values.Look(ref damageMult, "damageMult", 1);
+        //    Scribe_References.Look(ref instigator, "instigator");
+        //    Scribe_Defs.Look(ref weaponDef, "weaponDef");
+        //}
+    }
+}
