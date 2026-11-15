@@ -7,6 +7,7 @@ namespace AnomaliesExpected
         public int TickPerSpawn;
         public SoundDef soundWorking;
         public int SearchDurationsSec = 30;
+        public int ReloadUnderSec = 10;
 
         public CompProperties_Watcher()
         {

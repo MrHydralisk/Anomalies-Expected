@@ -12,13 +12,14 @@
 		<!-- <tickerType>Normal</tickerType> -->
 		<!-- <rotatable>false</rotatable> -->
 		<graphicData>
-      <texPath>Things/Building/Art/SculptureSmall</texPath>
+      <texPath>Things/Item/Special/AE_Watcher</texPath>
             <graphicClass>Graphic_Indexed</graphicClass>
-			<drawSize>5</drawSize>
+			<drawSize>(6,6)</drawSize>
         </graphicData>
 		<size>(5,5)</size>
 		<altitudeLayer>MetaOverlays</altitudeLayer>
-		<selectable>false</selectable>
+		<selectable>true</selectable>
+		<!-- <selectable>false</selectable> -->
 		<useHitPoints>false</useHitPoints>
 		<drawOffscreen>true</drawOffscreen>
 		<tickerType>Normal</tickerType>
@@ -44,6 +45,8 @@
 		<!-- <allowedArchonexusCount>1</allowedArchonexusCount> -->
 		<comps>
 			<li Class="AnomaliesExpected.CompProperties_Watcher">
+				<SearchDurationsSec>30</SearchDurationsSec>
+				<ReloadUnderSec>10</ReloadUnderSec>
 			</li>
 			
             <li Class="CompProperties_Lifespan">

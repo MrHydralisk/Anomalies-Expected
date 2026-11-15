@@ -21,7 +21,7 @@ namespace AnomaliesExpected
         {
             base.PostSpawnSetup(respawningAfterLoad);
             eyeRect = parent.OccupiedRect();
-            subGraphicsMaxIndex = (parent.Graphic as Graphic_Indexed).SubGraphicsCount - 1;
+            subGraphicsMaxIndex = (parent.Graphic as Graphic_Indexed).SubGraphicsCount;
             Log.Message($"Watcher spawned {subGraphicsMaxIndex}");
             parent.overrideGraphicIndex = 0;
             state = WatcherState.Searching;
@@ -61,7 +61,7 @@ namespace AnomaliesExpected
                         }
                     case WatcherState.Activating:
                         {
-                            parent.DrawColor = Color.red; //eyeveins
+                            //parent.DrawColor = Color.red; //eyeveins
                             break;
                         }
                     case WatcherState.Recharging:
@@ -81,7 +81,7 @@ namespace AnomaliesExpected
                             break;
                         }
                 }
-                parent.overrideGraphicIndex = Mathf.Clamp(Mathf.FloorToInt(observedDuration / subGraphicsMaxIndex), 0, subGraphicsMaxIndex);
+                parent.overrideGraphicIndex = Mathf.Clamp(Mathf.FloorToInt((observedDuration / Props.SearchDurationsSec) * subGraphicsMaxIndex), 0, subGraphicsMaxIndex - 1);
                 Log.Message($"isVisible {isVisible} {Find.TickManager.TicksGame}: {observedDuration} {parent.overrideGraphicIndex}");
             }
         }
