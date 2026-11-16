@@ -12,16 +12,19 @@
 			<texPath>Things/Item/Special/AE_Watcher/AE_Watcher_Eyelid</texPath>
 			<graphicClass>Graphic_Indexed</graphicClass>
 			<drawSize>(6,6)</drawSize>
+			<drawOffset>(0, 0.03, 0)</drawOffset>
 			<attachments>
 				<li>
 					<texPath>Things/Item/Special/AE_Watcher/AE_Watcher_Iris</texPath>
 					<graphicClass>Graphic_Single</graphicClass>
 					<drawSize>(1, 1)</drawSize>
+			<drawOffset>(0, 0.03, 0)</drawOffset>
 				</li>
 				<li>
 					<texPath>Things/Item/Special/AE_Watcher/AE_Watcher_Sclera</texPath>
 					<graphicClass>Graphic_Indexed</graphicClass>
 					<drawSize>(6, 6)</drawSize>
+			<drawOffset>(0, 0.03, 0)</drawOffset>
 				</li>
 			</attachments>
 		</graphicData>
@@ -42,6 +45,7 @@
 					<li>GiveUpExit</li>
 					<li MayRequire="Ludeon.RimWorld.Ideology">IdeoChange</li>
 				</ExcludeMentalBreaks>
+				<MoteMaintenance>Mote_AEWatcherDistortion</MoteMaintenance>
 			</li>
 			
 			<li Class="CompProperties_Lifespan">

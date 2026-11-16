@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<EntityCodexEntryDef>
+		<defName>AE_EntityCodexEntry_Watcher</defName>
+		<label>watcher</label>
+		<category>Advanced</category>
+		<uiIconPath>UI/CodexEntries/AE_Watcher</uiIconPath>
+		<useDescriptionFrom>AE_Watcher</useDescriptionFrom>
+		<linkedIncidents>
+			<li>AE_IncidentDef_WatcherCondition</li>
+		</linkedIncidents>
+		<provocationIncidents>
+			<li>AE_IncidentDef_WatcherCondition</li>
+		</provocationIncidents>
+		<discoveredResearchProjects>
+			<li>AECallWatcher</li>
+		</discoveredResearchProjects>
+		<orderInCategory>1300</orderInCategory>
+		<modExtensions>
+			<li Class="AnomaliesExpected.EntityCodexEntryDefExtension">
+				<groupName>Khovala</groupName>
+			</li>
+		</modExtensions>
+	</EntityCodexEntryDef>
+
+</Defs>

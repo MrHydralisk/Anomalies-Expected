@@ -1,0 +1,114 @@
+﻿using RimWorld;
+using RimWorld.Planet;
+using System.Collections.Generic;
+using System.Linq;
+using Verse;
+using Waylith.Math;
+
+namespace AnomaliesExpected
+{
+    public class GameCondition_Watcher : GameCondition_ForceWeather
+    {
+        private IntRange TicksPerSpawn = new IntRange(10000,20000);
+        private const int TicksPerScan = 30;
+        private const int GridSectorSize = 5;
+
+        private Dictionary<IntVec2, int> cameraHeatmap = new Dictionary<IntVec2, int>();
+        private int ticksTillSpawn;
+
+        public override void Init()
+        {
+            if (!ModLister.AnomalyInstalled)
+            {
+                End();
+            }
+            else
+            {
+                base.Init();
+                ticksTillSpawn = TicksPerSpawn.RandomInRange;
+                cameraHeatmap.Clear();
+            }
+        }
+
+        public override void GameConditionTick()
+        {
+            base.GameConditionTick();
+            if (SingleMap == null)
+            {
+                return;
+            }
+            if (Find.TickManager.TicksGame % TicksPerScan == 0 && Find.CurrentMap == SingleMap && WorldRendererUtility.DrawingMap)
+            {
+                Scan(SingleMap);
+            }
+            ticksTillSpawn--;
+            if (ticksTillSpawn <= 0)
+            {
+                SpawnWatcher(SingleMap);
+                cameraHeatmap.Clear();
+                ticksTillSpawn = TicksPerSpawn.RandomInRange;
+            }
+        }
+
+        public void Scan(Map map)
+        {
+
+            CellRect viewRect = Find.CameraDriver.CurrentViewRect;
+            viewRect.ClipInsideMap(map);
+            if (viewRect.Width > 0 && viewRect.Height > 0 && viewRect.Area <= 16000)
+            {
+                int startX = (viewRect.minX / GridSectorSize) * GridSectorSize;
+                int startZ = (viewRect.minZ / GridSectorSize) * GridSectorSize;
+
+                for (int x = startX; x <= viewRect.maxX; x += GridSectorSize)
+                {
+                    for (int z = startZ; z <= viewRect.maxZ; z += GridSectorSize)
+                    {
+                        IntVec2 sectorCenter = new IntVec2(x + 2, z + 2);
+                        if (!sectorCenter.ToIntVec3.InBounds(map))
+                        {
+                            continue;
+                        }
+                        if (cameraHeatmap.TryGetValue(sectorCenter, out int count))
+                        {
+                            cameraHeatmap[sectorCenter] = count + 1;
+                        }
+                        else
+                        {
+                            cameraHeatmap[sectorCenter] = 1;
+                        }
+                    }
+                }
+            }
+        }
+
+        private void SpawnWatcher(Map map)
+        {
+            IntVec3 targetCell;
+            if (cameraHeatmap.Count > 0)
+            {
+                int maxCount = cameraHeatmap.Values.Max();
+                targetCell = cameraHeatmap.Where(kvp => kvp.Value == maxCount).RandomElement().Key.ToIntVec3;
+            }
+            else
+            {
+                targetCell = CellFinder.RandomNotEdgeCell(15, map);
+            }
+            targetCell.x = Mathf.Clamp(targetCell.x, 6, map.Size.x - 7);
+            targetCell.z = Mathf.Clamp(targetCell.z, 6, map.Size.z - 7);
+            Thing watcher = ThingMaker.MakeThing(ThingDefOfLocal.AE_Watcher);
+            GenSpawn.Spawn(watcher, targetCell, map);
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref ticksTillSpawn, "ticksTillSpawn", TicksPerSpawn.min);
+            Scribe_Collections.Look(ref cameraHeatmap, "cameraHeatmap", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && cameraHeatmap == null)
+            {
+                cameraHeatmap = new Dictionary<IntVec2, int>();
+            }
+        }
+    }
+}

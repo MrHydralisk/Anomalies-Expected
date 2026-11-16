@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+	<IncidentDef>
+		<defName>AE_IncidentDef_WatcherCondition</defName>
+		<label>watcher</label>
+		<category>ThreatBig</category>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>AnomaliesExpected.IncidentWorker_MakeGameCondition</workerClass>
+		<gameCondition>AE_Watcher</gameCondition>
+		<letterLabel>Being watched</letterLabel>
+		<letterText>Your colonist noticed some object falling from the sky nearby. At close inspection it seems like a pile of white marble ashlars. Their beautiful design is captivating, yet there is an odd feeling coming from them.</letterText>
+		<letterDef>ThreatBig</letterDef>
+		<earliestDay>30</earliestDay>
+		<baseChance>0.5</baseChance>
+		<minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+		<minRefireDays>30</minRefireDays>
+		<durationDays>1~3</durationDays><!-- 8~36 hours -->
+		<modExtensions>
+			<li Class="AnomaliesExpected.IncidentDefExtension">
+				<ChanceFactorPowPerOtherBuildings>
+					<AE_BrokenStatuePile>
+						<chance>2</chance>
+					</AE_BrokenStatuePile>
+				</ChanceFactorPowPerOtherBuildings>
+			</li>
+		</modExtensions>
+	</IncidentDef>
+
+</Defs>

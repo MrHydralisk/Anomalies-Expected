@@ -29,5 +29,6 @@ namespace AnomaliesExpected
         [MayRequireAnomaly]
         public static ThingDef AE_AtmosphericController;
         public static ThingDef AE_Speedometer;
+        public static ThingDef AE_Watcher;
     }
 }
