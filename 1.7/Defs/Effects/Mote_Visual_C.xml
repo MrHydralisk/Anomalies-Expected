@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef ParentName="MoteGlowDistorted">
+		<defName>Mote_AEWatcherDistortion</defName>
+		<thingClass>MoteAttached</thingClass>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<drawOffscreen>true</drawOffscreen>
+		<mote>
+			<fadeInTime>0.5</fadeInTime>
+			<fadeOutTime>0.5</fadeOutTime>
+			<solidTime>6</solidTime>
+			<needsMaintenance>True</needsMaintenance>
+		</mote>
+		<graphicData>
+			<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+			<shaderType>MoteLargeDistortionWave</shaderType>
+			<texPath>Things/Mote/HateChantRing</texPath>
+			<shaderParameters>
+				<_pulseSpeed>50</_pulseSpeed>
+				<_DistortionTex>/Things/Mote/HateChantRing</_DistortionTex>
+				<_NoiseTex>/Things/Mote/PsycastNoise</_NoiseTex>
+				<_distortionIntensity>0.04</_distortionIntensity>
+				<_brightnessMultiplier>1.12</_brightnessMultiplier>
+				<_noiseIntensity>10</_noiseIntensity>
+				<_ageToNoiseRatio>0.25</_ageToNoiseRatio>
+			</shaderParameters>
+			<drawSize>(9, 9)</drawSize>
+		</graphicData>
+	</ThingDef>
+  
+</Defs>

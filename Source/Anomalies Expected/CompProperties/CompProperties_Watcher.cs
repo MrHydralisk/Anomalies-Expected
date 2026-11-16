@@ -10,6 +10,7 @@ namespace AnomaliesExpected
         public int SearchDurationsSec = 30;
         public int ReloadUnderSec = 10;
         public List<MentalBreakDef> ExcludeMentalBreaks = new List<MentalBreakDef>();
+        public ThingDef MoteMaintenance;
 
         public CompProperties_Watcher()
         {

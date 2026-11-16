@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using RimWorld.Planet;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace AnomaliesExpected
         public bool isVisible;
         public float observedDuration = 0;
         public WatcherState state;
+        private Mote distortionMote;
 
         public GraphicData graphicIris => parent.Graphic.data.attachments[0];
 
@@ -32,6 +34,16 @@ namespace AnomaliesExpected
             state = WatcherState.Searching;
         }
 
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            base.PostDeSpawn(map, mode);
+            if (distortionMote != null && !distortionMote.Destroyed)
+            {
+                distortionMote.Destroy();
+                distortionMote = null;
+            }
+        }
+
         public override bool DontDrawParent()
         {
             return !isVisible;
@@ -42,10 +54,10 @@ namespace AnomaliesExpected
             base.PostDraw();
             float dt = Time.unscaledDeltaTime;
             visableCheckTimer += dt;
-            if (visableCheckTimer >= VisableCheckInterval)
+            if (visableCheckTimer >= VisableCheckInterval && !Find.WindowStack.WindowsForcePause)
             {
-                visableCheckTimer = 0;//-= VisableCheckInterval;
-                isVisible = eyeRect.Overlaps(Find.CameraDriver.CurrentViewRect);
+                visableCheckTimer = 0;
+                isVisible = Find.CurrentMap == parent.Map && WorldRendererUtility.DrawingMap && eyeRect.Overlaps(Find.CameraDriver.CurrentViewRect);
                 switch (state)
                 {
                     case WatcherState.Searching:
@@ -100,6 +112,16 @@ namespace AnomaliesExpected
 
         public override void CompTick()
         {
+            if (distortionMote == null || distortionMote.Destroyed)
+            {
+                distortionMote = MoteMaker.MakeAttachedOverlay(parent, Props.MoteMaintenance,Vector3.zero);
+            }
+            distortionMote?.Maintain();
+            if (distortionMote != null)
+            {
+                float chargePct = Mathf.Clamp01(observedDuration / Props.SearchDurationsSec);
+                distortionMote.Scale = Mathf.Lerp(1.0f, 1.45f, chargePct);
+            }
             if (state == WatcherState.Activating)
             {
                 state = WatcherState.Recharging;
@@ -111,6 +133,12 @@ namespace AnomaliesExpected
                 //{
                 FleckMaker.AttachedOverlay(this.parent, FleckDefOf.PsycastAreaEffect, Vector3.zero);
                 //}
+                Messages.Message("MessageAnimalInsanityPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);
+                SoundDefOf.PsychicPulseGlobal.PlayOneShotOnCamera(parent.Map);
+                if (parent.Map == Find.CurrentMap)
+                {
+                    Find.CameraDriver.shaker.DoShake(2f);
+                }
                 List<Pawn> pawns = parent.Map.mapPawns.AllPawnsSpawned.OrderBy(p => (p.PositionHeld - parent.Position).LengthHorizontalSquared).ToList();
                 Pawn human = null;
                 float costHuman = -1;

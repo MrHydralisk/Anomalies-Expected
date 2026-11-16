@@ -1,16 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-	<ThingDef ParentName="BuildingBase">
+	<ThingDef>
 		<defName>AE_Watcher</defName>
 		<label>watcher</label>
 		<description>A round big cake on a red plate. It covered in white frosting and garnished with colorful toppings.\n\nIt looks appetizing.</description>
 		<thingClass>AnomaliesExpected.ThingWithComps_AE</thingClass>
-		<!-- <category>Item</category> -->
-		<!-- <genericMarketSellable>false</genericMarketSellable> -->
 		<drawerType>RealtimeOnly</drawerType>
-		<!-- <tickerType>Normal</tickerType> -->
-		<!-- <rotatable>false</rotatable> -->
+		<category>Ethereal</category>
 		<graphicData>
 			<texPath>Things/Item/Special/AE_Watcher/AE_Watcher_Eyelid</texPath>
 			<graphicClass>Graphic_Indexed</graphicClass>
@@ -30,31 +27,12 @@
 		</graphicData>
 		<size>(5,5)</size>
 		<altitudeLayer>MetaOverlays</altitudeLayer>
-		<selectable>true</selectable>
-		<!-- <selectable>false</selectable> -->
+		<selectable>false</selectable>
 		<useHitPoints>false</useHitPoints>
 		<drawOffscreen>true</drawOffscreen>
 		<tickerType>Normal</tickerType>
-		<!-- <healthAffectsPrice>false</healthAffectsPrice> -->
-		<!-- <alwaysHaulable>true</alwaysHaulable> -->
-		<!-- <drawGUIOverlay>true</drawGUIOverlay> -->
-		<!-- <pathCost>14</pathCost> -->
-		<!-- <graphicData> -->
-		<!-- <texPath>Things/Item/Consumable/AE_BirthdayCake</texPath> -->
-		<!-- <graphicClass>Graphic_Single</graphicClass> -->
-		<!-- <drawSize>(0.75,0.75)</drawSize> -->
-		<!-- </graphicData> -->
-		<!-- <statBases> -->
-		<!-- <Mass>2</Mass> -->
-		<!-- <Beauty>20</Beauty> -->
-		<!-- <Flammability>0</Flammability> -->
-		<!-- <MarketValue>260</MarketValue> -->
-		<!-- </statBases> -->
-		<!-- <thingCategories> -->
-		<!-- <li>ItemsAnomalies</li> -->
-		<!-- </thingCategories> -->
-		<!-- <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered> -->
-		<!-- <allowedArchonexusCount>1</allowedArchonexusCount> -->
+		<clearBuildingArea>false</clearBuildingArea>
+		<destroyable>false</destroyable>
 		<comps>
 			<li Class="AnomaliesExpected.CompProperties_Watcher">
 				<SearchDurationsSec>30</SearchDurationsSec>
