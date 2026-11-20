@@ -3,7 +3,7 @@
   
 	<IncidentDef>
 		<defName>AE_IncidentDef_WatcherCondition</defName>
-		<label>watcher</label>
+		<label>watcher's gaze</label>
 		<category>ThreatBig</category>
 		<targetTags>
 			<li>Map_PlayerHome</li>

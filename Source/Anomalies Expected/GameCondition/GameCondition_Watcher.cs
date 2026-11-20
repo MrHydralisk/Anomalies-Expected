@@ -9,7 +9,7 @@ namespace AnomaliesExpected
 {
     public class GameCondition_Watcher : GameCondition_ForceWeather
     {
-        private IntRange TicksPerSpawn = new IntRange(10000,20000);
+        private IntRange TicksPerSpawn = new IntRange(10000, 20000);
         private const int TicksPerScan = 30;
         private const int GridSectorSize = 5;
 
@@ -25,7 +25,7 @@ namespace AnomaliesExpected
             else
             {
                 base.Init();
-                ticksTillSpawn = TicksPerSpawn.RandomInRange;
+                ticksTillSpawn = new IntRange(2500, 5000).RandomInRange;
                 cameraHeatmap.Clear();
             }
         }
@@ -59,7 +59,6 @@ namespace AnomaliesExpected
             {
                 int startX = (viewRect.minX / GridSectorSize) * GridSectorSize;
                 int startZ = (viewRect.minZ / GridSectorSize) * GridSectorSize;
-
                 for (int x = startX; x <= viewRect.maxX; x += GridSectorSize)
                 {
                     for (int z = startZ; z <= viewRect.maxZ; z += GridSectorSize)
@@ -98,6 +97,19 @@ namespace AnomaliesExpected
             targetCell.z = Mathf.Clamp(targetCell.z, 6, map.Size.z - 7);
             Thing watcher = ThingMaker.MakeThing(ThingDefOfLocal.AE_Watcher);
             GenSpawn.Spawn(watcher, targetCell, map);
+        }
+
+        public override void End()
+        {
+            foreach (Thing watcher in SingleMap.listerThings.ThingsOfDef(ThingDefOfLocal.AE_Watcher))
+            {
+                Comp_Watcher compWatcher = watcher.TryGetComp<Comp_Watcher>();
+                if (compWatcher != null && compWatcher.state != WatcherState.Dissapearing)
+                {
+                    compWatcher.state = WatcherState.Dissapearing;
+                }
+            }
+            base.End();
         }
 
         public override void ExposeData()

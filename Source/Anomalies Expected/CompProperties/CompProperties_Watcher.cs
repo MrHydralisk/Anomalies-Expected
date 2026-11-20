@@ -11,6 +11,7 @@ namespace AnomaliesExpected
         public int ReloadUnderSec = 10;
         public List<MentalBreakDef> ExcludeMentalBreaks = new List<MentalBreakDef>();
         public ThingDef MoteMaintenance;
+        public int TicksPerDissapeare;
 
         public CompProperties_Watcher()
         {

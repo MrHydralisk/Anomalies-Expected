@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>	
+	
+	<ResearchProjectDef>
+		<defName>AECallWatcher</defName>
+		<label>call The Watcher</label>
+		<description>Learn ritual to call on The Watcher.</description>
+		<tab>AnomaliesExpected</tab>
+		<prerequisites>
+			<li>BasicPsychicRituals</li>
+		</prerequisites>
+		<requiredAnalyzed>
+			<li>AE_ResearchNotesTWA</li>
+		</requiredAnalyzed>
+		<knowledgeCost>25</knowledgeCost>
+		<knowledgeCategory>Advanced</knowledgeCategory>
+		<researchViewX>6</researchViewX>
+		<researchViewY>0</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

@@ -16,15 +16,11 @@ namespace AnomaliesExpected
         public List<Vector2> multFromQuality = new List<Vector2>();
         private Building_Storage ProviderBox;
 
-
-        private static Dictionary<PsychicRitualRoleDef, List<IntVec3>> tmpParticipants = new Dictionary<PsychicRitualRoleDef, List<IntVec3>>(8);
-
         public override List<PsychicRitualToil> CreateToils(PsychicRitual psychicRitual, PsychicRitualGraph graph)
         {
             List<PsychicRitualToil> list = base.CreateToils(psychicRitual, graph);
-            IReadOnlyDictionary<PsychicRitualRoleDef, List<IntVec3>> readOnlyDictionary = GenerateRolePositions(psychicRitual.assignments);
             PsychicRitualToil_InvokeHorax psychicRitualToil_InvokeHorax = list.FirstOrDefault((PsychicRitualToil prt) => prt is PsychicRitualToil_InvokeHorax) as PsychicRitualToil_InvokeHorax;
-            list.Replace(psychicRitualToil_InvokeHorax, new PsychicRitualToil_AEAskingProvider(InvokerRole, readOnlyDictionary.TryGetValue(InvokerRole), TargetRole, readOnlyDictionary.TryGetValue(TargetRole), ChanterRole, readOnlyDictionary.TryGetValue(ChanterRole), DefenderRole, readOnlyDictionary.TryGetValue(DefenderRole), RequiredOffering)
+            list.Replace(psychicRitualToil_InvokeHorax, new PsychicRitualToil_AEAskingProvider(InvokerRole, psychicRitualToil_InvokeHorax.invokerPositions, TargetRole, psychicRitualToil_InvokeHorax.targetPositions, ChanterRole, psychicRitualToil_InvokeHorax.chanterPositions, DefenderRole, psychicRitualToil_InvokeHorax.defenderPositions, RequiredOffering)
             {
                 hoursUntilHoraxEffect = psychicRitualToil_InvokeHorax.hoursUntilHoraxEffect,
                 hoursUntilOutcome = psychicRitualToil_InvokeHorax.hoursUntilOutcome,
@@ -84,61 +80,5 @@ namespace AnomaliesExpected
         {
             return Mathf.Min(Mathf.FloorToInt(MaxWealth / inputThing.def.BaseMarketValue), inputThing.stackCount);
         }
-
-        private IReadOnlyDictionary<PsychicRitualRoleDef, List<IntVec3>> GenerateRolePositions(PsychicRitualRoleAssignments assignments)
-        {
-            tmpParticipants.ClearAndPoolValueLists();
-            foreach (PsychicRitualRoleDef role in Roles)
-            {
-                tmpParticipants[role] = SimplePool<List<IntVec3>>.Get();
-            }
-            int num = assignments.RoleAssignedCount(ChanterRole) + assignments.RoleAssignedCount(InvokerRole);
-            int num2 = 0;
-            foreach (Pawn item in assignments.AssignedPawns(InvokerRole))
-            {
-                _ = item;
-                int num3 = 0;
-                IntVec3 cell;
-                do
-                {
-                    cell = assignments.Target.Cell;
-                    cell += IntVec3.FromPolar(360f * (float)num2++ / (float)num, invocationCircleRadius);
-                }
-                while (!cell.Walkable(assignments.Target.Map) && num3++ <= 10);
-                if (num3 >= 10)
-                {
-                    cell = assignments.Target.Cell;
-                }
-                tmpParticipants[InvokerRole].Add(cell);
-            }
-            foreach (Pawn item2 in assignments.AssignedPawns(ChanterRole))
-            {
-                _ = item2;
-                IntVec3 cell2 = assignments.Target.Cell;
-                cell2 += IntVec3.FromPolar(360f * (float)num2++ / (float)num, invocationCircleRadius);
-                tmpParticipants[ChanterRole].Add(cell2);
-            }
-            foreach (Pawn item3 in assignments.AssignedPawns(TargetRole))
-            {
-                _ = item3;
-                tmpParticipants[TargetRole].Add(assignments.Target.Cell);
-            }
-            if (DefenderRole != null)
-            {
-                num2 = 0;
-                int num4 = assignments.RoleAssignedCount(DefenderRole);
-                bool playerRitual = assignments.AllAssignedPawns.Any((Pawn x) => x.Faction == Faction.OfPlayer);
-                foreach (Pawn item4 in assignments.AssignedPawns(DefenderRole))
-                {
-                    _ = item4;
-                    IntVec3 cell3 = assignments.Target.Cell;
-                    cell3 += IntVec3.FromPolar(360f * (float)num2++ / (float)num4, invocationCircleRadius + 5f);
-                    cell3 = GetBestStandableRolePosition(playerRitual, cell3, assignments.Target.Cell, assignments.Target.Map);
-                    tmpParticipants[DefenderRole].Add(cell3);
-                }
-            }
-            return tmpParticipants;
-        }
-
     }
 }

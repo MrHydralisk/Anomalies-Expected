@@ -11,6 +11,9 @@ namespace AnomaliesExpected
     public class Comp_Watcher : ThingComp
     {
         public CompProperties_Watcher Props => (CompProperties_Watcher)props;
+        protected CompAEStudyUnlocks StudyUnlocks => studyUnlocksCached ?? (studyUnlocksCached = parent.TryGetComp<CompAEStudyUnlocks>());
+        private CompAEStudyUnlocks studyUnlocksCached;
+
         private int subGraphicsMaxIndex;
         private CellRect eyeRect;
         private float visableCheckTimer = 0f;
@@ -19,6 +22,10 @@ namespace AnomaliesExpected
         public float observedDuration = 0;
         public WatcherState state;
         private Mote distortionMote;
+        public bool isRitualSpawned;
+        public int targetMult = 1;
+        public int ticksTillDissapeare;
+        public bool isActivatedOnce;
 
         public GraphicData graphicIris => parent.Graphic.data.attachments[0];
 
@@ -29,9 +36,10 @@ namespace AnomaliesExpected
             base.PostSpawnSetup(respawningAfterLoad);
             eyeRect = parent.OccupiedRect();
             subGraphicsMaxIndex = (parent.Graphic as Graphic_Indexed).SubGraphicsCount;
-            Log.Message($"Watcher spawned {subGraphicsMaxIndex}");
             parent.overrideGraphicIndex = 0;
             state = WatcherState.Searching;
+            ticksTillDissapeare = Props.TicksPerDissapeare;
+            StudyUnlocks.UnlockStudyNoteManual(0);
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -62,7 +70,7 @@ namespace AnomaliesExpected
                 {
                     case WatcherState.Searching:
                         {
-                            if (isVisible)
+                            if (isVisible || isRitualSpawned)
                             {
                                 observedDuration = Mathf.Min(observedDuration + 1, Props.SearchDurationsSec);
                                 if (observedDuration >= Props.SearchDurationsSec)
@@ -92,9 +100,13 @@ namespace AnomaliesExpected
                             }
                             break;
                         }
+                    case WatcherState.Dissapearing:
+                        {
+                            observedDuration = Mathf.Max(observedDuration - 1, 0);
+                            break;
+                        }
                 }
                 parent.overrideGraphicIndex = Mathf.Clamp(Mathf.FloorToInt((observedDuration / Props.SearchDurationsSec) * subGraphicsMaxIndex), 0, subGraphicsMaxIndex - 1);
-                Log.Message($"isVisible {isVisible} {Find.TickManager.TicksGame}: {observedDuration} {parent.overrideGraphicIndex}");
             }
             if (isVisible)
             {
@@ -112,9 +124,13 @@ namespace AnomaliesExpected
 
         public override void CompTick()
         {
+            if (state == WatcherState.Dissapearing && observedDuration <= 0)
+            {
+                parent.Destroy();
+            }
             if (distortionMote == null || distortionMote.Destroyed)
             {
-                distortionMote = MoteMaker.MakeAttachedOverlay(parent, Props.MoteMaintenance,Vector3.zero);
+                distortionMote = MoteMaker.MakeAttachedOverlay(parent, Props.MoteMaintenance, Vector3.zero);
             }
             distortionMote?.Maintain();
             if (distortionMote != null)
@@ -122,74 +138,97 @@ namespace AnomaliesExpected
                 float chargePct = Mathf.Clamp01(observedDuration / Props.SearchDurationsSec);
                 distortionMote.Scale = Mathf.Lerp(1.0f, 1.45f, chargePct);
             }
+            if (Find.TickManager.TicksGame % 250 == 0)
+            {
+                ticksTillDissapeare -= 250;
+                if (ticksTillDissapeare <= 0 && (state == WatcherState.Searching || state == WatcherState.Recharging))
+                {
+                    state = WatcherState.Dissapearing;
+                }
+            }
             if (state == WatcherState.Activating)
             {
+                if (!isActivatedOnce)
+                {
+                    StudyUnlocks.UnlockStudyNoteManual(1);
+                    StudyUnlocks.entityEntry.IncreasePawnStudy(0);
+                    if (StudyUnlocks.entityEntry.CurrPawnAmountStudied.FirstOrDefault() > 5)
+                    {
+                        StudyUnlocks.UnlockStudyNoteManual(2);
+                    }
+                    isActivatedOnce = true;
+                }
                 state = WatcherState.Recharging;
-                //if (!Props.soundActivate.NullOrUndefined())
-                //{
-                SoundDefOf.FlickSwitch.PlayOneShot(SoundInfo.InMap(parent));
-                //}
-                //if (Props.fleckOnUsed != null)
-                //{
-                FleckMaker.AttachedOverlay(this.parent, FleckDefOf.PsycastAreaEffect, Vector3.zero);
-                //}
+                SoundDefOf.PsycastPsychicPulse.PlayOneShot(SoundInfo.InMap(parent));
                 Messages.Message("MessageAnimalInsanityPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);
-                SoundDefOf.PsychicPulseGlobal.PlayOneShotOnCamera(parent.Map);
                 if (parent.Map == Find.CurrentMap)
                 {
-                    Find.CameraDriver.shaker.DoShake(2f);
+                    Find.CameraDriver.shaker.DoShake(2f * targetMult);
                 }
                 List<Pawn> pawns = parent.Map.mapPawns.AllPawnsSpawned.OrderBy(p => (p.PositionHeld - parent.Position).LengthHorizontalSquared).ToList();
-                Pawn human = null;
-                float costHuman = -1;
-                List<Pawn> animals = new List<Pawn>();
-                for (int i = 0; i < pawns.Count && (i < 10 || (human == null && animals.Count < 3)); i++)
+                for (int j = 0; j < targetMult; j++)
                 {
-                    Pawn pawn = pawns[i];
-                    if (pawn.DeadOrDowned || pawn.InAggroMentalState)
+                    Pawn human = null;
+                    float costHuman = -1;
+                    List<Pawn> animals = new List<Pawn>();
+                    for (int i = 0; i < pawns.Count && (i < 10 || (human == null && animals.Count < 3)); i++)
                     {
-                        continue;
-                    }
-                    if (pawn.RaceProps.Humanlike)
-                    {
-                        float cost = (1 - (pawn.needs?.mood?.CurLevel ?? 0.5f)) * pawn.GetStatValue(StatDefOf.PsychicSensitivity);
-                        if (cost > costHuman)
+                        Pawn pawn = pawns[i];
+                        if (pawn.DeadOrDowned || pawn.InAggroMentalState)
                         {
-                            human = pawn;
-                            costHuman = cost;
+                            continue;
+                        }
+                        if (pawn.RaceProps.Humanlike)
+                        {
+                            float cost = (1 - (pawn.needs?.mood?.CurLevel ?? 0.5f)) * pawn.GetStatValue(StatDefOf.PsychicSensitivity);
+                            if (cost > costHuman)
+                            {
+                                human = pawn;
+                                costHuman = cost;
+                            }
+                        }
+                        else if (pawn.RaceProps.Animal)
+                        {
+                            animals.Add(pawn);
                         }
                     }
-                    else if (pawn.RaceProps.Animal)
+                    bool isTriggered = false;
+                    if (human != null)
                     {
-                        animals.Add(pawn);
+                        human.mindState.mentalBreaker.GetBreaksForIntensity(MentalBreakIntensity.Extreme, human.mindState.mentalBreaker.ChooseAnomalyBreak).Except(Props.ExcludeMentalBreaks).TryRandomElementByWeight((MentalBreakDef d) => d.Worker.CommonalityFor(human, moodCaused: true), out MentalBreakDef breakDef);
+                        if (breakDef != null)
+                        {
+                            isTriggered = true;
+                            human.mindState.mentalBreaker.TryDoMentalBreak("influence", breakDef);
+                            pawns.Remove(human);
+                        }
+                    }
+                    if (!isTriggered)
+                    {
+                        for (int i = 0; i < animals.Count && i < 3; i++)
+                        {
+                            Pawn animal = animals[i];
+                            animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "influence");
+                            pawns.Remove(animal);
+                        }
                     }
                 }
-                if (human != null)
+                if (isRitualSpawned)
                 {
-                    human.mindState.mentalBreaker.GetBreaksForIntensity(MentalBreakIntensity.Extreme, human.mindState.mentalBreaker.ChooseAnomalyBreak).Except(Props.ExcludeMentalBreaks).TryRandomElementByWeight((MentalBreakDef d) => d.Worker.CommonalityFor(human, moodCaused: true), out MentalBreakDef breakDef);
-                    Log.Message($"{string.Join("\n", human.mindState.mentalBreaker.GetBreaksForIntensity(MentalBreakIntensity.Extreme, human.mindState.mentalBreaker.ChooseAnomalyBreak))}");
-                    if (breakDef != null)
-                    {
-                        human.mindState.mentalBreaker.TryDoMentalBreak("influence", breakDef);
-                        return;
-                    }
-                }
-                foreach (Pawn animal in animals)
-                {
-                    animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "influence");
+                    state = WatcherState.Dissapearing;
                 }
             }
         }
 
-        //public override void PostExposeData()
-        //{
-        //    base.PostExposeData();
-        //    Scribe_Values.Look(ref startTick, "startTick", 0);
-        //    Scribe_Values.Look(ref totalDuration, "totalDuration", 0);
-        //    Scribe_Values.Look(ref fadeOutDuration, "fadeOutDuration", 0);
-        //    Scribe_Values.Look(ref damageMult, "damageMult", 1);
-        //    Scribe_References.Look(ref instigator, "instigator");
-        //    Scribe_Defs.Look(ref weaponDef, "weaponDef");
-        //}
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref isRitualSpawned, "isRitualSpawned", false);
+            Scribe_Values.Look(ref isActivatedOnce, "isActivatedOnce", false);
+            Scribe_Values.Look(ref state, "state", WatcherState.Activating);
+            Scribe_Values.Look(ref observedDuration, "observedDuration", 0);
+            Scribe_Values.Look(ref targetMult, "targetMult", 0);
+            Scribe_Values.Look(ref ticksTillDissapeare, "ticksTillDissapeare", 0);
+        }
     }
 }

@@ -3,10 +3,13 @@
 
 	<EntityCodexEntryDef>
 		<defName>AE_EntityCodexEntry_Watcher</defName>
-		<label>watcher</label>
+		<label>The Watcher</label>
 		<category>Advanced</category>
 		<uiIconPath>UI/CodexEntries/AE_Watcher</uiIconPath>
 		<useDescriptionFrom>AE_Watcher</useDescriptionFrom>
+		<linkedThings>
+			<li>AE_Watcher</li>
+		</linkedThings>
 		<linkedIncidents>
 			<li>AE_IncidentDef_WatcherCondition</li>
 		</linkedIncidents>

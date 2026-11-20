@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<AnomaliesExpected.PsychicRitualDef_AECallWatcher>
+		<defName>AE_CallWatcher</defName>
+		<label>call on The Watcher</label>
+		<description>Psychically commune with the void through connection with Entity Database, attracting previously studied entities again. There’s a chance that the invoker will fall into a coma for several hours.</description>
+		<iconPath>UI/PsychicRituals/PsychicRitual_AESummonWatcher</iconPath>
+		<researchPrerequisite>AECallWatcher</researchPrerequisite>
+		<outcomeDescription>Quality tiers:\n- Below 25%: Negative outcome (ritual backfires).\n- 25% to 49%: x1 Watcher effect.\n- 50% to 74%: x2 Watcher effect.\n- 75% to 100%: x3 Watcher effect.</outcomeDescription>
+		<hoursUntilOutcome>2</hoursUntilOutcome>
+		<castableOnPocketMaps>false</castableOnPocketMaps>
+		<requiredOffering>
+			<filter>
+				<thingDefs>
+					<li>Shard</li>
+				</thingDefs>
+			</filter>
+			<count>1</count>
+		</requiredOffering>
+		<cooldownHours>120</cooldownHours>
+		<chanterRole>ChanterAdvanced</chanterRole>
+		<invokerMult>1</invokerMult>
+		<chanterMult>0.5</chanterMult>
+		<facilityMult>1.935</facilityMult><!-- 1.2 per +0.62 -->
+		<psysensToQualityCurve>
+			<points>
+				<li>(0.00, 0.00)</li>
+				<li>(4.00, 1.00)</li>
+				<li>(5.15, 2.00)</li>
+				<li>(6.40, 3.00)</li>
+				<li>(7.70, 4.00)</li>
+			</points>
+		</psysensToQualityCurve>
+	</AnomaliesExpected.PsychicRitualDef_AECallWatcher>
+
+</Defs>
