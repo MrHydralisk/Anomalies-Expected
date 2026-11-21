@@ -13,6 +13,8 @@ namespace AnomaliesExpected
         public CompProperties_Watcher Props => (CompProperties_Watcher)props;
         protected CompAEStudyUnlocks StudyUnlocks => studyUnlocksCached ?? (studyUnlocksCached = parent.TryGetComp<CompAEStudyUnlocks>());
         private CompAEStudyUnlocks studyUnlocksCached;
+        protected GameCondition_Watcher gameCondition => gameConditionCached ?? (gameConditionCached = parent.Map.gameConditionManager.GetActiveCondition<GameCondition_Watcher>());
+        private GameCondition_Watcher gameConditionCached;
 
         private int subGraphicsMaxIndex;
         private CellRect eyeRect;
@@ -159,6 +161,7 @@ namespace AnomaliesExpected
                     }
                     isActivatedOnce = true;
                 }
+                gameCondition?.Notify_Activated();
                 state = WatcherState.Recharging;
                 SoundDefOf.PsycastPsychicPulse.PlayOneShot(SoundInfo.InMap(parent));
                 Messages.Message("AnomaliesExpected.Watcher.Message.PsychicPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);

@@ -9,11 +9,11 @@ namespace AnomaliesExpected
 {
     public class GameCondition_Watcher : GameCondition_ForceWeather
     {
-        private IntRange TicksPerSpawn = new IntRange(10000, 20000);
+        private IntRange TicksPerSpawn = new IntRange(5000, 15000);
         private const int TicksPerScan = 30;
         private const int GridSectorSize = 5;
 
-        private Dictionary<IntVec2, int> cameraHeatmap = new Dictionary<IntVec2, int>();
+        private Dictionary<IntVec2, float> cameraHeatmap = new Dictionary<IntVec2, float>();
         private int ticksTillSpawn;
 
         public override void Init()
@@ -54,6 +54,8 @@ namespace AnomaliesExpected
         {
 
             CellRect viewRect = Find.CameraDriver.CurrentViewRect;
+            IntVec3 centerCell = viewRect.CenterCell;
+            float maxRadius = new IntVec2(viewRect.Width / 2, viewRect.Height / 2).Magnitude;
             viewRect.ClipInsideMap(map);
             if (viewRect.Width > 0 && viewRect.Height > 0 && viewRect.Area <= 16000)
             {
@@ -64,17 +66,23 @@ namespace AnomaliesExpected
                     for (int z = startZ; z <= viewRect.maxZ; z += GridSectorSize)
                     {
                         IntVec2 sectorCenter = new IntVec2(x + 2, z + 2);
+                        IntVec3 sectorCenter3 = sectorCenter.ToIntVec3;
                         if (!sectorCenter.ToIntVec3.InBounds(map))
                         {
                             continue;
                         }
-                        if (cameraHeatmap.TryGetValue(sectorCenter, out int count))
+                        float heatValue = 0.75f + (1 - (centerCell.DistanceTo(sectorCenter3) / maxRadius)) * 0.25f;
+                        if (map.areaManager.Home[sectorCenter3])
                         {
-                            cameraHeatmap[sectorCenter] = count + 1;
+                            heatValue += 0.2f;
+                        }
+                        if (cameraHeatmap.TryGetValue(sectorCenter, out float value))
+                        {
+                            cameraHeatmap[sectorCenter] = value + heatValue;
                         }
                         else
                         {
-                            cameraHeatmap[sectorCenter] = 1;
+                            cameraHeatmap[sectorCenter] = heatValue;
                         }
                     }
                 }
@@ -86,8 +94,8 @@ namespace AnomaliesExpected
             IntVec3 targetCell;
             if (cameraHeatmap.Count > 0)
             {
-                int maxCount = cameraHeatmap.Values.Max();
-                targetCell = cameraHeatmap.Where(kvp => kvp.Value == maxCount).RandomElement().Key.ToIntVec3;
+                float maxValue = cameraHeatmap.Values.Max();
+                targetCell = cameraHeatmap.Where(kvp => maxValue - kvp.Value < 1).RandomElement().Key.ToIntVec3;
             }
             else
             {
@@ -112,6 +120,11 @@ namespace AnomaliesExpected
             base.End();
         }
 
+        public void Notify_Activated()
+        {
+            ticksTillSpawn -= Rand.Range(2500, 5000);
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -119,7 +132,7 @@ namespace AnomaliesExpected
             Scribe_Collections.Look(ref cameraHeatmap, "cameraHeatmap", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && cameraHeatmap == null)
             {
-                cameraHeatmap = new Dictionary<IntVec2, int>();
+                cameraHeatmap = new Dictionary<IntVec2, float>();
             }
         }
     }
