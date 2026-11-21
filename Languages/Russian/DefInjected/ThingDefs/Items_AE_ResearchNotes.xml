@@ -213,4 +213,16 @@
 	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.inspectString>
 	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.jobString>
 	
+	
+	
+	<AE_ResearchNotesTWA.label>исследовательские заметки #TW01</AE_ResearchNotesTWA.label>
+	<AE_ResearchNotesTWA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesTWA.description>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о взоре Ховалы: разблокировано исследование {RESEARCH}</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesTWA.comps.CompAnalyzableUnlockResearch.jobString>
+
 </LanguageData>

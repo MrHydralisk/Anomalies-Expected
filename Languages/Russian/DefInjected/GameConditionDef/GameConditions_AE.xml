@@ -15,5 +15,9 @@
 
 	<AE_UnnaturalTemperature.label>неестественная температура</AE_UnnaturalTemperature.label>
 	<AE_UnnaturalTemperature.description>Гибридное термальное устройство влияет на молекулы воздуха в атмосфере, и температура на улице изменяется.</AE_UnnaturalTemperature.description>
+	
+	<AE_Watcher.label>взор наблюдателя</AE_Watcher.label>
+	<AE_Watcher.description>Вы чувствуете, что кто-то или что-то наблюдает за вами.</AE_Watcher.description>
+	<AE_Watcher.endMessage>Вы больше не ощущаете на себе взор наблюдателя.</AE_Watcher.endMessage>
 
 </LanguageData>

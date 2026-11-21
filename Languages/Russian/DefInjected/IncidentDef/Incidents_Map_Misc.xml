@@ -106,4 +106,10 @@
 	<AE_IncidentDef_BrokenStatueSpawn.letterLabel>Обнаружена груда мраморных блоков</AE_IncidentDef_BrokenStatueSpawn.letterLabel>
 	<AE_IncidentDef_BrokenStatueSpawn.letterText>Ваш поселенец заметил, что неподалёку с неба упал какой-то предмет. При ближайшем рассмотрении он оказался похож на груду белых мраморных блоков. Их прекрасный узор завораживает, но от них исходит какое-то странное, гнетущее чувство.</AE_IncidentDef_BrokenStatueSpawn.letterText>
 
+
+
+	<AE_IncidentDef_WatcherCondition.label>взор наблюдателя</AE_IncidentDef_WatcherCondition.label>
+	<AE_IncidentDef_WatcherCondition.letterLabel>Под наблюдением</AE_IncidentDef_WatcherCondition.letterLabel>
+	<AE_IncidentDef_WatcherCondition.letterText>Ваш поселенец сообщает о всепроникающем чувстве тревоги, словно нечто пристально следит за каждым вашим движением.</AE_IncidentDef_WatcherCondition.letterText>
+
 </LanguageData>

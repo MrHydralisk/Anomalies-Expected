@@ -10,4 +10,7 @@
 	<AE_SnowArmy.label>тяжёлый снег</AE_SnowArmy.label>
 	<AE_SnowArmy.description>Тяжёлый снег вызванный присутствием Снежной Армии</AE_SnowArmy.description>
 
+	<AE_Watcher.label>взор наблюдателя</AE_Watcher.label>
+	<AE_Watcher.description>Вы чувствуете, что кто-то или что-то наблюдает за вами.</AE_Watcher.description>
+
 </LanguageData>

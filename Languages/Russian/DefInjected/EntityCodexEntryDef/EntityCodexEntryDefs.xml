@@ -41,4 +41,7 @@
 	<AE_EntityCodexEntry_BrokenStatueSpawn.label>сломанная статуя</AE_EntityCodexEntry_BrokenStatueSpawn.label>
 	<AE_EntityCodexEntry_BrokenStatueSpawn.modExtensions.0.groupName>Ховала</AE_EntityCodexEntry_BrokenStatueSpawn.modExtensions.0.groupName>
 
+	<AE_EntityCodexEntry_Watcher.label>наблюдатель</AE_EntityCodexEntry_Watcher.label>
+	<AE_EntityCodexEntry_Watcher.modExtensions.0.groupName>Ховала</AE_EntityCodexEntry_Watcher.modExtensions.0.groupName>
+
 </LanguageData>

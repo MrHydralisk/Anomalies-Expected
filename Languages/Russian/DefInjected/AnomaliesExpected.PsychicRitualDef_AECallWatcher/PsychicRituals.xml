@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+	<AE_CallWatcher.label>призвать взор Наблюдателя</AE_CallWatcher.label>
+	<AE_CallWatcher.description>Психически воззвать к Наблюдателю, привлекая его взор к области, указанной по завершении ритуала. Его пристальный взгляд вызовет один психический импульс. Существует вероятность, что вам не удастся направить Наблюдателя в нужное место.</AE_CallWatcher.description>
+	<AE_CallWatcher.outcomeDescription>Если качество ниже 100% или не выбрана целевая область, ритуал может обернуться против вас.\nКаждые 100% гарантированно воздействуют на одну цель.</AE_CallWatcher.outcomeDescription>
+  
+</LanguageData>
