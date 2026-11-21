@@ -82,7 +82,14 @@ namespace AnomaliesExpected
             TicksTillTransform -= 1 + ActivityComp.ActivityLevel * 3;
             if (TicksTillTransform <= 0)
             {
-                Transform();
+                if (parent.MapHeld.listerThings.AnyThingWithDef(ThingDefOfLocal.AE_Watcher))
+                {
+                    TicksTillTransform += 250;
+                }
+                else
+                {
+                    Transform();
+                }
             }
         }
 

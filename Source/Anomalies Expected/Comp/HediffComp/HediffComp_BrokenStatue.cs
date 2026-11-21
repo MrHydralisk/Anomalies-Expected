@@ -94,6 +94,15 @@ namespace AnomaliesExpected
             brokenStatueComp.OnTransform();
         }
 
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            if (Find.TickManager.TicksGame % 250 == 0 && Pawn.MapHeld.listerThings.AnyThingWithDef(ThingDefOfLocal.AE_Watcher))
+            {
+                Transform();
+            }
+        }
+
         public bool Wander(bool isFoundTarget = false)
         {
             if (isFoundTarget)
