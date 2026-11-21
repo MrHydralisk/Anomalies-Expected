@@ -1,8 +1,9 @@
 ﻿using RimWorld;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
 using Verse;
 using Verse.AI.Group;
+using Waylith.Math;
 
 namespace AnomaliesExpected
 {
@@ -93,11 +94,11 @@ namespace AnomaliesExpected
                 float invokerPower = power * invokerPsysenValue / totalPsysenValue;
                 powerFactorsOut?.Add(new QualityFactor
                 {
-                    label = "Invoker psychic sensitivity",
+                    label = "AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Invoker.Label".Translate().CapitalizeFirst(),
                     count = invokerPsysenValue.ToStringPercent(),
                     quality = invokerPower,
                     positive = invokerPower > 0f,
-                    toolTip = "The invoker contributes 100% of their psychic sensitivity toward the invocation's power."
+                    toolTip = "AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Invoker.Tooltip".Translate().CapitalizeFirst().EndWithPeriod()
                 });
             }
             if (chanterCount > 0)
@@ -105,11 +106,11 @@ namespace AnomaliesExpected
                 float chanterPower = power * chanterPsysenValue / totalPsysenValue;
                 powerFactorsOut?.Add(new QualityFactor
                 {
-                    label = $"Chanters ({chanterCount}/{ChanterRole.MaxCount})",
+                    label = "AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Label".Translate(chanterCount, ChanterRole.MaxCount).CapitalizeFirst(),
                     count = chanterPsysenValue.ToStringPercent(),
                     quality = chanterPower,
                     positive = chanterPower > 0f,
-                    toolTip = "Each chanter contributes 50% of their psychic sensitivity toward the invocation's power."
+                    toolTip = "AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Tooltip".Translate().CapitalizeFirst().EndWithPeriod()
                 });
             }
             foreach (KeyValuePair<ThingDef, RitualQualityOffsetCount> item in facilityDict)
@@ -126,19 +127,39 @@ namespace AnomaliesExpected
             }
         }
 
-        //public override TaggedString OutcomeDescription(FloatRange qualityRange, string qualityNumber, PsychicRitualRoleAssignments assignments)
-        //{
-        //    string desc = outcomeDescription.Formatted();
-        //    Thing inputThing = ProviderBox?.slotGroup.HeldThings.FirstOrDefault() ?? null;
-        //    if (inputThing != null)
-        //    {
-        //        float mult = MultFromQuality(qualityRange.min) * MultFromResearch();
-        //        int inputAmount = InputAmount(inputThing);
-        //        int outputAmount = Mathf.FloorToInt(inputAmount * mult);
-        //        desc += "AnomaliesExpected.ProviderScripture.Ritual.OutputDesc".Translate($"{inputThing.def.label} x{inputAmount}", MultFromQuality(qualityRange.min).ToStringPercent(), MultFromResearch().ToStringPercent(), mult.ToStringPercent(), $"{inputThing.def.label} x{outputAmount}");
-        //    }
-        //    return desc;
-        //}
+        public override TaggedString OutcomeDescription(FloatRange qualityRange, string qualityNumber, PsychicRitualRoleAssignments assignments)
+        {
+            List<string> outcomeDescriptionStrings = new List<string>();
+            outcomeDescriptionStrings.Add(outcomeDescription.Formatted());
+            int mainMult = Mathf.FloorToInt(qualityRange.min);
+            float chanceMult = qualityRange.min - mainMult;
+            if (chanceMult > 0f)
+            {
+                if (mainMult == 0)
+                {
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main".Translate(1));
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail".Translate((1 - chanceMult).ToStringPercent()));
+                }
+                else
+                {
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main".Translate(mainMult));
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance".Translate(mainMult + 1, chanceMult.ToStringPercent()));
+                }
+            }
+            else
+            {
+                if (mainMult == 0)
+                {
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail".Translate(1f.ToStringPercent()));
+                }
+                else
+                {
+                    outcomeDescriptionStrings.Add("AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main".Translate(mainMult));
+                }
+
+            }
+            return String.Join("\n", outcomeDescriptionStrings);
+        }
 
         public int MultFromQuality(float quality)
         {

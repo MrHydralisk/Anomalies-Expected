@@ -89,7 +89,7 @@ namespace AnomaliesExpected
                 },
                 onGuiAction: (LocalTargetInfo lti) =>
                 {
-                    Widgets.MouseAttachedLabel("ChooseEntityHolder".Translate().CapitalizeFirst() + "...");
+                    Widgets.MouseAttachedLabel("AnomaliesExpected.Watcher.CallWatcher.MouseAttachedLabel".Translate(ThingDefOfLocal.AE_Watcher.label));
                 }
             );
         }
@@ -109,11 +109,11 @@ namespace AnomaliesExpected
             FleckMaker.Static(spawnCell.ToVector3Shifted(), map, FleckDefOf.PsycastSkipFlashEntry, 6f);
             if (isTargetSelected)
             {
-                //Messages.Message("AnomaliesExpected.BeamTarget.LeftContainment".Translate(parent.LabelCap).RawText, watcher, MessageTypeDefOf.NegativeEvent);
+                Messages.Message("AnomaliesExpected.Watcher.CallWatcher.Spawned.Message".Translate(watcher.LabelCap).RawText, watcher, MessageTypeDefOf.NeutralEvent);
             }
             else
             {
-                //Find.LetterStack.ReceiveLetter("AnomaliesExpected.BeamTarget.LeftContainment".Translate(parent.LabelCap).RawText, "AnomaliesExpected.BeamTarget.LeftContainmentText".Translate(parent.LabelCap), LetterDefOf.ThreatBig, watcher);
+                Find.LetterStack.ReceiveLetter("AnomaliesExpected.Watcher.CallWatcher.NoTarget.Letter.Label".Translate(), "AnomaliesExpected.Watcher.CallWatcher.NoTarget.Letter.Desc".Translate(watcher.LabelCap), LetterDefOf.ThreatBig, watcher);
             }
             if (Find.TickManager.Paused)
             {

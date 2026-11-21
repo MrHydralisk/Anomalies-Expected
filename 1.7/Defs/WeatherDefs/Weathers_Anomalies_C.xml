@@ -5,7 +5,7 @@
 		<defName>AE_Watcher</defName>
 		<label>watcher's gaze</label>
 		<isBad>true</isBad>
-		<description>Anyone exposed to the watcher's gaze for long enough will be driven into a berserk rage. Certain traits and psychic sensitivity influence the berserk effect.</description>
+		<description>You feel like something or someone watching you.</description>
 		<favorability>VeryBad</favorability>
 		<perceivePriority>0</perceivePriority>
 		<ambientSounds>

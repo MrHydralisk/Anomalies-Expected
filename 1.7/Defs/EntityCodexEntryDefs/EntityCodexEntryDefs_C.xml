@@ -10,9 +10,6 @@
 		<linkedThings>
 			<li>AE_Watcher</li>
 		</linkedThings>
-		<linkedIncidents>
-			<li>AE_IncidentDef_WatcherCondition</li>
-		</linkedIncidents>
 		<provocationIncidents>
 			<li>AE_IncidentDef_WatcherCondition</li>
 		</provocationIncidents>

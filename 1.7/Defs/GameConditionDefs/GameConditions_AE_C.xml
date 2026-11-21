@@ -5,7 +5,7 @@
     <defName>AE_Watcher</defName>
     <conditionClass>AnomaliesExpected.GameCondition_Watcher</conditionClass>
     <label>watcher's gaze</label>
-    <description>Blood-like fluid falls from the sky. Anyone outside will be driven into a berserk frenzy.</description>
+    <description>You feel like something or someone watching you.</description>
     <weatherDef>AE_Watcher</weatherDef>
     <preventNeutralVisitors>true</preventNeutralVisitors>
 	<preventShuttleLaunch>true</preventShuttleLaunch>

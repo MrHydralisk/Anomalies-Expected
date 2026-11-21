@@ -127,6 +127,7 @@ namespace AnomaliesExpected
             if (state == WatcherState.Dissapearing && observedDuration <= 0)
             {
                 parent.Destroy();
+                return;
             }
             if (distortionMote == null || distortionMote.Destroyed)
             {
@@ -152,7 +153,7 @@ namespace AnomaliesExpected
                 {
                     StudyUnlocks.UnlockStudyNoteManual(1);
                     StudyUnlocks.entityEntry.IncreasePawnStudy(0);
-                    if (StudyUnlocks.entityEntry.CurrPawnAmountStudied.FirstOrDefault() > 5)
+                    if (StudyUnlocks.entityEntry.CurrPawnAmountStudied.FirstOrDefault() >= 5)
                     {
                         StudyUnlocks.UnlockStudyNoteManual(2);
                     }
@@ -160,7 +161,7 @@ namespace AnomaliesExpected
                 }
                 state = WatcherState.Recharging;
                 SoundDefOf.PsycastPsychicPulse.PlayOneShot(SoundInfo.InMap(parent));
-                Messages.Message("MessageAnimalInsanityPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);
+                Messages.Message("AnomaliesExpected.Watcher.Message.PsychicPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);
                 if (parent.Map == Find.CurrentMap)
                 {
                     Find.CameraDriver.shaker.DoShake(2f * targetMult);

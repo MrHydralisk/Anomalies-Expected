@@ -4,20 +4,20 @@
 	<IncidentDef>
 		<defName>AE_IncidentDef_WatcherCondition</defName>
 		<label>watcher's gaze</label>
-		<category>ThreatBig</category>
+		<category>Misc</category>
 		<targetTags>
 			<li>Map_PlayerHome</li>
 		</targetTags>
 		<workerClass>AnomaliesExpected.IncidentWorker_MakeGameCondition</workerClass>
 		<gameCondition>AE_Watcher</gameCondition>
 		<letterLabel>Being watched</letterLabel>
-		<letterText>Your colonist noticed some object falling from the sky nearby. At close inspection it seems like a pile of white marble ashlars. Their beautiful design is captivating, yet there is an odd feeling coming from them.</letterText>
-		<letterDef>ThreatBig</letterDef>
+		<letterText>Your colonist report a pervasive sense of unease, as if something is scrutinizing your every move.</letterText>
+		<letterDef>NeutralEvent</letterDef>
 		<earliestDay>30</earliestDay>
 		<baseChance>0.5</baseChance>
 		<minAnomalyThreatLevel>2</minAnomalyThreatLevel>
 		<minRefireDays>30</minRefireDays>
-		<durationDays>1~3</durationDays><!-- 8~36 hours -->
+		<durationDays>1~3</durationDays><!-- 24~72 hours -->
 		<modExtensions>
 			<li Class="AnomaliesExpected.IncidentDefExtension">
 				<ChanceFactorPowPerOtherBuildings>
