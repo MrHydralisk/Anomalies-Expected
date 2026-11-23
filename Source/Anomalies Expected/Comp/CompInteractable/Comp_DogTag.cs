@@ -11,6 +11,7 @@ namespace AnomaliesExpected
 
         public string PawnLabel = "Unknown";
         public string PawnUniqueLoadID = "Unknown";
+        private bool isAny;
 
         public void SetOwner(Pawn owner)
         {
@@ -51,7 +52,7 @@ namespace AnomaliesExpected
             }
             if (activateBy != null)
             {
-                if (activateBy.GetUniqueLoadID() == PawnUniqueLoadID)
+                if (activateBy.GetUniqueLoadID() == PawnUniqueLoadID || isAny)
                 {
                     return true;
                 }
@@ -73,6 +74,15 @@ namespace AnomaliesExpected
                 }
                 yield return gizmo;
             }
+            yield return new Command_Action
+            {
+                action = delegate
+                {
+                    isAny = true;
+                },
+                defaultLabel = "Dev: Allow Any",
+                defaultDesc = "Will allow any pawn to incteract."
+            };
         }
 
         public override void PostExposeData()

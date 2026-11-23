@@ -15,6 +15,8 @@
 	<AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Tooltip>Каждый чтец вносит 50% своей психочувствительности в психическую силу ритуала.</AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Tooltip>
 	
 	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main>Психический импульс Наблюдателя затронет цели: {0}x.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main>
-	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>Психический импульс Наблюдателя с шансом {0} затронет цели: {0}x.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>
+	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>Психический импульс Наблюдателя с шансом {0} затронет цели: {1}x.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>
 	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail>Психический импульс Наблюдателя провалится с шансом {0}.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail>
+	
+	<AnomaliesExpected.Watcher.CallWatcher.MentalReason>Психический импульс Наблюдателя.</AnomaliesExpected.Watcher.CallWatcher.MentalReason>
 </LanguageData>

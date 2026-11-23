@@ -15,6 +15,8 @@
 	<AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Tooltip>Each chanter contributes 50% of their psychic sensitivity toward the psychic power of the ritual.</AnomaliesExpected.Watcher.CallWatcher.QualityFactor.Chanter.Tooltip>
 	
 	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main>The Watcher psychic pulse will affect {0}x targets.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Main>
-	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>The Watcher psychic pulse will affect {0}x targets with {0} chance.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>
+	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>The Watcher psychic pulse will affect {0}x targets with {1} chance.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Chance>
 	<AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail>The Watcher psychic pulse will fail with {0} chance.</AnomaliesExpected.Watcher.CallWatcher.OutputDesc.Fail>
+	
+	<AnomaliesExpected.Watcher.CallWatcher.MentalReason>The Watcher psychic pulse.</AnomaliesExpected.Watcher.CallWatcher.MentalReason>
 </LanguageData>

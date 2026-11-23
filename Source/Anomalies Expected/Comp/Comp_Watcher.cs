@@ -151,7 +151,7 @@ namespace AnomaliesExpected
             }
             if (state == WatcherState.Activating)
             {
-                if (!isActivatedOnce)
+                if (!isActivatedOnce && !isRitualSpawned)
                 {
                     StudyUnlocks.UnlockStudyNoteManual(1);
                     StudyUnlocks.entityEntry.IncreasePawnStudy(0);
@@ -164,12 +164,12 @@ namespace AnomaliesExpected
                 gameCondition?.Notify_Activated();
                 state = WatcherState.Recharging;
                 SoundDefOf.PsycastPsychicPulse.PlayOneShot(SoundInfo.InMap(parent));
-                Messages.Message("AnomaliesExpected.Watcher.Message.PsychicPulse".Translate(parent.Named("SOURCE")), parent, MessageTypeDefOf.ThreatSmall);
                 if (parent.Map == Find.CurrentMap)
                 {
                     Find.CameraDriver.shaker.DoShake(2f * targetMult);
                 }
                 List<Pawn> pawns = parent.Map.mapPawns.AllPawnsSpawned.OrderBy(p => (p.PositionHeld - parent.Position).LengthHorizontalSquared).ToList();
+                List<GlobalTargetInfo> targetInfos = [parent];
                 for (int j = 0; j < targetMult; j++)
                 {
                     Pawn human = null;
@@ -185,6 +185,10 @@ namespace AnomaliesExpected
                         if (pawn.RaceProps.Humanlike)
                         {
                             float cost = (1 - (pawn.needs?.mood?.CurLevel ?? 0.5f)) * pawn.GetStatValue(StatDefOf.PsychicSensitivity);
+                            if (isRitualSpawned && pawn.HostileTo(Faction.OfPlayer))
+                            {
+                                cost *= 1.2f;
+                            }
                             if (cost > costHuman)
                             {
                                 human = pawn;
@@ -203,7 +207,11 @@ namespace AnomaliesExpected
                         if (breakDef != null)
                         {
                             isTriggered = true;
-                            human.mindState.mentalBreaker.TryDoMentalBreak("influence", breakDef);
+                            if (!human.mindState.mentalBreaker.TryDoMentalBreak("AnomaliesExpected.Watcher.CallWatcher.MentalReason".Translate(), breakDef))
+                            {
+                                human.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Berserk, "AnomaliesExpected.Watcher.CallWatcher.MentalReason".Translate(), forceWake: true);
+                            }
+                            targetInfos.Add(human);
                             pawns.Remove(human);
                         }
                     }
@@ -212,11 +220,13 @@ namespace AnomaliesExpected
                         for (int i = 0; i < animals.Count && i < 3; i++)
                         {
                             Pawn animal = animals[i];
-                            animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "influence");
+                            animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, "AnomaliesExpected.Watcher.CallWatcher.MentalReason".Translate());
+                            targetInfos.Add(animal);
                             pawns.Remove(animal);
                         }
                     }
                 }
+                Messages.Message("AnomaliesExpected.Watcher.Message.PsychicPulse".Translate(parent.Named("SOURCE")), targetInfos, MessageTypeDefOf.ThreatSmall);
                 if (isRitualSpawned)
                 {
                     state = WatcherState.Dissapearing;

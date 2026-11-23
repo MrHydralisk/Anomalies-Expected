@@ -33,7 +33,7 @@ namespace AnomaliesExpected
             {
                 CameraJumper.TryJump(new TargetInfo(psychicRitual.assignments.Target.Cell, map));
             }
-            multFromQuality = (psychicRitual.def as PsychicRitualDef_AECallWatcher).MultFromQuality(psychicRitual.PowerPercent);
+            multFromQuality = (psychicRitual.def as PsychicRitualDef_AECallWatcher).MultFromQuality(psychicRitual.power);
             isTargetSelected = false;
             if (success && multFromQuality > 0)
             {
