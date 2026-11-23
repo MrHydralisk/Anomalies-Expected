@@ -341,6 +341,8 @@ namespace AnomaliesExpected
                 {
                     thingOwner.ClearAndDestroyContents();
                 }
+                caster.health.RemoveHediff(hediff);
+                break;
             }
             StudyUnlocks.UnlockStudyNoteManual(5);
             Find.TickManager.Pause();
@@ -355,8 +357,11 @@ namespace AnomaliesExpected
             }
             bool isPlaced = GenPlace.TryPlaceThing(parts, caster.PositionHeld, caster.MapHeld, ThingPlaceMode.Near, null);
             Find.LetterStack.ReceiveLetter("AnomaliesExpected.ObeliskClockwork.Clockhand.Label".Translate(), "AnomaliesExpected.ObeliskClockwork.Clockhand.Text".Translate(), LetterDefOf.NeutralEvent, isPlaced ? parts : caster);
-            caster.Destroy();
-            parent.Destroy();
+            GameComponent_AnomaliesExpected.instance.PutPawnInTimePrison(caster);
+            if (!parent.Destroyed)
+            {
+                parent.Destroy();
+            }
         }
 
         public override AcceptanceReport CanInteract(Pawn activateBy = null, bool checkOptionalItems = true)

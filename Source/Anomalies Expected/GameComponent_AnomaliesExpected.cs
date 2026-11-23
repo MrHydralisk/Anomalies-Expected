@@ -1,8 +1,10 @@
 ﻿using RimWorld;
+using RimWorld.Planet;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace AnomaliesExpected
 {
@@ -14,9 +16,12 @@ namespace AnomaliesExpected
 
         public List<Comp_Speedometer> trackedSpeedometers = new List<Comp_Speedometer>();
 
+        public List<Pawn> TimePrisonPawns = new List<Pawn>();
+
         public bool isHavingSpeedometer => trackedSpeedometers.Any((Comp_Speedometer cs) => cs.parent.SpawnedOrAnyParentSpawned);
         public Thing curClockworkObelisk;
         public int tickToSpawnClockworkCheck = -1;
+        public int lastTickTimePrison = -1;
 
         public GameComponent_AnomaliesExpected(Game game)
         {
@@ -287,17 +292,51 @@ namespace AnomaliesExpected
             }
         }
 
+        public void PutPawnInTimePrison(Pawn pawn)
+        {
+            if (pawn.Spawned)
+            {
+                pawn.DeSpawn(DestroyMode.Vanish);
+            }
+            pawn.jobs?.StopAll();
+            pawn.GetLord()?.Notify_PawnLost(pawn, PawnLostCondition.Vanished);
+            if (!pawn.IsWorldPawn())
+            {
+                Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+            }
+            TimePrisonPawns.Add(pawn);
+            lastTickTimePrison = Mathf.Max(lastTickTimePrison, Find.TickManager.TicksGame);
+        }
+
+        public Pawn TakePawnFromTimePrison(IntVec3 cell, Map map)
+        {
+            Pawn pawn = TimePrisonPawns.FirstOrDefault();
+            if (pawn != null)
+            {
+                GenSpawn.Spawn(pawn, cell, map);
+                TimePrisonPawns.Remove(pawn);
+            }
+            return pawn;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Collections.Look(ref EntityEntries, "EntityEntries", LookMode.Deep);
+            Scribe_Collections.Look(ref TimePrisonPawns, "TimePrisonPawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (EntityEntries == null)
                 {
                     EntityEntries = new List<AEEntityEntry>();
                 }
+                if (TimePrisonPawns == null)
+                {
+                    TimePrisonPawns = new List<Pawn>();
+                }
+                TimePrisonPawns.RemoveAll(p => p.DestroyedOrNull());
             }
+            Scribe_Values.Look(ref lastTickTimePrison, "lastTickTimePrison", -1);
             Scribe_Values.Look(ref tickToSpawnClockworkCheck, "tickToSpawnClockworkCheck", -1);
             Scribe_References.Look(ref curClockworkObelisk, "curClockworkObelisk");
         }
