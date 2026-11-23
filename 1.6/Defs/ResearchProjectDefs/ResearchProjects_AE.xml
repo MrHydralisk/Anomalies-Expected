@@ -345,7 +345,7 @@
 	<ResearchProjectDef>
 		<defName>AEStudyNotepad</defName>
 		<label>examine notepad</label>
-		<description>Examining research notes in a yellow notepad.</description>
+		<description>Examining research notes in a yellow notepad.\n\n[This can be considered as infinite research project meant for the time when you run out of Basic projects to study.]</description>
 		<tab>AnomaliesExpected</tab>
 		<knowledgeCost>90</knowledgeCost>
 		<knowledgeCategory>Basic</knowledgeCategory>
@@ -372,7 +372,7 @@
 	<ResearchProjectDef>
 		<defName>AEAskingProvider</defName>
 		<label>asking provider</label>
-		<description>Collected research progress will be used as additional sacrifice in Asking Provider ritual.</description>
+		<description>Collected research progress will be used as additional sacrifice in Asking Provider ritual.\n\n[This can be considered as infinite research project meant for the time when you run out of Advanced projects to study.]</description>
 		<tab>AnomaliesExpected</tab>
 		<prerequisites>
 			<li>AEProviderScripture</li>

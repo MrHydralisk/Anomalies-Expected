@@ -99,7 +99,7 @@
 	
 	
 	<AEStudyNotepad.label>изучение блокнота</AEStudyNotepad.label>
-	<AEStudyNotepad.description>Изучение исследовательских записей в желтом блокноте.</AEStudyNotepad.description>
+	<AEStudyNotepad.description>Изучение исследовательских записей в желтом блокноте.\n\n[Это можно рассматривать как бесконечный исследовательский проект, предназначенный для того времени, когда у вас закончатся Базовые проекты для изучения.]</AEStudyNotepad.description>
 	
 	
 	
@@ -107,7 +107,7 @@
 	<AEProviderScripture.description>Изучение чертежа ящика Предоставителя и проведения ритуала просьбы Предоставителя</AEProviderScripture.description>
 
 	<AEAskingProvider.label>просьба Предоставителя</AEAskingProvider.label>
-	<AEAskingProvider.description>Собранные исследования будут использованы в качестве жертвы для ритуала просьбы Предоставителя</AEAskingProvider.description>
+	<AEAskingProvider.description>Собранные исследования будут использованы в качестве жертвы для ритуала просьбы Предоставителя.\n\n[Это можно рассматривать как бесконечный исследовательский проект, предназначенный для того времени, когда у вас закончатся Продвинутые проекты для изучения.]</AEAskingProvider.description>
 
 
 
