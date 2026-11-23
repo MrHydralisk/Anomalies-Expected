@@ -277,7 +277,7 @@ namespace AnomaliesExpected
                 {
                     if (aestudyNote.ThreatClass > ThreatClass)
                     {
-                        if (Find.TickManager.TicksGame > lastNotificationTick)
+                        if (Find.TickManager.TicksGame > lastNotificationTick && aestudyNote.ThreatClass > entityEntry.ThreatClass)
                         {
                             Messages.Message("AnomaliesExpected.EntityDataBase.ThreatClassIncreased".Translate(parent.LabelCap), parent, MessageTypeDefOf.CautionInput, historical: false);
                             lastNotificationTick = Find.TickManager.TicksGame + 250;
