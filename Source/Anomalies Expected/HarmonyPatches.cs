@@ -38,6 +38,7 @@ namespace AnomaliesExpected
             }
 
             val.Patch(AccessTools.Property(typeof(ResearchProjectDef), "IsHidden").GetGetMethod(), prefix: new HarmonyMethod(patchType, "RPD_IsHidden_Prefix"));
+            val.Patch(AccessTools.Method(typeof(ResearchManager), "FinishProject"), postfix: new HarmonyMethod(patchType, "RM_FinishProject_Postfix"));
             val.Patch(AccessTools.Method(typeof(MainTabWindow_Research), "ListProjects"), transpiler: new HarmonyMethod(patchType, "MTWR_ListProjects_Transpiler"));
             val.Patch(AccessTools.Method(typeof(MainTabWindow_Research), "Select"), prefix: new HarmonyMethod(patchType, "MTWR_Select_Prefix"));
             val.Patch(AccessTools.Property(typeof(RaceProperties), "IsAnomalyEntity").GetGetMethod(), postfix: new HarmonyMethod(patchType, "RP_IsAnomalyEntity_Postfix"));
@@ -86,6 +87,20 @@ namespace AnomaliesExpected
                 return false;
             }
             return true;
+        }
+
+        public static void RM_FinishProject_Postfix(ResearchProjectDef proj, bool doCompletionDialog = false, Pawn researcher = null, bool doCompletionLetter = true)
+        {
+            if (proj.knowledgeCategory != null)
+            {
+                foreach(Def def in proj.UnlockedDefs)
+                {
+                    if (def is ThingDef thingDef && thingDef.hiddenWhileUndiscovered && Find.HiddenItemsManager.Hidden(thingDef))
+                    {
+                        Find.HiddenItemsManager.SetDiscovered(thingDef);
+                    }
+                }
+            }
         }
 
         public static IEnumerable<CodeInstruction> MTWR_ListProjects_Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
