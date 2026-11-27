@@ -1,5 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Defs>	
+<Defs>
+
+	<ResearchProjectDef>
+		<defName>AEAnalyzeChronoDial</defName>
+		<label>analyze prime chrono dial</label>
+		<description>Examining structure of prime chrono dial to construct replica of it.</description>
+		<tab>AnomaliesExpected</tab>
+		<prerequisites>
+			<li>Electricity</li>
+			<li>AEAnalyzeClockworkEmission</li>
+		</prerequisites>
+		<requiredAnalyzed>
+			<li>AE_ResearchNotesCWB</li>
+		</requiredAnalyzed>
+		<knowledgeCost>30</knowledgeCost>
+		<knowledgeCategory>Advanced</knowledgeCategory>
+		<researchViewX>7</researchViewX>
+		<researchViewY>4</researchViewY>
+	</ResearchProjectDef>
+	
+	
 	
 	<ResearchProjectDef>
 		<defName>AECallWatcher</defName>

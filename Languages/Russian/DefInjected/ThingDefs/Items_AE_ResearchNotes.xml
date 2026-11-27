@@ -200,6 +200,16 @@
 	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.guiLabelString>
 	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.inspectString>
 	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesCWB.label>исследовательские заметки #CW02</AE_ResearchNotesCWB.label>
+	<AE_ResearchNotesCWB.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesCWB.description>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о изначальном хроноциферблате: разблокировано исследование {RESEARCH}</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesCWB.comps.CompAnalyzableUnlockResearch.jobString>
 	
 	
 

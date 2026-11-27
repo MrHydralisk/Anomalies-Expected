@@ -137,7 +137,10 @@
 
 
 	<AEAnalyzeClockworkEmission.label>анализировать хроно-излучение</AEAnalyzeClockworkEmission.label>
-	<AEAnalyzeClockworkEmission.description>Изучение часового обелиска</AEAnalyzeClockworkEmission.description>
+	<AEAnalyzeClockworkEmission.description>Изучение данных часового обелиска для создания спидометр-приманка.</AEAnalyzeClockworkEmission.description>
+
+	<AEAnalyzeChronoDial.label>анализировать изначальный хроноциферблат</AEAnalyzeChronoDial.label>
+	<AEAnalyzeChronoDial.description>Изучение строения изначального хроноциферблата для создание его реплики.</AEAnalyzeChronoDial.description>
 	
 	
 	
