@@ -20,6 +20,7 @@ namespace AnomaliesExpected
         public bool NotifyClockworkHandDay = true;
         public bool PatchDisableNotifyHealedAging = true;
         public bool DevDisableClockworkObelisk = false;
+        public bool ChronoDialEffect = true;
         public bool BrokenStatueDisableSpineBreaker = false;
         public bool BrokenStatueLetter = true;
         public bool DevModeInfo = false;
@@ -44,6 +45,7 @@ namespace AnomaliesExpected
             Scribe_Values.Look(ref NotifyClockworkHandDay, "NotifyClockworkHandDay", defaultValue: true);
             Scribe_Values.Look(ref PatchDisableNotifyHealedAging, "PatchDisableNotifyHealedAging", defaultValue: true);
             Scribe_Values.Look(ref DevDisableClockworkObelisk, "DevDisableClockworkObelisk", defaultValue: false);
+            Scribe_Values.Look(ref ChronoDialEffect, "ChronoDialEffect", defaultValue: true);
             Scribe_Values.Look(ref BrokenStatueDisableSpineBreaker, "BrokenStatueDisableSpineBreaker", defaultValue: false);
             Scribe_Values.Look(ref BrokenStatueLetter, "BrokenStatueLetter", defaultValue: true);
             Scribe_Values.Look(ref DevModeInfo, "DevModeInfo", defaultValue: false);

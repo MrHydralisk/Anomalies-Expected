@@ -23,6 +23,6 @@
 	
 	
 	
-	<AnomaliesExpected.ChronoPylon.CompInspectString.Day>Hora: {0}</AnomaliesExpected.ChronoPylon.CompInspectString.Day>
-	<AnomaliesExpected.ChronoPylon.CompInspectString.Night>Hora: Night</AnomaliesExpected.ChronoPylon.CompInspectString.Night>
+	<AnomaliesExpected.ChronoDial.CompInspectString.Day>Hora: {0}</AnomaliesExpected.ChronoDial.CompInspectString.Day>
+	<AnomaliesExpected.ChronoDial.CompInspectString.Night>Hora: Night</AnomaliesExpected.ChronoDial.CompInspectString.Night>
 </LanguageData>

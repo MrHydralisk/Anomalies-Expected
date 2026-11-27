@@ -21,6 +21,7 @@
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandHour>Notify of hour hand of Clockwork obelisk.</AnomaliesExpected.Settings.ObeliskClockwork.HandHour>
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandDay>Notify of day hand of Clockwork obelisk.</AnomaliesExpected.Settings.ObeliskClockwork.HandDay>	
 	<AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>Enable patch to hide healing notifications of rapid aging wounds. [Take effect on a game launch]</AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>
+	<AnomaliesExpected.Settings.ChronoDial.Effect>Show Chrono dial effect.</AnomaliesExpected.Settings.ChronoDial.Effect>	
 	
 	<AnomaliesExpected.Settings.BrokenStatue.DisableSpineBreaker>Will replace instant spine breaking effect of Broken Statue with normal attacks.</AnomaliesExpected.Settings.BrokenStatue.DisableSpineBreaker>
 	<AnomaliesExpected.Settings.BrokenStatue.Letter>Will get letter instead of message, when Broken Statue leaving containment.</AnomaliesExpected.Settings.BrokenStatue.Letter>

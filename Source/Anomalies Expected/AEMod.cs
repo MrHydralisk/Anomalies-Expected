@@ -49,6 +49,7 @@ namespace AnomaliesExpected
             options.CheckboxLabeled("AnomaliesExpected.Settings.ObeliskClockwork.HandDay".Translate().RawText, ref Settings.NotifyClockworkHandDay);
             options.CheckboxLabeled("AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging".Translate().RawText, ref Settings.PatchDisableNotifyHealedAging);
             options.CheckboxLabeled("Disable Clockwork Obelisk [In case enountered issue]", ref Settings.DevDisableClockworkObelisk);
+            options.CheckboxLabeled("AnomaliesExpected.Settings.ChronoDial.Effect".Translate().RawText, ref Settings.ChronoDialEffect);
             options.GapLine();
             options.CheckboxLabeled("AnomaliesExpected.Settings.BrokenStatue.DisableSpineBreaker".Translate(), ref Settings.BrokenStatueDisableSpineBreaker);
             options.CheckboxLabeled("AnomaliesExpected.Settings.BrokenStatue.Letter".Translate().RawText, ref Settings.BrokenStatueLetter);

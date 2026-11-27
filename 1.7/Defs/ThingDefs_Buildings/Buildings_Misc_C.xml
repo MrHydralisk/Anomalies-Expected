@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	
-	<ThingDef Name="AEChronoPylonBase" ParentName="BuildingBase" Abstract="True">
+	<ThingDef Name="AEChronoDialBase" ParentName="BuildingBase" Abstract="True">
 		<graphicData>
 			<graphicClass>Graphic_Single</graphicClass>
 			<shadowData>
@@ -49,12 +49,12 @@
 		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
 	</ThingDef>
 	
-	<ThingDef ParentName="AEChronoPylonBase">
-		<defName>AE_ChronoPylon</defName>
+	<ThingDef ParentName="AEChronoDialBase">
+		<defName>AE_ChronoDial</defName>
 		<label>chrono dial</label>
 		<description>A bioferrite replica of chrono sundial, fused with an archotech shard. Lights an area brightly enough to grow crops, but consumes a huge amount of power. Plants within its reach experience accelerated growth. Automatically turns itself off at night.</description>
 		<graphicData>
-			<texPath>Things/Building/AE_ChronoPylon</texPath>
+			<texPath>Things/Building/AE_ChronoDial</texPath>
 		</graphicData>
 		<thingCategories>
 			<li>BuildingsFurniture</li>
@@ -77,9 +77,8 @@
 			<Shard>1</Shard>
 		</killedLeavings>
 		<comps>
-			<li Class="AnomaliesExpected.CompProperties_ChronoPylon">
+			<li Class="AnomaliesExpected.CompProperties_ChronoDial">
 				<TicksFromWave>250</TicksFromWave><!-- x2 -->
-				<soundWorking>AE_ClockworkTickA</soundWorking>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
@@ -102,12 +101,12 @@
 		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
 	</ThingDef>
 	
-	<ThingDef ParentName="AEChronoPylonBase">
-		<defName>AE_ChronoPylonPrime</defName>
+	<ThingDef ParentName="AEChronoDialBase">
+		<defName>AE_ChronoDialPrime</defName>
 		<label>prime chrono dial</label>
 		<description>An anomalous sundial forged by an archotech, capable of warping the flow of time around nearby flora. Lights an area brightly enough to grow crops using an unknown internal power source, while drastically accelerating plant growth. Automatically turns itself off at night.</description>
 		<graphicData>
-			<texPath>Things/Building/AE_ChronoPylonPrime</texPath>
+			<texPath>Things/Building/AE_ChronoDialPrime</texPath>
 		</graphicData>
 		<thingCategories>
 			<li>BuildingsFurniture</li>
@@ -121,9 +120,8 @@
 			<uninstallWork>5000</uninstallWork>
 		</building>
 		<comps>
-			<li Class="AnomaliesExpected.CompProperties_ChronoPylon">
+			<li Class="AnomaliesExpected.CompProperties_ChronoDial">
 				<TicksFromWave>750</TicksFromWave><!-- x4 -->
-				<soundWorking>AE_ClockworkTickA</soundWorking>
 			</li>
 			<li Class="CompProperties_Schedule">
 				<!-- Match plant growing times -->

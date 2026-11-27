@@ -11,16 +11,14 @@ using Waylith.AssetBake;
 
 namespace AnomaliesExpected
 {
-    public class Comp_ChronoPylon : ThingComp
+    public class Comp_ChronoDial : ThingComp
     {
-        public CompProperties_ChronoPylon Props => (CompProperties_ChronoPylon)props;
+        public CompProperties_ChronoDial Props => (CompProperties_ChronoDial)props;
 
         public static readonly string[] RomanHours = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
         protected float Radius => parent.def.specialDisplayRadius;
         protected Map map => parent.Map;
-
-        private Sustainer sustainer;
 
         private static List<Plant> tmpPlants = new List<Plant>();
         public IEnumerable<IntVec3> GrowableCells;
@@ -40,18 +38,6 @@ namespace AnomaliesExpected
         public override void CompTickRare()
         {
             SendChronoWave();
-            if (!Props.soundWorking.NullOrUndefined())
-            {
-                if (sustainer == null || sustainer.Ended)
-                {
-                    sustainer = Props.soundWorking.TrySpawnSustainer(SoundInfo.InMap(parent));
-                }
-                sustainer.Maintain();
-            }
-            else if (sustainer != null && !sustainer.Ended)
-            {
-                sustainer.End();
-            }
         }
 
         public void SendChronoWave()
@@ -81,7 +67,7 @@ namespace AnomaliesExpected
                     map.mapDrawer.MapMeshDirty(plant.Position, MapMeshFlagDefOf.Things);
                 }
             }
-            if (!tmpPlants.Empty())
+            if (!tmpPlants.Empty() && AEMod.Settings.ChronoDialEffect)
             {
                 FleckMaker.Static(parent.TrueCenter(), map, FleckDefOf.PsycastAreaEffect, 2.33f);
             }
@@ -130,12 +116,12 @@ namespace AnomaliesExpected
             float curDayPercent = GenLocalDate.DayPercent(map);
             if (!daytimeRange.Includes(curDayPercent))
             {
-                inspectStrings.Add("AnomaliesExpected.ChronoPylon.CompInspectString.Night".Translate());
+                inspectStrings.Add("AnomaliesExpected.ChronoDial.CompInspectString.Night".Translate());
             }
             else
             {
                 int romanHourIndex = Mathf.Clamp(Mathf.FloorToInt(((curDayPercent - daytimeRange.TrueMin) / daytimeRange.Span) * 12f), 0, 11);
-                inspectStrings.Add("AnomaliesExpected.ChronoPylon.CompInspectString.Day".Translate(RomanHours[romanHourIndex]));
+                inspectStrings.Add("AnomaliesExpected.ChronoDial.CompInspectString.Day".Translate(RomanHours[romanHourIndex]));
             }
             return String.Join("\n", inspectStrings);
         }
