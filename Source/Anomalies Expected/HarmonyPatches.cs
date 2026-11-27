@@ -72,7 +72,7 @@ namespace AnomaliesExpected
             val.Patch(AccessTools.Method(typeof(MainTabWindow_Research), "DrawProjectInfo"), transpiler: new HarmonyMethod(patchType, "MTWR_ViewSize_Transpiler"));
             val.Patch(AccessTools.Method(typeof(MainTabWindow_Research), "DrawStartButton"), transpiler: new HarmonyMethod(patchType, "MTWR_ViewSize_Transpiler"));
             val.Patch(AccessTools.Method(typeof(MainTabWindow_Research), "DrawRightRect"), transpiler: new HarmonyMethod(patchType, "MTWR_ViewSize_Transpiler"));
-           
+
             if (AEMod.Settings.PatchDisableNotifyHealedAging)
             {
                 val.Patch(AccessTools.Method(typeof(Pawn_HealthTracker), "HealthTickInterval"), transpiler: new HarmonyMethod(patchType, "PHT_HealthTickInterval_Transpiler"));
@@ -93,7 +93,7 @@ namespace AnomaliesExpected
         {
             if (proj.knowledgeCategory != null)
             {
-                foreach(Def def in proj.UnlockedDefs)
+                foreach (Def def in proj.UnlockedDefs)
                 {
                     if (def is ThingDef thingDef && thingDef.hiddenWhileUndiscovered && Find.HiddenItemsManager.Hidden(thingDef))
                     {

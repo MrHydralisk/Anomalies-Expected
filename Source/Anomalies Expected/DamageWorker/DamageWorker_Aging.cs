@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
-using static HarmonyLib.Code;
-using Verse.Noise;
 
 namespace AnomaliesExpected
 {

@@ -16,7 +16,7 @@
 		<Configurations>1.5;1.6;1.7</Configurations>
     
 		<AssemblyTitle>Anomalies Expected</AssemblyTitle>
-		<Description/>
+		<Description />
 		<Company>Hydra Digital Development</Company>
 		<Product>Anomalies Expected</Product>
 		<Copyright>Copyright © 2026</Copyright>
@@ -53,14 +53,14 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-		<Publicize Include="Assembly-CSharp" MemberPattern="^(Verse\.AI\.(MentalBreaker\.(GetBreaksForIntensity|ChooseAnomalyBreak)|Group\.PsychicRitualToil_InvokeHorax\.(invokerPositions|targetPositions|chanterPositions|defenderPositions))|RimWorld\.Plant\.(GrowthPerTick|CurrentlyCultivated))"/>
-		<Publicize Include="Assembly-CSharp:RimWorld.PsychicRitualDef_InvocationCircle+RitualQualityOffsetCount"/>
+		<Publicize Include="Assembly-CSharp" MemberPattern="^(Verse\.AI\.(MentalBreaker\.(GetBreaksForIntensity|ChooseAnomalyBreak)|Group\.PsychicRitualToil_InvokeHorax\.(invokerPositions|targetPositions|chanterPositions|defenderPositions))|RimWorld\.Plant\.(GrowthPerTick|CurrentlyCultivated))" />
+		<Publicize Include="Assembly-CSharp:RimWorld.PsychicRitualDef_InvocationCircle+RitualQualityOffsetCount" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Krafs.Publicizer" Version="2.3.2" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all"/>
-		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4982-unstable"/>
-		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" IncludeAssets="compile" PrivateAssets="all"/>
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.2" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" />
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4982-unstable" />
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" IncludeAssets="compile" PrivateAssets="all" />
 	</ItemGroup>
 
 </Project>

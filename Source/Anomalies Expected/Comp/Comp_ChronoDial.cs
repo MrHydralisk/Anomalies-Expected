@@ -1,13 +1,9 @@
-﻿using CommunityToolkit.HighPerformance;
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Verse;
-using Verse.Noise;
-using Verse.Sound;
-using Waylith.AssetBake;
 
 namespace AnomaliesExpected
 {
