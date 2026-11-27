@@ -20,4 +20,9 @@
 		
 	<AnomaliesExpected.ObeliskClockwork.Clockhand.Label>Clockwork parts.</AnomaliesExpected.ObeliskClockwork.Clockhand.Label>
 	<AnomaliesExpected.ObeliskClockwork.Clockhand.Text>Your colonists noticed some objects on a ground. We don't know where it come from, but it looks like parts of a giant clockwork.</AnomaliesExpected.ObeliskClockwork.Clockhand.Text>
+	
+	
+	
+	<AnomaliesExpected.ChronoPylon.CompInspectString.Day>Hora: {0}</AnomaliesExpected.ChronoPylon.CompInspectString.Day>
+	<AnomaliesExpected.ChronoPylon.CompInspectString.Night>Hora: Night</AnomaliesExpected.ChronoPylon.CompInspectString.Night>
 </LanguageData>

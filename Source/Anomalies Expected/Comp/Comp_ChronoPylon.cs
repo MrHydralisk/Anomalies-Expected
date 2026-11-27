@@ -1,4 +1,5 @@
-﻿using RimWorld;
+﻿using CommunityToolkit.HighPerformance;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,6 +7,7 @@ using UnityEngine;
 using Verse;
 using Verse.Noise;
 using Verse.Sound;
+using Waylith.AssetBake;
 
 namespace AnomaliesExpected
 {
@@ -13,64 +15,77 @@ namespace AnomaliesExpected
     {
         public CompProperties_ChronoPylon Props => (CompProperties_ChronoPylon)props;
 
-        public CompPowerTrader PowerComp => powerCompCached ?? (powerCompCached = parent.TryGetComp<CompPowerTrader>());
-        private CompPowerTrader powerCompCached;
+        public static readonly string[] RomanHours = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
         protected float Radius => parent.def.specialDisplayRadius;
         protected Map map => parent.Map;
 
         private Sustainer sustainer;
-        public bool isPowered => PowerComp?.PowerOn ?? true;
 
-        private static List<Thing> tmpThings = new List<Thing>();
+        private static List<Plant> tmpPlants = new List<Plant>();
+        public IEnumerable<IntVec3> GrowableCells;
+        FloatRange daytimeRange = new FloatRange(0.25f, 0.75f);
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            GrowableCells = GenRadial.RadialCellsAround(parent.Position, Radius, true);
+            CompSchedule ScheduleComp = parent.TryGetComp<CompSchedule>();
+            if (ScheduleComp != null)
+            {
+                daytimeRange = new FloatRange(ScheduleComp.Props.startTime, ScheduleComp.Props.endTime);
+            }
+        }
 
         public override void CompTickRare()
         {
-            if (isPowered)
+            SendChronoWave();
+            if (!Props.soundWorking.NullOrUndefined())
             {
-                SendChronoWave();
-                if (!Props.soundWorking.NullOrUndefined())
+                if (sustainer == null || sustainer.Ended)
                 {
-                    if (sustainer == null || sustainer.Ended)
-                    {
-                        sustainer = Props.soundWorking.TrySpawnSustainer(SoundInfo.InMap(parent));
-                    }
-                    sustainer.Maintain();
+                    sustainer = Props.soundWorking.TrySpawnSustainer(SoundInfo.InMap(parent));
                 }
-                else if (sustainer != null && !sustainer.Ended)
-                {
-                    sustainer.End();
-                }
+                sustainer.Maintain();
+            }
+            else if (sustainer != null && !sustainer.Ended)
+            {
+                sustainer.End();
             }
         }
 
         public void SendChronoWave()
         {
-            tmpThings.Clear();
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(parent.Position, Radius, useCenter: true))
+            tmpPlants.Clear();
+            foreach (IntVec3 cell in GrowableCells)
             {
                 if (!cell.InBounds(map))
                 {
                     continue;
                 }
-                tmpThings.AddRangeUnique(cell.GetThingList(map));
-            }
-            for (int i = 0; i < tmpThings.Count; i++)
-            {
-                Thing thing = tmpThings[i];
-                if (thing is Plant plant)
+                Plant plant = cell.GetPlant(map);
+                if (plant != null && !(plant.def.Size.Area > 1 && tmpPlants.Contains(plant)))
                 {
-                    float oldGrowth = plant.Growth;
-                    bool isMature = plant.LifeStage == PlantLifeStage.Mature;
-                    plant.Age += Props.TicksFromWave;
-                    plant.Growth += Props.TicksFromWave * plant.GrowthPerTick;
-                    if (((!isMature && plant.LifeStage == PlantLifeStage.Mature) || (int)(oldGrowth * 10f) != (int)(plant.Growth * 10f)) && plant.CurrentlyCultivated())
-                    {
-                        map.mapDrawer.MapMeshDirty(plant.Position, MapMeshFlagDefOf.Things);
-                    }
+                    tmpPlants.Add(plant);
                 }
             }
-            tmpThings.Clear();
+            for (int i = 0; i < tmpPlants.Count; i++)
+            {
+                Plant plant = tmpPlants[i];
+                float oldGrowth = plant.Growth;
+                bool isMature = plant.LifeStage == PlantLifeStage.Mature;
+                plant.Age += Props.TicksFromWave;
+                plant.Growth += Props.TicksFromWave * plant.GrowthPerTick;
+                if (((!isMature && plant.LifeStage == PlantLifeStage.Mature) || (int)(oldGrowth * 10f) != (int)(plant.Growth * 10f)) && plant.CurrentlyCultivated())
+                {
+                    map.mapDrawer.MapMeshDirty(plant.Position, MapMeshFlagDefOf.Things);
+                }
+            }
+            if (!tmpPlants.Empty())
+            {
+                FleckMaker.Static(parent.TrueCenter(), map, FleckDefOf.PsycastAreaEffect, 2.33f);
+            }
+            tmpPlants.Clear();
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -78,6 +93,16 @@ namespace AnomaliesExpected
             foreach (Gizmo gizmo in base.CompGetGizmosExtra())
             {
                 yield return gizmo;
+            }
+            if (DesignatorUtility.FindAllowedDesignator<Designator_ZoneAdd_Growing>() != null)
+            {
+                Command_Action command_Action = new Command_Action();
+                command_Action.action = MakeMatchingGrowZone;
+                command_Action.hotKey = KeyBindingDefOf.Misc2;
+                command_Action.defaultDesc = "CommandSunLampMakeGrowingZoneDesc".Translate();
+                command_Action.icon = ContentFinder<Texture2D>.Get("UI/Designators/ZoneCreate_Growing");
+                command_Action.defaultLabel = "CommandSunLampMakeGrowingZoneLabel".Translate();
+                yield return command_Action;
             }
             if (DebugSettings.ShowDevGizmos)
             {
@@ -93,25 +118,26 @@ namespace AnomaliesExpected
             }
         }
 
-        public override void PostExposeData()
+        private void MakeMatchingGrowZone()
         {
-            //Scribe_Values.Look(ref TickTillNextSpawn, "TickTillNextSpawn", Props.TickPerSpawn);
-            //Scribe_References.Look(ref Source, "Source");
+            Designator_ZoneAdd_Growing designator = DesignatorUtility.FindAllowedDesignator<Designator_ZoneAdd_Growing>();
+            designator.DesignateMultiCell(GrowableCells.Where((IntVec3 iv3) => designator.CanDesignateCell(iv3).Accepted));
         }
 
-        //public override string CompInspectStringExtra()
-        //{
-        //    List<string> inspectStrings = new List<string>();
-        //    if (isConnected)
-        //    {
-        //        inspectStrings.Add("AnomaliesExpected.BloodPump.Connected".Translate(Source.LabelCap));
-        //        inspectStrings.Add("AnomaliesExpected.BloodPump.TimeTillSpawn".Translate(TickTillNextSpawn.ToStringTicksToPeriod()));
-        //    }
-        //    else
-        //    {
-        //        inspectStrings.Add("AnomaliesExpected.BloodPump.NotConnected".Translate());
-        //    }
-        //    return String.Join("\n", inspectStrings);
-        //}
+        public override string CompInspectStringExtra()
+        {
+            List<string> inspectStrings = new List<string>();
+            float curDayPercent = GenLocalDate.DayPercent(map);
+            if (!daytimeRange.Includes(curDayPercent))
+            {
+                inspectStrings.Add("AnomaliesExpected.ChronoPylon.CompInspectString.Night".Translate());
+            }
+            else
+            {
+                int romanHourIndex = Mathf.Clamp(Mathf.FloorToInt(((curDayPercent - daytimeRange.TrueMin) / daytimeRange.Span) * 12f), 0, 11);
+                inspectStrings.Add("AnomaliesExpected.ChronoPylon.CompInspectString.Day".Translate(RomanHours[romanHourIndex]));
+            }
+            return String.Join("\n", inspectStrings);
+        }
     }
 }

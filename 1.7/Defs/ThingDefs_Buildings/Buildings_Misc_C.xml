@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	
+	<ThingDef Name="AEChronoPylonBase" ParentName="BuildingBase" Abstract="True">
+		<graphicData>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shadowData>
+				<volume>(0.58, 0.35, 0.25)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+			<damageData>
+				<rect>(0.2,0.2,0.6,0.6)</rect>
+			</damageData>
+		</graphicData>
+		<tickerType>Rare</tickerType>
+		<altitudeLayer>Building</altitudeLayer>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<passability>PassThroughOnly</passability>
+		<rotatable>false</rotatable>
+		<noRightClickDraftAttack>true</noRightClickDraftAttack>
+		<tradeability>Sellable</tradeability>
+		<statBases>
+			<Mass>5</Mass>
+		</statBases>
+		<fillPercent>0.25</fillPercent>
+		<pathCost>30</pathCost>
+		<specialDisplayRadius>4.5</specialDisplayRadius>
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+			<ai_neverTrashThis>true</ai_neverTrashThis>
+			<destroySound>BuildingDestroyed_Metal_Small</destroySound>
+			<buildingTags>
+				<li>Anomaly</li>
+			</buildingTags>
+		</building>
+		<resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Glower">
+				<overlightRadius>5.5</overlightRadius>
+				<glowRadius>10</glowRadius>
+				<glowColor>(370,370,370,0)</glowColor>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_GlowRadius</li>
+		</placeWorkers>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+	</ThingDef>
+	
+	<ThingDef ParentName="AEChronoPylonBase">
+		<defName>AE_ChronoPylon</defName>
+		<label>chrono dial</label>
+		<description>A bioferrite replica of chrono sundial, fused with an archotech shard. Lights an area brightly enough to grow crops, but consumes a huge amount of power. Plants within its reach experience accelerated growth. Automatically turns itself off at night.</description>
+		<graphicData>
+			<texPath>Things/Building/AE_ChronoPylon</texPath>
+		</graphicData>
+		<thingCategories>
+			<li>BuildingsFurniture</li>
+		</thingCategories>
+		<designationCategory>Anomaly</designationCategory>
+		<statBases>
+			<MaxHitPoints>225</MaxHitPoints>
+			<WorkToBuild>7500</WorkToBuild>
+			<Flammability>0.25</Flammability>
+			<Beauty>2</Beauty>
+		</statBases>
+		<building>
+			<uninstallWork>2500</uninstallWork>
+		</building>
+		<costList>
+			<Bioferrite>75</Bioferrite>
+			<Shard>1</Shard>
+		</costList>
+		<killedLeavings>
+			<Shard>1</Shard>
+		</killedLeavings>
+		<comps>
+			<li Class="AnomaliesExpected.CompProperties_ChronoPylon">
+				<TicksFromWave>250</TicksFromWave><!-- x2 -->
+				<soundWorking>AE_ClockworkTickA</soundWorking>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>1700</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Schedule">
+				<!-- Match plant growing times -->
+				<startTime>0.25</startTime>
+				<endTime>0.8</endTime>
+				<offMessage>Off for plant resting period</offMessage>
+			</li>
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>3</heatPerSecond>
+			</li>
+		</comps>
+		<researchPrerequisites>
+			<li>AEBloodPump</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+	</ThingDef>
+	
+	<ThingDef ParentName="AEChronoPylonBase">
+		<defName>AE_ChronoPylonPrime</defName>
+		<label>prime chrono dial</label>
+		<description>An anomalous sundial forged by an archotech, capable of warping the flow of time around nearby flora. Lights an area brightly enough to grow crops using an unknown internal power source, while drastically accelerating plant growth. Automatically turns itself off at night.</description>
+		<graphicData>
+			<texPath>Things/Building/AE_ChronoPylonPrime</texPath>
+		</graphicData>
+		<thingCategories>
+			<li>BuildingsFurniture</li>
+		</thingCategories>
+		<useHitPoints>False</useHitPoints>
+		<statBases>
+			<Flammability>0</Flammability>
+			<Beauty>10</Beauty>
+		</statBases>
+		<building>
+			<uninstallWork>5000</uninstallWork>
+		</building>
+		<comps>
+			<li Class="AnomaliesExpected.CompProperties_ChronoPylon">
+				<TicksFromWave>750</TicksFromWave><!-- x4 -->
+				<soundWorking>AE_ClockworkTickA</soundWorking>
+			</li>
+			<li Class="CompProperties_Schedule">
+				<!-- Match plant growing times -->
+				<startTime>0.25</startTime>
+				<endTime>0.8</endTime>
+				<offMessage>Off for plant resting period</offMessage>
+			</li>
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>3</heatPerSecond>
+			</li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

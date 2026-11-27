@@ -32,7 +32,7 @@
 	<PropertyGroup Condition="'$(Configuration)' == '1.6'">
 		<OutputPath>..\..\1.6\Assemblies\</OutputPath>
 		<DefineConstants>TRACE;v1_6</DefineConstants>
-		<Optimize>true</Optimize>	
+		<Optimize>true</Optimize>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)' == '1.7'">
@@ -53,8 +53,7 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-		<Publicize Include="Assembly-CSharp" MemberPattern="^Verse\.AI\.(MentalBreaker\.(GetBreaksForIntensity|ChooseAnomalyBreak)|Group\.PsychicRitualToil_InvokeHorax\.(invokerPositions|targetPositions|chanterPositions|defenderPositions))"/>
-    <Publicize Include="Assembly-CSharp" MemberPattern="^RimWorld\.Plant\.(GrowthPerTick|CurrentlyCultivated)" />
+		<Publicize Include="Assembly-CSharp" MemberPattern="^(Verse\.AI\.(MentalBreaker\.(GetBreaksForIntensity|ChooseAnomalyBreak)|Group\.PsychicRitualToil_InvokeHorax\.(invokerPositions|targetPositions|chanterPositions|defenderPositions))|RimWorld\.Plant\.(GrowthPerTick|CurrentlyCultivated))"/>
 		<Publicize Include="Assembly-CSharp:RimWorld.PsychicRitualDef_InvocationCircle+RitualQualityOffsetCount"/>
 	</ItemGroup>
 
