@@ -21,7 +21,8 @@
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandHour>Уведомлять о часовой стрелке Часового Обелиска.</AnomaliesExpected.Settings.ObeliskClockwork.HandHour>
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandDay>Уведомлять о дневной стрелке Часового Обелиска.</AnomaliesExpected.Settings.ObeliskClockwork.HandDay>
 	<AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>Включить патч, чтобы скрыть уведомления о вылечивании раны от быстрого старения. [Вступает в силу при запуске игры]</AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>
-	
+	<AnomaliesExpected.Settings.ChronoDial.Effect>Show Chrono dial effect.</AnomaliesExpected.Settings.ChronoDial.Effect>
+
 	<AnomaliesExpected.Settings.ResearchTab.Unlock>Попытаться разблокировать Anomalies Expected исследовательские проекты</AnomaliesExpected.Settings.ResearchTab.Unlock>
 	
 	<AnomaliesExpected.Settings.DevMode.Info>Показывать дополнительную информации для отладки.</AnomaliesExpected.Settings.DevMode.Info>

@@ -52,7 +52,7 @@
 	<ThingDef ParentName="AEChronoDialBase">
 		<defName>AE_ChronoDial</defName>
 		<label>chrono dial</label>
-		<description>A bioferrite replica of chrono sundial, fused with an archotech shard. Lights an area brightly enough to grow crops, but consumes a huge amount of power. Plants within its reach experience accelerated growth. Automatically turns itself off at night.</description>
+		<description>A bioferrite replica of prime chrono sundial, fused with an archotech shard. Lights an area brightly enough to grow crops, but consumes a huge amount of power. Plants within its reach experience accelerated growth. Automatically turns itself off at night.</description>
 		<graphicData>
 			<texPath>Things/Building/AE_ChronoDial</texPath>
 		</graphicData>

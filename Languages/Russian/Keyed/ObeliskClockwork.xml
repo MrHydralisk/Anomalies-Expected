@@ -20,4 +20,9 @@
 		
 	<AnomaliesExpected.ObeliskClockwork.Clockhand.Label>Детали часового механизма.</AnomaliesExpected.ObeliskClockwork.Clockhand.Label>
 	<AnomaliesExpected.ObeliskClockwork.Clockhand.Text>Ваши поселенцы заметили на земле какие-то объекты. Мы не знаем, откуда они взялись, но они выглядят как детали гигантского часового механизма.</AnomaliesExpected.ObeliskClockwork.Clockhand.Text>
+	
+	
+	
+	<AnomaliesExpected.ChronoDial.CompInspectString.Day>Hora: {0}</AnomaliesExpected.ChronoDial.CompInspectString.Day>
+	<AnomaliesExpected.ChronoDial.CompInspectString.Night>Hora: Ночь</AnomaliesExpected.ChronoDial.CompInspectString.Night>
 </LanguageData>
