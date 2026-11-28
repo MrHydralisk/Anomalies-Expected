@@ -21,7 +21,21 @@ namespace AnomaliesExpected
         public bool isHavingSpeedometer => trackedSpeedometers.Any((Comp_Speedometer cs) => cs.parent.SpawnedOrAnyParentSpawned);
         public Thing curClockworkObelisk;
         public int tickToSpawnClockworkCheck = -1;
+
         public int lastTickTimePrison = -1;
+        public IntRange tickPerReleaseTimePrison = new IntRange(1200000, 7200000);//20~120
+        public int TickTillReleaseTimePrison
+        {
+            get
+            {
+                if (tickTillReleaseTimePrison < 0)
+                {
+                    tickTillReleaseTimePrison = 30000;// tickPerReleaseTimePrison.RandomInRange;
+                }
+                return tickTillReleaseTimePrison;
+            }
+        }
+        private int tickTillReleaseTimePrison = -1;
 
         public GameComponent_AnomaliesExpected(Game game)
         {
@@ -228,29 +242,39 @@ namespace AnomaliesExpected
             //        toLog+=$"\n[Anomalies Expected] Speedometer tick {speedometer.parent.Label} {speedometer.parent.Spawned} {speedometer.parent.SpawnedOrAnyParentSpawned} {speedometer.parent.SpawnedParentOrMe}";
             //    Log.Message(toLog);
             //}
-            if (Find.TickManager.TicksGame % 2500 == 0 && tickToSpawnClockworkCheck > 0)
+            if (Find.TickManager.TicksGame % 2500 == 0)
             {
-                if (isHavingSpeedometer)
+                if (!TimePrisonPawns.NullOrEmpty() && Find.TickManager.TicksGame > lastTickTimePrison + TickTillReleaseTimePrison)
                 {
-                    if (curClockworkObelisk == null && Find.TickManager.TicksGame > tickToSpawnClockworkCheck && !AEMod.Settings.DevDisableClockworkObelisk)
+                    lastTickTimePrison = Find.TickManager.TicksGame;
+                    tickTillReleaseTimePrison = -1;
+                    Map map = Find.AnyPlayerHomeMap;
+                    TakePawnFromTimePrison(DropCellFinder.RandomDropSpot(map), map);
+                }
+                if (tickToSpawnClockworkCheck > 0)
+                {
+                    if (isHavingSpeedometer)
+                    {
+                        if (curClockworkObelisk == null && Find.TickManager.TicksGame > tickToSpawnClockworkCheck && !AEMod.Settings.DevDisableClockworkObelisk)
+                        {
+                            tickToSpawnClockworkCheck = -1;
+                            IncidentParms incidentParms = new IncidentParms();
+                            incidentParms.target = Find.AnyPlayerHomeMap;
+                            Thing monolith = Find.Anomaly.monolith;
+                            if (monolith != null && monolith.Spawned)
+                            {
+                                incidentParms.target = monolith.MapHeld;
+                            }
+                            incidentParms.forced = true;
+                            incidentParms.bypassStorytellerSettings = true;
+                            //Log.Message($"[Anomalies Expected] Spawning Clockwork Obelisk incident in hour");
+                            Find.Storyteller.incidentQueue.Add(IncidentDefOfLocal.AE_IncidentDef_ObeliskClockworkSpawn, Find.TickManager.TicksGame + Rand.Range(0, 2500), incidentParms);
+                        }
+                    }
+                    else
                     {
                         tickToSpawnClockworkCheck = -1;
-                        IncidentParms incidentParms = new IncidentParms();
-                        incidentParms.target = Find.AnyPlayerHomeMap;
-                        Thing monolith = Find.Anomaly.monolith;
-                        if (monolith != null && monolith.Spawned)
-                        {
-                            incidentParms.target = monolith.MapHeld;
-                        }
-                        incidentParms.forced = true;
-                        incidentParms.bypassStorytellerSettings = true;
-                        //Log.Message($"[Anomalies Expected] Spawning Clockwork Obelisk incident in hour");
-                        Find.Storyteller.incidentQueue.Add(IncidentDefOfLocal.AE_IncidentDef_ObeliskClockworkSpawn, Find.TickManager.TicksGame + Rand.Range(0, 2500), incidentParms);
                     }
-                }
-                else
-                {
-                    tickToSpawnClockworkCheck = -1;
                 }
             }
         }
@@ -305,6 +329,13 @@ namespace AnomaliesExpected
                 Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
             }
             TimePrisonPawns.Add(pawn);
+            Hediff_SpeedometerFragmentLevel hediffSpeedometerFragment = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOfLocal.Hediff_AESpeedometerFragment) as Hediff_SpeedometerFragmentLevel;
+            if (hediffSpeedometerFragment == null)
+            {
+                hediffSpeedometerFragment = HediffMaker.MakeHediff(HediffDefOfLocal.Hediff_AESpeedometerFragment, pawn) as Hediff_SpeedometerFragmentLevel;
+                pawn.health.AddHediff(hediffSpeedometerFragment);
+            }
+            hediffSpeedometerFragment.StoreRelations();
             lastTickTimePrison = Mathf.Max(lastTickTimePrison, Find.TickManager.TicksGame);
         }
 
@@ -315,6 +346,26 @@ namespace AnomaliesExpected
             {
                 GenSpawn.Spawn(pawn, cell, map);
                 TimePrisonPawns.Remove(pawn);
+                Hediff_SpeedometerFragmentLevel hediffSpeedometerFragment = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOfLocal.Hediff_AESpeedometerFragment) as Hediff_SpeedometerFragmentLevel;
+                if (hediffSpeedometerFragment == null)
+                {
+                    hediffSpeedometerFragment = HediffMaker.MakeHediff(HediffDefOfLocal.Hediff_AESpeedometerFragment, pawn) as Hediff_SpeedometerFragmentLevel;
+                    pawn.health.AddHediff(hediffSpeedometerFragment);
+                }
+                else
+                {
+                    hediffSpeedometerFragment.RestoreRelations();
+                }
+                if (pawn.Faction != Faction.OfPlayer)
+                {
+                    Log.Message($"pawn.Faction {pawn.Faction}");
+                    pawn.SetFaction(Faction.OfPlayer);
+                }
+                if (pawn.InMentalState)
+                {
+                    Log.Message($"pawn.InMentalState {pawn.InMentalState}");
+                    pawn.mindState.mentalStateHandler.Reset();
+                }
             }
             return pawn;
         }

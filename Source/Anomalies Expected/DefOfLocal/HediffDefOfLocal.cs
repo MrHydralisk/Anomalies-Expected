@@ -24,5 +24,6 @@ namespace AnomaliesExpected
         [MayRequireAnomaly]
         public static HediffDef AE_FleshmassOrganogenesisCore;
         public static HediffDef AEAging;
+        public static HediffDef Hediff_AESpeedometerFragment;
     }
 }

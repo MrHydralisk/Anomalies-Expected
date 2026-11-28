@@ -361,18 +361,9 @@ namespace AnomaliesExpected
             GameComponent_AnomaliesExpected.instance.PutPawnInTimePrison(caster);
             foreach (Pawn otherPawn in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
             {
-                List<DirectPawnRelation> directPawnRelations = otherPawn?.relations?.DirectRelations.Where(dpr => dpr.otherPawn == caster).ToList();
-                if (!directPawnRelations.NullOrEmpty())
-                {
-                    foreach (DirectPawnRelation directPawnRelation in directPawnRelations)
-                    {
-                        otherPawn.relations.RemoveDirectRelation(directPawnRelation);
-                    }
-                }
                 otherPawn.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(caster);
             }
             Find.PlayLog?.AllEntries?.RemoveAll(entry => entry.Concerns(caster));
-            caster.relations?.ClearAllRelations();
             if (!parent.Destroyed)
             {
                 parent.Destroy();
