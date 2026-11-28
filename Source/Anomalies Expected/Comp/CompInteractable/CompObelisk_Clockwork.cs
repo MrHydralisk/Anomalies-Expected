@@ -344,8 +344,9 @@ namespace AnomaliesExpected
                 caster.health.RemoveHediff(hediff);
                 break;
             }
-            StudyUnlocks.UnlockStudyNoteManual(5);
             Find.TickManager.Pause();
+            StudyUnlocks.UnlockStudyNoteManual(5);
+            GameVictoryUtility.ShowCredits("AnomaliesExpected.ObeliskClockwork.Credits".Translate(caster.Named("PAWN")), SongDefOf.AnomalyCreditsSong);
             ThingWithComps parts = ThingMaker.MakeThing(Props.ClockworkPartDef) as ThingWithComps;
             CompAEStudyUnlocks compAEStudyUnlocks = parts.GetComp<CompAEStudyUnlocks>();
             if (compAEStudyUnlocks != null)
@@ -358,6 +359,20 @@ namespace AnomaliesExpected
             bool isPlaced = GenPlace.TryPlaceThing(parts, caster.PositionHeld, caster.MapHeld, ThingPlaceMode.Near, null);
             Find.LetterStack.ReceiveLetter("AnomaliesExpected.ObeliskClockwork.Clockhand.Label".Translate(), "AnomaliesExpected.ObeliskClockwork.Clockhand.Text".Translate(), LetterDefOf.NeutralEvent, isPlaced ? parts : caster);
             GameComponent_AnomaliesExpected.instance.PutPawnInTimePrison(caster);
+            foreach (Pawn otherPawn in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            {
+                List<DirectPawnRelation> directPawnRelations = otherPawn?.relations?.DirectRelations.Where(dpr => dpr.otherPawn == caster).ToList();
+                if (!directPawnRelations.NullOrEmpty())
+                {
+                    foreach (DirectPawnRelation directPawnRelation in directPawnRelations)
+                    {
+                        otherPawn.relations.RemoveDirectRelation(directPawnRelation);
+                    }
+                }
+                otherPawn.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(caster);
+            }
+            Find.PlayLog?.AllEntries?.RemoveAll(entry => entry.Concerns(caster));
+            caster.relations?.ClearAllRelations();
             if (!parent.Destroyed)
             {
                 parent.Destroy();
