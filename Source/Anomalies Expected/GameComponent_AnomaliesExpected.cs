@@ -248,8 +248,17 @@ namespace AnomaliesExpected
                 {
                     lastTickTimePrison = Find.TickManager.TicksGame;
                     tickTillReleaseTimePrison = -1;
-                    Map map = Find.AnyPlayerHomeMap;
-                    TakePawnFromTimePrison(DropCellFinder.RandomDropSpot(map), map);
+                    IncidentParms incidentParms = new IncidentParms();
+                    incidentParms.target = Find.AnyPlayerHomeMap;
+                    Thing monolith = Find.Anomaly.monolith;
+                    if (monolith != null && monolith.Spawned)
+                    {
+                        incidentParms.target = monolith.MapHeld;
+                    }
+                    incidentParms.forced = true;
+                    incidentParms.bypassStorytellerSettings = true;
+                    //Log.Message($"[Anomalies Expected] Spawning Time Prisoner incident in hour");
+                    Find.Storyteller.incidentQueue.Add(IncidentDefOfLocal.AE_IncidentDef_CreepJoinerJoin_TimePrisoner, Find.TickManager.TicksGame + Rand.Range(0, 2500), incidentParms);
                 }
                 if (tickToSpawnClockworkCheck > 0)
                 {
@@ -355,16 +364,6 @@ namespace AnomaliesExpected
                 else
                 {
                     hediffSpeedometerFragment.RestoreRelations();
-                }
-                if (pawn.Faction != Faction.OfPlayer)
-                {
-                    Log.Message($"pawn.Faction {pawn.Faction}");
-                    pawn.SetFaction(Faction.OfPlayer);
-                }
-                if (pawn.InMentalState)
-                {
-                    Log.Message($"pawn.InMentalState {pawn.InMentalState}");
-                    pawn.mindState.mentalStateHandler.Reset();
                 }
             }
             return pawn;

@@ -8,15 +8,26 @@ namespace AnomaliesExpected
     public class Hediff_SpeedometerFragmentLevel : Hediff_Level
     {
         private List<DirectPawnRelation> directRelations = new List<DirectPawnRelation>();
+        public long AgeBiologicalTicksFrozen
+        {
+            get
+            {
+                if (ageBiologicalTicksFrozen == -1)
+                {
+                    ageBiologicalTicksFrozen = pawn.ageTracker.AgeBiologicalTicks;
+                }
+                return ageBiologicalTicksFrozen;
+            }
+        }
+        protected long ageBiologicalTicksFrozen = -1;
 
         public override void Tick()
         {
             base.Tick();
-            pawn.ageTracker.AgeTickMothballed(-1);
-            //if (pawn.IsHashIntervalTick(60000) && pawn.IsSlaveOfColony && !SlaveRebellionUtility.IsRebelling(pawn) && Rand.Chance(level / 6f))
-            //{
-            //    SlaveRebellionUtility.StartSlaveRebellion(pawn, true);
-            //}
+            if (pawn.IsHashIntervalTick(5000) && pawn.Spawned)
+            {
+                pawn.ageTracker.AgeTickMothballed((int)(AgeBiologicalTicksFrozen - pawn.ageTracker.AgeBiologicalTicks));
+            }
         }
 
         public void StoreRelations()
@@ -157,6 +168,7 @@ namespace AnomaliesExpected
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref ageBiologicalTicksFrozen, "ageBiologicalTicksFrozen", -1);
             Scribe_Collections.Look(ref directRelations, "directRelations", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

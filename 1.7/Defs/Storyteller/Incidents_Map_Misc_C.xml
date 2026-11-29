@@ -28,5 +28,21 @@
 			</li>
 		</modExtensions>
 	</IncidentDef>
+  
+	<IncidentDef>
+		<defName>AE_IncidentDef_CreepJoinerJoin_TimePrisoner</defName>
+		<label>time prisoner creepjoiner join</label>
+		<category>Misc</category>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>AnomaliesExpected.IncidentWorker_DeployFromQuest</workerClass>
+		<questScriptDef>AE_CreepJoinerArrival_TimePrisoner</questScriptDef>
+		<baseChance>0</baseChance>
+		<requireColonistsPresent>True</requireColonistsPresent>
+		<modExtensions>
+			<li Class="AnomaliesExpected.IncidentDefExtension"/>
+		</modExtensions>
+	</IncidentDef>
 
 </Defs>

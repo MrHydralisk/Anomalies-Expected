@@ -13,12 +13,12 @@ namespace AnomaliesExpected
             }
             if (def.questScriptDef != null)
             {
-                if (!def.questScriptDef.CanRun(parms.points, null))
+                if (!def.questScriptDef.CanRun(parms.points, parms.target))
                 {
                     return false;
                 }
             }
-            else if (parms.questScriptDef != null && !parms.questScriptDef.CanRun(parms.points, null))
+            else if (parms.questScriptDef != null && !parms.questScriptDef.CanRun(parms.points, parms.target))
             {
                 return false;
             }
