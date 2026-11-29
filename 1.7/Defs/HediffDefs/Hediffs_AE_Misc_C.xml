@@ -5,7 +5,7 @@
 		<defName>Hediff_AESpeedometerFragment</defName>
 		<hediffClass>AnomaliesExpected.Hediff_SpeedometerFragmentLevel</hediffClass>
 		<label>speedometer fragment</label>
-		<description>The leftover fragments of implanted Speedometer accelerates and decelerates all processes within the host body. Switch triggers randomly.</description>
+		<description>Remaining fragments of an implanted Speedometer embedded within the host's body, periodically accelerating and decelerating all biological processes. Because the shards are unstable, they cycle unpredictably between accelerated and decelerated states on their own. Having been severed from the normal flow of time, the host no longer ages and no longer suffers from catastrophic energy discharge.</description>
 		<initialSeverity>3</initialSeverity>
 		<minSeverity>0</minSeverity>
 		<maxSeverity>4</maxSeverity>

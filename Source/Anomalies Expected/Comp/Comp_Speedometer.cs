@@ -207,7 +207,7 @@ namespace AnomaliesExpected
             }
             if (activateBy != null)
             {
-                if (activateBy.health.hediffSet.HasHediff(Props.AccelerationHediffDef))
+                if (activateBy.health.hediffSet.HasHediff(Props.AccelerationHediffDef) || activateBy.health.hediffSet.HasHediff(HediffDefOfLocal.Hediff_AESpeedometerFragment))
                 {
                     return "AlreadyHasHediff".Translate(Props.AccelerationHediffDef.label);
                 }
