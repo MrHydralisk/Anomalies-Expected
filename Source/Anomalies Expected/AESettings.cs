@@ -1,4 +1,5 @@
-﻿using Verse;
+﻿using System.Collections.Generic;
+using Verse;
 
 namespace AnomaliesExpected
 {
@@ -25,6 +26,12 @@ namespace AnomaliesExpected
         public bool BrokenStatueLetter = true;
         public bool DevModeInfo = false;
         public bool IsIgnoringObserver = false;
+        public List<string> FinishedEndings = new List<string>();
+
+        public void OpenEnding(string thingDef)
+        {
+            FinishedEndings.AddDistinct(thingDef);
+        }
 
         public override void ExposeData()
         {
@@ -50,6 +57,14 @@ namespace AnomaliesExpected
             Scribe_Values.Look(ref BrokenStatueLetter, "BrokenStatueLetter", defaultValue: true);
             Scribe_Values.Look(ref DevModeInfo, "DevModeInfo", defaultValue: false);
             Scribe_Values.Look(ref IsIgnoringObserver, "IsIgnoringObserver", defaultValue: false);
+            Scribe_Collections.Look(ref FinishedEndings, "FinishedEndings", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (FinishedEndings == null)
+                {
+                    FinishedEndings = new List<string>();
+                }
+            }
         }
     }
 }

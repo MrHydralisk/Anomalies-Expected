@@ -347,6 +347,7 @@ namespace AnomaliesExpected
             Find.TickManager.Pause();
             StudyUnlocks.UnlockStudyNoteManual(5);
             GameVictoryUtility.ShowCredits("AnomaliesExpected.ObeliskClockwork.Credits".Translate(caster.Named("PAWN")), SongDefOf.AnomalyCreditsSong);
+            AEMod.Settings.OpenEnding(parent.def.defName);
             ThingWithComps parts = ThingMaker.MakeThing(Props.ClockworkPartDef) as ThingWithComps;
             CompAEStudyUnlocks compAEStudyUnlocks = parts.GetComp<CompAEStudyUnlocks>();
             if (compAEStudyUnlocks != null)
