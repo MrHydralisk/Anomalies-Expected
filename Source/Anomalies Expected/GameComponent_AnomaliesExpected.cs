@@ -30,7 +30,7 @@ namespace AnomaliesExpected
             {
                 if (tickTillReleaseTimePrison < 0)
                 {
-                    tickTillReleaseTimePrison = 30000;// tickPerReleaseTimePrison.RandomInRange;
+                    tickTillReleaseTimePrison = tickPerReleaseTimePrison.RandomInRange;
                 }
                 return tickTillReleaseTimePrison;
             }
