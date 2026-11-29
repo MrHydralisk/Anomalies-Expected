@@ -30,5 +30,6 @@ namespace AnomaliesExpected
         public static ThingDef AE_AtmosphericController;
         public static ThingDef AE_Speedometer;
         public static ThingDef AE_Watcher;
+        public static ThingDef AE_ChronoDialPrime;
     }
 }

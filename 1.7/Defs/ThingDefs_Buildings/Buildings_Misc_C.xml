@@ -133,6 +133,28 @@
 				<compClass>CompHeatPusherPowered</compClass>
 				<heatPerSecond>3</heatPerSecond>
 			</li>
+			<li Class="CompProperties_Studiable">
+				<frequencyTicks>120000</frequencyTicks>
+				<knowledgeCategory>Advanced</knowledgeCategory>
+				<anomalyKnowledge>1</anomalyKnowledge>
+				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+				<showToggleGizmo>true</showToggleGizmo>
+			</li>
+			<li Class="AnomaliesExpected.CompProperties_AEStudyUnlocks">
+				<compClass>AnomaliesExpected.CompAEStudyUnlocks</compClass>
+				<studyNotesManualUnlockable>
+					<li Class="AnomaliesExpected.AEStudyNote">
+						<AnomalyDesc>An anomalous sundial forged by an archotech, capable of warping the flow of time around nearby flora. Lights an area brightly enough to grow crops using an unknown internal power source, while drastically accelerating plant growth. Automatically turns itself off at night.\n\nClassified as Class-0 (Safe) anomaly.</AnomalyDesc>
+						<threshold>0.01</threshold>
+						<label>#1/1 Prime Chrono Dial study report</label>
+						<text>Glowing Hope\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nPost-recovery debriefing with {PAWN_nameDef} regarding their escape from an extradimensional anomaly repository using the prime chrono dial. Testimony confirms the artifact's localized temporal acceleration properties and explains how its chrono-energy interacted with residual Speedometer fragments to enable their return.\n\nDebrief:\nDuring the interview, {PAWN_nameDef} revealed their prolonged stay inside a non-Euclidean facility located in some dark dimension. It was filled with a wide variety of anomalous objects, some of which are noted below:\n- industrial-looking machines,\n- giant moving freezers,\n- power generators feeding on the pain of living beings,\n- a box of tiny bricks,\n- giant trees,\n- some jewelry and random dishes.\n\nAmong all of that, {PAWN_nameDef} noticed a warm, sun-like glow surrounded by thriving plants. It looked like an ancient sundial displaying the time of day with its shadow, which was surprising considering there was neither a sun nor a normal flow of time in that place. {PAWN_nameDef} saw several familiar plants growing abnormally fast near this sundial, and theorized that this could be their ticket back home. After endless attempts at clashing the sundial's chrono-energy with the one from Speedometer fragments in their body, which often resulted in landing in the wrong space or the wrong time, they finally glimpsed a familiar landscape and knew it was their chance.\n\n{PAWN_nameDef} smiled at the irony that the very thing that brought them back was a piece of agricultural tech paired with a fragment of the culprit that landed them there in the first place.\n\nDiscussion:\n{PAWN_nameDef}'s observations and theory appear to align with our researchers' findings regarding the chrono dial. Through their account, we were even able to partially understand the mechanism behind how it works.\nGiven the current information, chrono dial has been classified as Class-0 (Safe) anomaly and designated as a prime anomaly.\n\nRecommendations:\nFurther research into the technology behind the prime chrono dial may allow us to construct our own replicas, significantly boosting our agricultural production.</text>
+						<ThreatClass>0</ThreatClass>
+						<ThingDefSpawn>AE_ResearchNotesCWB</ThingDefSpawn>
+					</li>
+				</studyNotesManualUnlockable>
+				<isCreateEntityEntryWithoutCodexEntry>true</isCreateEntityEntryWithoutCodexEntry>
+				<category>Advanced</category>
+			</li>
 		</comps>
 	</ThingDef>
 	

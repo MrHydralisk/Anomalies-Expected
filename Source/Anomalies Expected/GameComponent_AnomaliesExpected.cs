@@ -338,6 +338,15 @@ namespace AnomaliesExpected
                 Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
             }
             TimePrisonPawns.Add(pawn);
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs.ToList();
+            for (int j = 0; j < hediffs.Count; j++)
+            {
+                Hediff hediff = hediffs[j];
+                if (hediff.TendableNow() || (hediff is Hediff_Injury injury && !injury.IsPermanent()) || hediff.def.isInfection || hediff.def == HediffDefOf.BloodLoss)
+                {
+                    HealthUtility.Cure(hediff);
+                }
+            }
             Hediff_SpeedometerFragmentLevel hediffSpeedometerFragment = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOfLocal.Hediff_AESpeedometerFragment) as Hediff_SpeedometerFragmentLevel;
             if (hediffSpeedometerFragment == null)
             {
@@ -365,8 +374,35 @@ namespace AnomaliesExpected
                 {
                     hediffSpeedometerFragment.RestoreRelations();
                 }
+                TryBringChronoDial(pawn);
             }
             return pawn;
+        }
+
+        public void TryBringChronoDial(Pawn pawn)
+        {
+            if (pawn == null || EntityEntries.Any((AEEntityEntry aeee) => aeee.ThingDef == ThingDefOfLocal.AE_ChronoDialPrime))
+            {
+                return;
+            }
+            Thing chronoDial = ThingMaker.MakeThing(ThingDefOfLocal.AE_ChronoDialPrime);
+            MinifiedThing minifiedBuilding = chronoDial.MakeMinified();
+            if (minifiedBuilding != null && pawn?.inventory?.innerContainer != null)
+            {
+                if (!pawn.inventory.innerContainer.TryAdd(minifiedBuilding))
+                {
+                    if (pawn.Spawned)
+                    {
+                        GenPlace.TryPlaceThing(minifiedBuilding, pawn.Position, pawn.Map, ThingPlaceMode.Near);
+                    }
+                    else
+                    {
+                        Log.Error("TryBringChronoDial failed");
+                        return;
+                    }
+                }
+                chronoDial.TryGetComp<CompAEStudyUnlocks>()?.UnlockStudyNoteManual(0, pawn);
+            }
         }
 
         public override void ExposeData()
@@ -387,6 +423,7 @@ namespace AnomaliesExpected
                 TimePrisonPawns.RemoveAll(p => p.DestroyedOrNull());
             }
             Scribe_Values.Look(ref lastTickTimePrison, "lastTickTimePrison", -1);
+            Scribe_Values.Look(ref tickTillReleaseTimePrison, "tickTillReleaseTimePrison", -1);
             Scribe_Values.Look(ref tickToSpawnClockworkCheck, "tickToSpawnClockworkCheck", -1);
             Scribe_References.Look(ref curClockworkObelisk, "curClockworkObelisk");
         }

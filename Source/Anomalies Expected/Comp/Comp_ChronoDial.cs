@@ -33,7 +33,10 @@ namespace AnomaliesExpected
 
         public override void CompTickRare()
         {
-            SendChronoWave();
+            if (parent.Spawned)
+            {
+                SendChronoWave();
+            }
         }
 
         public void SendChronoWave()

@@ -26,6 +26,11 @@
 	
 	
 	
+	<AnomaliesExpected.TimePrisoner.Letter.Captured.Label>{PAWN_nameDef} disappeared</AnomaliesExpected.TimePrisoner.Letter.Captured.Label>
+	<AnomaliesExpected.TimePrisoner.Letter.Captured.Text>Your colonists noticed a strange glow enveloping {PAWN_nameDef} before {PAWN_pronoun} suddenly vanished into thin air.\n\nAt first, everyone forgot {PAWN_pronoun} had ever existed, until someone mentioned the prime chrono dial and a vague memory suddenly resurfaced. Considering {PAWN_pronoun} managed to find a way back once before, all we can do now is wait for {PAWN_objective} to return again, which should also restore the rest of the missing memories.</AnomaliesExpected.TimePrisoner.Letter.Captured.Text>
+
+	
+	
 	<AnomaliesExpected.ChronoDial.CompInspectString.Day>Hora: {0}</AnomaliesExpected.ChronoDial.CompInspectString.Day>
 	<AnomaliesExpected.ChronoDial.CompInspectString.Night>Hora: Night</AnomaliesExpected.ChronoDial.CompInspectString.Night>
 </LanguageData>

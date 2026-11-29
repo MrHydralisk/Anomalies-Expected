@@ -98,7 +98,7 @@ namespace AnomaliesExpected
         public void Heal(Pawn pawn)
         {
             float severityHealed = 0;
-            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs.ToList();
             for (int j = 0; j < hediffs.Count; j++)
             {
                 Hediff hediff = hediffs[j];

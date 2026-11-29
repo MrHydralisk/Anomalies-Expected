@@ -46,7 +46,6 @@ namespace AnomaliesExpected
                     entryCell = CellFinder.RandomEdgeCell(targetMap);
                 }
                 GameComponent_AnomaliesExpected.instance.TakePawnFromTimePrison(entryCell, targetMap);
-                Find.LetterStack.ReceiveLetter("LetterLabelTimePrisonerJoined".Translate(pawn.Named("PAWN")), "LetterTimePrisonerJoined".Translate(pawn.Named("PAWN")), LetterDefOf.PositiveEvent, pawn);
                 quest.End(QuestEndOutcome.Success, sendLetter: false);
             }
         }

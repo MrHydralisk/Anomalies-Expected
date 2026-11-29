@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Verse;
 using Verse.Sound;
 using Waylith.Math;
@@ -13,7 +12,7 @@ namespace AnomaliesExpected
     {
         private List<DirectPawnRelation> directRelations = new List<DirectPawnRelation>();
         public static List<int> stageWeight = [1, 2, 4, 2];
-        public static IntRange stageDur = new IntRange(15000,25000);
+        public static IntRange stageDur = new IntRange(15000, 25000);
         public int tickNextSwitch = -1;
         public bool isScenario;
 
@@ -30,6 +29,21 @@ namespace AnomaliesExpected
         }
         protected long ageBiologicalTicksFrozen = -1;
 
+        public int lastTickTimePrison = -1;
+        public IntRange tickPerCaptureTimePrison = new IntRange(900000, 1800000);//15~30
+        public int TickTillCaptureTimePrison
+        {
+            get
+            {
+                if (tickTillCaptureTimePrison < 0)
+                {
+                    tickTillCaptureTimePrison = 30000;// tickPerReleaseTimePrison.RandomInRange;
+                }
+                return tickTillCaptureTimePrison;
+            }
+        }
+        private int tickTillCaptureTimePrison = -1;
+
         public override void Tick()
         {
             base.Tick();
@@ -41,9 +55,18 @@ namespace AnomaliesExpected
             {
                 pawn.ageTracker.AgeTickMothballed((int)(AgeBiologicalTicksFrozen - pawn.ageTracker.AgeBiologicalTicks));
             }
-            if (pawn.IsHashIntervalTick(250) && Find.TickManager.TicksGame >= tickNextSwitch)
+            if (pawn.IsHashIntervalTick(250))
             {
-                SwitchState();
+                if (!isScenario && Find.TickManager.TicksGame > lastTickTimePrison + TickTillCaptureTimePrison)
+                {
+                    tickTillCaptureTimePrison = -1;
+                    Find.LetterStack.ReceiveLetter("AnomaliesExpected.TimePrisoner.Letter.Captured.Label".Translate(pawn.Named("PAWN")), "AnomaliesExpected.TimePrisoner.Letter.Captured.Text".Translate(pawn.Named("PAWN")), LetterDefOf.NeutralEvent, new LookTargets(pawn));
+                    GameComponent_AnomaliesExpected.instance.PutPawnInTimePrison(pawn);
+                }
+                else if (Find.TickManager.TicksGame >= tickNextSwitch)
+                {
+                    SwitchState();
+                }
             }
         }
 
@@ -95,6 +118,7 @@ namespace AnomaliesExpected
                 directRelations.Clear();
             }
             SetLevelTo(3);
+            lastTickTimePrison = Mathf.Max(lastTickTimePrison, Find.TickManager.TicksGame);
         }
 
         public override IEnumerable<Gizmo> GetGizmos()
@@ -134,6 +158,8 @@ namespace AnomaliesExpected
             base.ExposeData();
             Scribe_Values.Look(ref ageBiologicalTicksFrozen, "ageBiologicalTicksFrozen", -1);
             Scribe_Values.Look(ref tickNextSwitch, "tickNextSwitch", -1);
+            Scribe_Values.Look(ref lastTickTimePrison, "lastTickTimePrison", -1);
+            Scribe_Values.Look(ref tickTillCaptureTimePrison, "tickTillCaptureTimePrison", -1);
             Scribe_Values.Look(ref isScenario, "isScenario", false);
             Scribe_Collections.Look(ref directRelations, "directRelations", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
