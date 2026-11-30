@@ -28,9 +28,15 @@ namespace AnomaliesExpected
         public bool IsIgnoringObserver = false;
         public List<string> FinishedEndings = new List<string>();
 
-        public void OpenEnding(string thingDef)
+        public bool OpenEnding(string endingKey)
         {
-            FinishedEndings.AddDistinct(thingDef);
+            if (!string.IsNullOrEmpty(endingKey) && FinishedEndings.Contains(endingKey))
+            {
+                FinishedEndings.Add(endingKey);
+                Write();
+                return true;
+            }
+            return false;
         }
 
         public override void ExposeData()

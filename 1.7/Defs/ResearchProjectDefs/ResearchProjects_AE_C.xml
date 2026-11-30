@@ -8,7 +8,6 @@
 		<tab>AnomaliesExpected</tab>
 		<prerequisites>
 			<li>Electricity</li>
-			<li>AEAnalyzeClockworkEmission</li>
 		</prerequisites>
 		<requiredAnalyzed>
 			<li>AE_ResearchNotesCWB</li>

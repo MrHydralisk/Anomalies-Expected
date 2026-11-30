@@ -30,11 +30,11 @@
 					<!-- <RestFallRateFactor>0.5</RestFallRateFactor> -->
 					<!-- <JoyFallRateFactor>0.5</JoyFallRateFactor> -->
 					
-					<MeleeCooldownFactor>50</MeleeCooldownFactor>
+					<MeleeCooldownFactor>2</MeleeCooldownFactor>
 					<MeleeDodgeChance>0.5</MeleeDodgeChance>
-					<RangedCooldownFactor>50</RangedCooldownFactor>
-					<AimingDelayFactor>50</AimingDelayFactor>
-					<StaggerDurationFactor>50</StaggerDurationFactor>
+					<RangedCooldownFactor>2</RangedCooldownFactor>
+					<AimingDelayFactor>2</AimingDelayFactor>
+					<StaggerDurationFactor>2</StaggerDurationFactor>
 					
 					<WorkSpeedGlobal>0.5</WorkSpeedGlobal>
 					<CleaningSpeed>0.5</CleaningSpeed>
@@ -49,7 +49,7 @@
 					<MechFormingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.5</MechFormingSpeed>
 					<MechRepairSpeed MayRequire="Ludeon.RimWorld.Biotech">0.5</MechRepairSpeed>
 					<SubcoreEncodingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.5</SubcoreEncodingSpeed>
-					<ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">50</ControlTakingTime>
+					<ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">2</ControlTakingTime>
 					<LearningRateFactor MayRequire="Ludeon.RimWorld.Biotech">0.5</LearningRateFactor>
 					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">0.5</GrowthVatOccupantSpeed>
 					
@@ -72,11 +72,11 @@
 					<!-- <RestFallRateFactor>0.75</RestFallRateFactor> -->
 					<!-- <JoyFallRateFactor>0.75</JoyFallRateFactor> -->
 					
-					<MeleeCooldownFactor>25</MeleeCooldownFactor>
+					<MeleeCooldownFactor>1.33</MeleeCooldownFactor>
 					<MeleeDodgeChance>0.75</MeleeDodgeChance>
-					<RangedCooldownFactor>25</RangedCooldownFactor>
-					<AimingDelayFactor>25</AimingDelayFactor>
-					<StaggerDurationFactor>25</StaggerDurationFactor>
+					<RangedCooldownFactor>1.33</RangedCooldownFactor>
+					<AimingDelayFactor>1.33</AimingDelayFactor>
+					<StaggerDurationFactor>1.33</StaggerDurationFactor>
 					
 					<WorkSpeedGlobal>0.75</WorkSpeedGlobal>
 					<CleaningSpeed>0.75</CleaningSpeed>
@@ -91,7 +91,7 @@
 					<MechFormingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.75</MechFormingSpeed>
 					<MechRepairSpeed MayRequire="Ludeon.RimWorld.Biotech">0.75</MechRepairSpeed>
 					<SubcoreEncodingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.75</SubcoreEncodingSpeed>
-					<ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">25</ControlTakingTime>
+					<ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">1.33</ControlTakingTime>
 					<LearningRateFactor MayRequire="Ludeon.RimWorld.Biotech">0.75</LearningRateFactor>
 					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">0.75</GrowthVatOccupantSpeed>
 					

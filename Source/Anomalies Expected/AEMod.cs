@@ -11,6 +11,8 @@ namespace AnomaliesExpected
         private float prevHeight = float.MaxValue;
         private Vector2 scrollPos;
 
+        private string newEndingBuffer = "";
+
         public AEMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<AESettings>();
@@ -22,6 +24,7 @@ namespace AnomaliesExpected
             Rect rect = new Rect(0f, 0f, inRect.width - 20f, prevHeight);
             Widgets.BeginScrollView(inRect, ref scrollPos, rect);
             Listing_Standard options = new Listing_Standard();
+            options.maxOneColumn = true;
             options.Begin(rect);
             options.Label("AnomaliesExpected.Settings.BakingPies.ReplicationLimit".Translate(Settings.ReplicationLimit.ToString()));
             Settings.ReplicationLimit = (int)options.Slider(Settings.ReplicationLimit, 0, 5000);
@@ -66,6 +69,42 @@ namespace AnomaliesExpected
                 {
                     options.GapLine();
                     options.CheckboxLabeled("Disable observer effect for Broken Statue", ref Settings.IsIgnoringObserver);
+                    options.GapLine();
+                    options.Label("AnomaliesExpected.Settings.Endings.Label".Translate(Settings.FinishedEndings.Count));
+                    int indexToRemove = -1;
+                    for (int i = 0; i < Settings.FinishedEndings.Count; i++)
+                    {
+                        Rect rowRect = options.GetRect(28f);
+                        rowRect.SplitVertically(28f, out Rect rectLeft, out Rect rectRight);
+                        Text.Anchor = TextAnchor.MiddleCenter;
+                        if (Widgets.ButtonText(rectLeft, "-"))
+                        {
+                            indexToRemove = i;
+                        }
+                        Text.Anchor = TextAnchor.MiddleLeft;
+                        Widgets.Label(rectRight, Settings.FinishedEndings[i]);
+                        options.Gap(options.verticalSpacing);
+                    }
+                    if (indexToRemove >= 0)
+                    {
+                        Settings.FinishedEndings.RemoveAt(indexToRemove);
+                    }
+                    Rect newRowRect = options.GetRect(28f);
+                    newRowRect.SplitVertically(28f, out Rect rectNewLeft, out Rect rectNewRight);
+                    Text.Anchor = TextAnchor.MiddleLeft;
+                    newEndingBuffer = Widgets.TextField(rectNewRight, newEndingBuffer);
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    if (Widgets.ButtonText(rectNewLeft, "+"))
+                    {
+                        string newEnding = newEndingBuffer?.Trim();
+                        if (Settings.OpenEnding(newEnding))
+                        {
+                            newEndingBuffer = "";
+                        }
+                    }
+                    Text.Anchor = TextAnchor.UpperLeft;
+                    options.Gap(options.verticalSpacing);
+                    options.GapLine();
                 }
             }
             prevHeight = options.CurHeight;

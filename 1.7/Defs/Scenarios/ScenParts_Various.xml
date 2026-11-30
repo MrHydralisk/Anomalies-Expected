@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ScenPartDef>
+		<defName>ScenPart_AE_RequireEnding</defName>
+		<label>require ending</label>
+		<scenPartClass>AnomaliesExpected.ScenPart_RequireEndingUnlock</scenPartClass>
+		<category>Misc</category>
+		<selectionWeight>0</selectionWeight>
+		<summaryPriority>9999</summaryPriority>
+		<maxUses>1</maxUses>
+	</ScenPartDef>
+	
+	<ScenPartDef>
+		<defName>ScenPart_AE_TimePrisoner</defName>
+		<label>starting pawn is time prisoner</label>
+		<description>Your first character will have speedometer fragments in their body and holding prime chrono dial.</description>
+		<scenPartClass>AnomaliesExpected.ScenPart_TimePrisoner</scenPartClass>
+		<category>Misc</category>
+		<selectionWeight>0</selectionWeight>
+		<summaryPriority>500</summaryPriority>
+		<maxUses>1</maxUses>
+	</ScenPartDef>
+	
+	<ScenPartDef>
+		<defName>ScenPart_AE_AgitatedVoid</defName>
+		<label>agitated void</label>
+		<scenPartClass>AnomaliesExpected.ScenPart_AgitatedVoid</scenPartClass>
+		<category>Rule</category>
+		<selectionWeight>1.0</selectionWeight>
+		<summaryPriority>361</summaryPriority>
+		<maxUses>3</maxUses>
+	</ScenPartDef>
+</Defs>

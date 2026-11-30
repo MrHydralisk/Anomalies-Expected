@@ -77,6 +77,8 @@ namespace AnomaliesExpected
             {
                 val.Patch(AccessTools.Method(typeof(Pawn_HealthTracker), "HealthTickInterval"), transpiler: new HarmonyMethod(patchType, "PHT_HealthTickInterval_Transpiler"));
             }
+
+            val.Patch(AccessTools.Method(typeof(Page_SelectScenario), "CanDoNext"), prefix: new HarmonyMethod(patchType, "PSS_CanDoNext_Prefix"));
         }
 
         public static bool RPD_IsHidden_Prefix(ref bool __result, ResearchProjectDef __instance)
@@ -91,7 +93,7 @@ namespace AnomaliesExpected
 
         public static void RM_FinishProject_Postfix(ResearchProjectDef proj, bool doCompletionDialog = false, Pawn researcher = null, bool doCompletionLetter = true)
         {
-            if (proj.knowledgeCategory != null)
+            if (proj.knowledgeCategory != null && proj.requiredAnalyzed.Any())
             {
                 foreach (Def def in proj.UnlockedDefs)
                 {
@@ -510,6 +512,23 @@ namespace AnomaliesExpected
         {
             hediff_Injury.Heal(amount);
             return hediff_Injury.def != HediffDefOfLocal.AEAging;
+        }
+
+        public static bool PSS_CanDoNext_Prefix(ref bool __result, Scenario ___curScen)
+        {
+            if (___curScen != null)
+            {
+                foreach (ScenPart part in ___curScen.AllParts)
+                {
+                    if (part is ScenPart_RequireEndingUnlock lockPart && !lockPart.IsUnlocked)
+                    {
+                        Messages.Message(lockPart.Summary(___curScen), MessageTypeDefOf.RejectInput, historical: false);
+                        __result = false;
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
     }
 }

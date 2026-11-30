@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  
+	<ScenarioDef ParentName="ScenarioBase">
+		<defName>AE_TimePrisoner</defName>
+		<label>Time Prisoner</label>
+		<description>After an eternity trapped inside a dark, non-Euclidean facility of various anomalies, you finally tore a rift back into reality by clashing the chrono-energy of a prime chrono dial against the unstable Speedometer fragments embedded in your body.\n\nEmerging onto an unfamiliar rimworld with the stolen sundial still in hand, you have decided to stop running and build a new settlement here. Yet your violent escape has left the veil to the void worn thin and deeply agitated, drawing strange horrors toward your new home on their own.\n\nNote: This is an anomaly oriented scenario and is not recommended for players that new to anomaly.</description>
+		<scenario>
+			<summary>A lone survivor who escaped a timeless prison, pursued by an agitated void.</summary>
+			<playerFaction>
+				<factionDef>ResearchExpedition</factionDef>
+			</playerFaction>
+			<standardAnomalyPlaystyleOnly>true</standardAnomalyPlaystyleOnly>
+			<parts>
+		
+				<!-- Requirments -->
+				<li Class="AnomaliesExpected.ScenPart_RequireEndingUnlock">
+					<def>ScenPart_AE_RequireEnding</def>
+					<endingKey>AE_Obelisk_Clockwork</endingKey>
+				</li>
+        
+				<!-- Game start dialog -->
+				<li Class="ScenPart_GameStartDialog">
+					<def>GameStartDialog</def>
+					<text>The blinding flash of the temporal rift fades, leaving you standing beneath an open sky once more. Beside you lies the prime chrono dial that you used to escape out of the dark facility, while the Speedometer fragments in your body pulse with an erratic rhythm.\n\nYour endless drifting across space and time is over. Still, you can feel the frayed veil of the void vibrating just beyond reality, already agitated by your escape. Establish a secure base quickly, because the horrors of the dark will not wait for you to catch your breath.</text>
+					<closeSound>GameStartSting</closeSound>
+				</li>
+
+				<!-- Config pages -->
+				<li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+					<def>ConfigPage_ConfigureStartingPawns</def>
+					<pawnCount>1</pawnCount>
+					<pawnChoiceCount>8</pawnChoiceCount>
+					<allowedDevelopmentalStages>Adult</allowedDevelopmentalStages>
+				</li>
+		
+
+				<!-- Player starting stuff spawn method-->
+				<li Class="ScenPart_PlayerPawnsArriveMethod">
+					<def>PlayerPawnsArriveMethod</def>
+					<method>Standing</method>
+					<visible>false</visible>
+				</li>
+
+				<!-- Starting research -->
+				<li Class="ScenPart_StartingResearch">
+					<def>StartingResearch</def>
+					<project>AEAnalyzeChronoDial</project>
+				</li>
+				<li Class="ScenPart_StartingResearch">
+					<def>StartingResearch</def>
+					<project>BasicPsychicRituals</project>
+				</li>
+				<li Class="ScenPart_StartingResearch">
+					<def>StartingResearch</def>
+					<project>SerumSynthesis</project>
+				</li>
+
+				<!-- Player pawns modifiers -->
+				<li Class="AnomaliesExpected.ScenPart_TimePrisoner">
+					<def>ScenPart_AE_TimePrisoner</def>
+				</li>
+
+				<!-- Player starting things -->
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>TextBook</thingDef>
+					<count>2</count>
+					<quality>Normal</quality>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Novel</thingDef>
+					<count>1</count>
+					<quality>Excellent</quality>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Tome</thingDef>
+					<count>3</count>
+					<quality>Good</quality>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>AESleepEnhancerSerum</thingDef>
+					<count>2</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>AERegenSerum</thingDef>
+					<count>1</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>AE_BloodLiquidInjector</thingDef>
+					<count>3</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>AEHungerSuppressorSerum</thingDef>
+					<count>2</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MeleeWeapon_AEClockworkHand</thingDef>
+				</li>
+
+				<!-- Scatter some things near player start -->
+				<li Class="ScenPart_ScatterThingsNearPlayerStart">
+					<def>ScatterThingsNearPlayerStart</def>
+					<thingDef>WoodLog</thingDef>
+					<count>300</count>
+				</li>
+
+				<!-- Scatter some things anywhere -->
+				<li Class="ScenPart_ScatterThingsAnywhere">
+					<def>ScatterThingsAnywhere</def>
+					<thingDef>Steel</thingDef>
+					<count>450</count>
+				</li>
+				<li Class="ScenPart_ScatterThingsAnywhere">
+					<def>ScatterThingsAnywhere</def>
+					<thingDef>ShipChunk</thingDef>
+					<allowRoofed>false</allowRoofed>
+					<count>3</count>
+				</li>
+
+				<li Class="ScenPart_MonolithGeneration">
+					<def>ScenPart_MonolithGeneration</def>
+					<method>NearColonists</method>
+				</li>
+
+				<li Class="ScenPart_AutoActivateMonolith">
+					<def>AutoActivateMonolith</def>
+					<delayTicks>300000</delayTicks>
+				</li>
+
+				<li Class="ScenPart_CreateIncident">
+					<def>CreateIncident</def>
+					<incident>AE_IncidentDef_EntityDatabaseSpawn</incident>
+					<minDays>5</minDays>
+					<maxDays>5</maxDays>
+				</li>
+				<li Class="AnomaliesExpected.ScenPart_AgitatedVoid">
+					<def>ScenPart_AE_AgitatedVoid</def>
+					<ticksPerTrigger>240000~480000</ticksPerTrigger>
+					<incidentActiveDelayRange>2500~10000</incidentActiveDelayRange>
+				</li>
+			</parts>
+		</scenario>
+	</ScenarioDef>
+</Defs>

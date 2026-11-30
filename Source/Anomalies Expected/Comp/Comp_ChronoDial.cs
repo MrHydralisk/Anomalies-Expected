@@ -112,7 +112,7 @@ namespace AnomaliesExpected
         public override string CompInspectStringExtra()
         {
             List<string> inspectStrings = new List<string>();
-            float curDayPercent = GenLocalDate.DayPercent(map);
+            float curDayPercent = GenLocalDate.DayPercent(parent.MapHeld);
             if (!daytimeRange.Includes(curDayPercent))
             {
                 inspectStrings.Add("AnomaliesExpected.ChronoDial.CompInspectString.Night".Translate());

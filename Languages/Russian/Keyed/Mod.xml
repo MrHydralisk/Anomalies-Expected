@@ -2,19 +2,29 @@
 <LanguageData>
 	<AnomaliesExpected.Settings.Title>Anomalies Expected</AnomaliesExpected.Settings.Title>
 	
+	
+	
 	<AnomaliesExpected.Settings.BakingPies.ReplicationLimit>Ограничение максимального количество создаваемых кусков пирога за раз до {0} (0 = без ограничений).</AnomaliesExpected.Settings.BakingPies.ReplicationLimit>
 	<AnomaliesExpected.Settings.BakingPies.DespawnPiecesOnDestroy>Все куски пирога исчезнут, когда большой пирог будет съеден.</AnomaliesExpected.Settings.BakingPies.DespawnPiecesOnDestroy>
 	<AnomaliesExpected.Settings.BakingPies.SpawnPiePieceNotification>Уведомление при создании новых кусков.</AnomaliesExpected.Settings.BakingPies.SpawnPiePieceNotification>
 	
+	
+	
 	<AnomaliesExpected.Settings.BeamTarget.PoweBeamRequireBeamTarget>Целеуказатель для Точечного Луча требует существование Передатчика для активации Луча.</AnomaliesExpected.Settings.BeamTarget.PoweBeamRequireBeamTarget>
 	<AnomaliesExpected.Settings.BeamTarget.BeamTargetLetter>Письмо вместо уведомления, когда Передатчик покидает зону содержания.</AnomaliesExpected.Settings.BeamTarget.BeamTargetLetter>
+	
+	
 	
 	<AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestMult>Установить множитель на количество очков опасности для вычисления количества генерируемых биошматов в гнёздах {0}.</AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestMult>
 	<AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestOffmapMult>Установить процент восстановления биошматов в гнёздах {0}. Когда нет колнистов на карте Озера, то количество биошматовбудет постепенно возвращаться к изначальному количеству.</AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestOffmapMult>
 	<AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestFrequencyMult>Установить множитель на количество времени между генерируемыми биошматами в гнёздах {0}.</AnomaliesExpected.Settings.BloodLake.UndergroundFleshmassNestFrequencyMult>
 	<AnomaliesExpected.Settings.BloodLake.BloodLakeSubMapMaxSize>Установить ограничитель на максимальный размер гененрируемой Озером карты на {0}x{0} (по умолчанию использует тот же размер что и карта колонии).\n(Размер влияет на количество лута, врагов и на требуемые ресурся компьютера)</AnomaliesExpected.Settings.BloodLake.BloodLakeSubMapMaxSize>
 	
+	
+	
 	<AnomaliesExpected.Settings.Patch.VoidProvactionCooldown>Установить паузу между ритуалами воззвания к пустоте в {0} часов (по умолчанию 120ч, значение по умолчанию отключит патч). [Вступает в силу при запуске игры]</AnomaliesExpected.Settings.Patch.VoidProvactionCooldown>
+	
+	
 	
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandSecond>Уведомлять о секундной стрелке Часового Обелиска.</AnomaliesExpected.Settings.ObeliskClockwork.HandSecond>
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandMinute>Уведомлять о минутной стрелке Часового Обелиска.</AnomaliesExpected.Settings.ObeliskClockwork.HandMinute>
@@ -23,7 +33,14 @@
 	<AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>Включить патч, чтобы скрыть уведомления о вылечивании раны от быстрого старения. [Вступает в силу при запуске игры]</AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>
 	<AnomaliesExpected.Settings.ChronoDial.Effect>Show Chrono dial effect.</AnomaliesExpected.Settings.ChronoDial.Effect>
 
+
+
 	<AnomaliesExpected.Settings.ResearchTab.Unlock>Попытаться разблокировать Anomalies Expected исследовательские проекты</AnomaliesExpected.Settings.ResearchTab.Unlock>
 	
 	<AnomaliesExpected.Settings.DevMode.Info>Показывать дополнительную информации для отладки.</AnomaliesExpected.Settings.DevMode.Info>
+	
+	
+	
+	<AnomaliesExpected.Settings.Endings.Label>Unlocked Endings [{0}]:</AnomaliesExpected.Settings.Endings.Label>
+	<AnomaliesExpected.Settings.Endings.AE_Obelisk_Clockwork>Clockwork Obelisk</AnomaliesExpected.Settings.Endings.AE_Obelisk_Clockwork>
 </LanguageData>

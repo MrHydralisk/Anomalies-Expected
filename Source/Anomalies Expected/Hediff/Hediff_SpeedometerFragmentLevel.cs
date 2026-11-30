@@ -134,7 +134,7 @@ namespace AnomaliesExpected
                     action = delegate
                     {
                         List<FloatMenuOption> floatMenuOptions = new List<FloatMenuOption>();
-                        for (int i = 0; i <= stageWeight.Count; i++)
+                        for (int i = 0; i < stageWeight.Count; i++)
                         {
                             floatMenuOptions.Add(new FloatMenuOption("AnomaliesExpected.Speedometer.TurnPointer".Translate(i), delegate
                             {
