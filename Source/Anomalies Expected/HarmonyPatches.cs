@@ -93,13 +93,25 @@ namespace AnomaliesExpected
 
         public static void RM_FinishProject_Postfix(ResearchProjectDef proj, bool doCompletionDialog = false, Pawn researcher = null, bool doCompletionLetter = true)
         {
-            if (proj.knowledgeCategory != null && proj.requiredAnalyzed.Any())
+            if (proj.knowledgeCategory != null)
             {
                 foreach (Def def in proj.UnlockedDefs)
                 {
                     if (def is ThingDef thingDef && thingDef.hiddenWhileUndiscovered && Find.HiddenItemsManager.Hidden(thingDef))
                     {
-                        Find.HiddenItemsManager.SetDiscovered(thingDef);
+                        if (!thingDef.IsResearchFinished)
+                        {
+                            continue;
+                        }
+                        if (thingDef.recipeMaker != null && !(thingDef.recipeMaker.researchPrerequisite?.IsFinished ?? true) || (thingDef.recipeMaker.researchPrerequisites?.Any(r => !r.IsFinished) ?? false))
+                        {
+                            continue;
+                        }
+                        var recipes = DefDatabase<RecipeDef>.AllDefsListForReading.Where(r => r.ProducedThingDef == thingDef);
+                        if (!recipes.Any() || recipes.Any(r => r.AvailableNow))
+                        {
+                            Find.HiddenItemsManager.SetDiscovered(thingDef);
+                        }
                     }
                 }
             }
