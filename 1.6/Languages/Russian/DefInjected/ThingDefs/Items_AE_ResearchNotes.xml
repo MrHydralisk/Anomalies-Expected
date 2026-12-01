@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<AE_ResearchNotesABA.label>исследовательские заметки #AB01</AE_ResearchNotesABA.label>
+	<AE_ResearchNotesABA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesABA.description>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Коллективном Нейронном Процессоре: разблокировано исследование {RESEARCH}</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesABA.comps.CompAnalyzableUnlockResearch.jobString>
+
+
+
+	<AE_ResearchNotesAHBA.label>исследовательские заметки #AHB01</AE_ResearchNotesAHBA.label>
+	<AE_ResearchNotesAHBA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesAHBA.description>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки об Устройстве Экстренного Клеточного Востановления: разблокировано исследование {RESEARCH}</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesAHBA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesFFA.label>исследовательские заметки #FF01</AE_ResearchNotesFFA.label>
+	<AE_ResearchNotesFFA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesFFA.description>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о запретном плоде: разблокировано исследование {RESEARCH}</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesFFA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesMGA.label>исследовательские заметки #MG01</AE_ResearchNotesMGA.label>
+	<AE_ResearchNotesMGA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesMGA.description>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о симфонии вечной бойни: разблокировано исследование {RESEARCH}</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesMGA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesBPA.label>исследовательские заметки #BP01</AE_ResearchNotesBPA.label>
+	<AE_ResearchNotesBPA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBPA.description>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о пироги пекутся сами: разблокировано исследование {RESEARCH}</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBPA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesBTA.label>исследовательские заметки #BT01</AE_ResearchNotesBTA.label>
+	<AE_ResearchNotesBTA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBTA.description>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о передатчике: разблокировано исследование {RESEARCH}</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBTA.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesBTB.label>исследовательские заметки #BT02</AE_ResearchNotesBTB.label>
+	<AE_ResearchNotesBTB.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBTB.description>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о тренировочной мишени для орбитальных лучей: разблокировано исследование {RESEARCH}</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBTB.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesBLA.label>исследовательские заметки #BL01</AE_ResearchNotesBLA.label>
+	<AE_ResearchNotesBLA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBLA.description>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки из комплекса по другую сторону Кровавого Озера: разблокировано исследование {RESEARCH}</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBLA.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesBLB.label>исследовательские заметки #BL02</AE_ResearchNotesBLB.label>
+	<AE_ResearchNotesBLB.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBLB.description>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки из комплекса по другую сторону Кровавого Озера: разблокировано исследование {RESEARCH}</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBLB.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesBLC.label>исследовательские заметки #BL03</AE_ResearchNotesBLC.label>
+	<AE_ResearchNotesBLC.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBLC.description>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки из комплекса по другую сторону Кровавого Озера: разблокировано исследование {RESEARCH}</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBLC.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesPSA.label>исследовательские заметки #PS01</AE_ResearchNotesPSA.label>
+	<AE_ResearchNotesPSA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesPSA.description>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проекта(ов) {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Тот, Кто Предоставляет: разблокировано исследование {RESEARCH}</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesPSA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesSAA.label>исследовательские заметки #SA01</AE_ResearchNotesSAA.label>
+	<AE_ResearchNotesSAA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesSAA.description>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Снежной Армии SA-01: разблокировано исследование {RESEARCH}</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesSAA.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesSAB.label>исследовательские заметки #SA02</AE_ResearchNotesSAB.label>
+	<AE_ResearchNotesSAB.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesSAB.description>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Снежной Армии SA-02: разблокировано исследование {RESEARCH}</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesSAB.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesSAC.label>исследовательские заметки #SA03</AE_ResearchNotesSAC.label>
+	<AE_ResearchNotesSAC.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesSAC.description>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Снежной Армии SA-03: разблокировано исследование {RESEARCH}</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesSAC.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesSAD.label>исследовательские заметки #SA04</AE_ResearchNotesSAD.label>
+	<AE_ResearchNotesSAD.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesSAD.description>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Снежной Армии SA-04: разблокировано исследование {RESEARCH}</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.inspectString>'Can be analyzed by a colonist.'
+	<AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesSAD.comps.CompAnalyzableUnlockResearch.jobString>
+
+	<AE_ResearchNotesSAE.label>исследовательские заметки #SA05</AE_ResearchNotesSAE.label>
+	<AE_ResearchNotesSAE.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesSAE.description>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о Снежной Армии SA-05: разблокировано исследование {RESEARCH}</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesSAE.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesEDA.label>исследовательские заметки #ED01</AE_ResearchNotesEDA.label>
+	<AE_ResearchNotesEDA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesEDA.description>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о базе данных тёмных феноменов: разблокировано исследование {RESEARCH}</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesEDA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesCWA.label>исследовательские заметки #CW01</AE_ResearchNotesCWA.label>
+	<AE_ResearchNotesCWA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesCWA.description>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о часовом обелиске: разблокировано исследование {RESEARCH}</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesCWA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+	
+
+	<AE_ResearchNotesBSA.label>исследовательские заметки #BS01</AE_ResearchNotesBSA.label>
+	<AE_ResearchNotesBSA.description>Исследовательские заметки, связанные с аномалией. Их изучение может помочь разблокировать новые исследования аномалий.</AE_ResearchNotesBSA.description>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.activateDescString>Анализировать исследовательские заметки.</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.activateDescString>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.activateLabelString>Анализировать...</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.activateLabelString>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.completedLetter>Изучив исследовательские заметки, {PAWN_labelShort} приобрел необходимые знания для исследовательского проектаов {RESEARCH}.\n\nТеперь ваши исследователи могут использовать исследовательские столы, чтобы начать изучение практического применения этой технологии.</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.completedLetter>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>Изучены исследовательские заметки о сломанной статуи: разблокировано исследование {RESEARCH}</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.guiLabelString>Выберите кто должен анализировать это</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.guiLabelString>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.inspectString>Может быть проанализирован колонистом.</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.inspectString>
+	<AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.jobString>Анализирует исследовательскую заметку</AE_ResearchNotesBSA.comps.CompAnalyzableUnlockResearch.jobString>
+	
+</LanguageData>

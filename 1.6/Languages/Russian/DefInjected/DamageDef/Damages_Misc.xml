@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+	<AcidBurnFleshmass.label>кислотный ожог</AcidBurnFleshmass.label>
+	<AcidBurnFleshmass.deathMessage>{0} сгорел до смерти.</AcidBurnFleshmass.deathMessage>
+	<AEPsychicFlash.label>психическая вспышка</AEPsychicFlash.label>
+	<AEPsychicFlash.deathMessage>{0} сгорел до смерти.</AEPsychicFlash.deathMessage>
+	
+	<AEFreezing.label>промерзание</AEFreezing.label>
+	<AEFreezing.deathMessage>{0} промёрз до смерти</AEFreezing.deathMessage>
+	<AENitrogen.label>жидкий азот</AENitrogen.label>
+	<AENitrogen.deathMessage>{0} промёрз до смерти мз-за жидкого азота</AENitrogen.deathMessage>
+	<AENitrogenPlayer.label>жидкий азот</AENitrogenPlayer.label>
+	<AENitrogenPlayer.deathMessage>{0} промёрз до смерти мз-за жидкого азота</AENitrogenPlayer.deathMessage>
+	<AEFreezingFragileCut.label>замораживающая хрупкость</AEFreezingFragileCut.label>
+	<AEFreezingFragileCut.deathMessage>{0} стал слишком хрупкими из-за замерзания.</AEFreezingFragileCut.deathMessage>
+	<AEFreezingFragileStab.label>замораживающая хрупкость</AEFreezingFragileStab.label>
+	<AEFreezingFragileStab.deathMessage>{0} стал слишком хрупкими из-за замерзания.</AEFreezingFragileStab.deathMessage>
+
+
+
+	<AEAging.label>быстрое старение</AEAging.label>
+	<AEAging.deathMessage>{0} скончался от быстрого старения.</AEAging.deathMessage>
+	
+	
+	<AEPetrificationBeam.label>окаменяющий луч</AEPetrificationBeam.label>
+	<AEPetrificationBeam.deathMessage>{0} окаменел до смерти.</AEPetrificationBeam.deathMessage>
+
+</LanguageData>

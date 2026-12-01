@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	
+	<WeatherDef>
+		<defName>AE_BloodLakeWeatherClear</defName>
+		<label>dark clear</label>
+		<description>A somber sky, covered with dark clouds.</description>
+		<repeatable>true</repeatable>
+		<favorability>Good</favorability>
+		<perceivePriority>0</perceivePriority>
+		<ambientSounds>
+			<li>Ambient_Wind_Clear</li>
+		</ambientSounds>
+		<skyColorsDay>
+			<sky>(0.3, 0.4, 0.4)</sky>
+			<shadow>(0.85, 0.85, 0.85)</shadow>
+			<overlay>(0.6,0.6,0.6)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDay>
+		<skyColorsDusk>
+			<sky>(0.3, 0.4, 0.4)</sky>
+			<shadow>(0.85, 0.85, 0.85)</shadow>
+			<overlay>(0.6,0.6,0.6)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDusk>
+		<skyColorsNightEdge>
+			<sky>(0.3, 0.4, 0.4)</sky>
+			<shadow>(0.85, 0.85, 0.85)</shadow>
+			<overlay>(0.6,0.6,0.6)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightEdge>
+		<skyColorsNightMid>
+			<sky>(0.3, 0.4, 0.4)</sky>
+			<shadow>(0.85, 0.85, 0.85)</shadow>
+			<overlay>(0.6,0.6,0.6)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightMid>
+	</WeatherDef>
+	
+	<WeatherDef>
+		<defName>AE_BloodLakeWeatherBloodFog</defName>
+		<label>blood-like liquid high concentration</label>
+		<description>A crimson fog, thick and ominous, blankets the surroundings. This mist is a direct consequence of the elevated concentration of blood-like liquid in the air. Despite its apparent harmlessness, a subtle sense of dread creeps in. This phenomenon will undoubtedly affect all beings outside of enclosed spaces.</description>
+		<canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
+		<rainRate>0.05</rainRate>
+		<accuracyMultiplier>0.8</accuracyMultiplier>
+		<repeatable>true</repeatable>
+		<favorability>Neutral</favorability>
+		<perceivePriority>0</perceivePriority>
+		<overlayClasses>
+			<li>WeatherOverlay_BloodFog</li>
+			<li>WeatherOverlay_DeepBloodFog</li>
+		</overlayClasses>
+		<ambientSounds>
+			<li>Ambient_Wind_Fog</li>
+		</ambientSounds>
+		<skyColorsDay>
+			<sky>(0.8,0.8,0.8)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5, 0.5, 0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDay>
+		<skyColorsDusk>
+			<sky>(1,1,1)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5, 0.5, 0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDusk>
+		<skyColorsNightEdge>
+			<sky>(0.35,0.40,0.45)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5, 0.5, 0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightEdge>
+		<skyColorsNightMid>
+			<sky>(0.35,0.40,0.45)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5, 0.5, 0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightMid>
+	</WeatherDef>
+	
+	
+
+	<WeatherDef>
+		<defName>AE_SnowArmy</defName>
+		<label>heavy snow</label>
+		<description>Heavy snow created by Snow Army presence.</description>
+		<snowRate>1.5</snowRate>
+		<rainRate>0.05</rainRate>
+		<windSpeedFactor>1.5</windSpeedFactor>
+		<repeatable>true</repeatable>
+		<favorability>Neutral</favorability>
+		<perceivePriority>0</perceivePriority>
+		<ambientSounds>
+			<li>Ambient_Wind_Storm</li>
+		</ambientSounds>
+		<overlayClasses>
+			<li>WeatherOverlay_SnowHard</li>
+		</overlayClasses>
+		<!-- Colors are Overcast -->
+		<skyColorsDay>
+			<sky>(0.8,0.8,0.8)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.7,0.7,0.7)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDay>
+		<skyColorsDusk>
+			<sky>(1,1,1)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.6,0.6,0.6)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsDusk>
+		<skyColorsNightEdge>
+			<sky>(0.35,0.40,0.45)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5,0.5,0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightEdge>
+		<skyColorsNightMid>
+			<sky>(0.35,0.40,0.45)</sky>
+			<shadow>(0.92,0.92,0.92)</shadow>
+			<overlay>(0.5,0.5,0.5)</overlay>
+			<saturation>0.9</saturation>
+		</skyColorsNightMid>
+	</WeatherDef>
+	
+	
+
+	<WeatherDef>
+		<defName>AE_Watcher</defName>
+		<label>watcher's gaze</label>
+		<isBad>true</isBad>
+		<description>You feel like something or someone watching you.</description>
+		<favorability>VeryBad</favorability>
+		<perceivePriority>0</perceivePriority>
+		<ambientSounds>
+			<li>Ambient_Wind_Fog</li>
+		</ambientSounds>
+		<skyColorsDay>
+			<sky>(0.72, 0.68, 0.84)</sky>
+			<shadow>(0.85, 0.72, 0.82)</shadow>
+			<overlay>(0.52, 0.46, 0.62)</overlay>
+			<saturation>0.58</saturation>
+		</skyColorsDay>
+		<skyColorsDusk>
+			<sky>(0.78, 0.58, 0.72)</sky>
+			<shadow>(0.82, 0.65, 0.75)</shadow>
+			<overlay>(0.55, 0.40, 0.52)</overlay>
+			<saturation>0.55</saturation>
+		</skyColorsDusk>
+		<skyColorsNightEdge>
+			<sky>(0.34, 0.30, 0.46)</sky>
+			<shadow>(0.78, 0.64, 0.76)</shadow>
+			<overlay>(0.36, 0.30, 0.48)</overlay>
+			<saturation>0.55</saturation>
+		</skyColorsNightEdge>
+		<skyColorsNightMid>
+			<sky>(0.28, 0.24, 0.40)</sky>
+			<shadow>(0.75, 0.62, 0.74)</shadow>
+			<overlay>(0.32, 0.26, 0.44)</overlay>
+			<saturation>0.55</saturation>
+		</skyColorsNightMid>
+	</WeatherDef>
+	
+</Defs>

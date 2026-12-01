@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<QuestScriptDef ParentName="CreepjoinerArrivalBase">
+		<defName>AE_CreepJoinerArrival_IceMan</defName>
+		<root Class="QuestNode_Sequence">
+			<nodes>
+				<li Class="QuestNode_SetupCreepjoiner">
+					<form>AE_CreepJoiner_IceMan</form>
+					<benefit>AESummonSnowMan</benefit>
+					<downside>Aggressive</downside>
+					<aggressive>AE_AggressiveIncident_SnowArmyAssault</aggressive>
+					<rejection>AggressiveRejection</rejection>
+
+					<storeFormAs>form</storeFormAs>
+					<storeBenefitAs>benefit</storeBenefitAs>
+					<storeDownsideAs>downside</storeDownsideAs>
+					<storeAggressiveAs>aggressive</storeAggressiveAs>
+					<storeRejectionAs>rejection</storeRejectionAs>
+				</li>
+				<li Class="QuestNode_Root_Creepjoiner_Arrival"/>
+			</nodes>
+		</root>
+	</QuestScriptDef>
+	
+	
+
+	<QuestScriptDef ParentName="CreepjoinerArrivalBase">
+		<defName>AE_CreepJoinerArrival_Grinder</defName>
+		<root Class="QuestNode_Sequence">
+			<nodes>
+				<li Class="QuestNode_SetupCreepjoiner">
+					<form>AE_CreepJoiner_Grinder</form>
+					<benefit>AEGrindBody</benefit>
+					<downside>AE_DownsideMentalState_BingingFood</downside>
+					<aggressive>Assault</aggressive>
+					<rejection>AggressiveRejection</rejection>
+
+					<storeFormAs>form</storeFormAs>
+					<storeBenefitAs>benefit</storeBenefitAs>
+					<storeDownsideAs>downside</storeDownsideAs>
+					<storeAggressiveAs>aggressive</storeAggressiveAs>
+					<storeRejectionAs>rejection</storeRejectionAs>
+				</li>
+				<li Class="QuestNode_Root_Creepjoiner_Arrival"/>
+			</nodes>
+		</root>
+	</QuestScriptDef>
+	
+	
+
+	<QuestScriptDef>
+		<defName>AE_CreepJoinerArrival_TimePrisoner</defName>
+		<expireDaysRange>1.5~2.5</expireDaysRange>
+		<defaultChallengeRating>1</defaultChallengeRating>
+		<isRootSpecial>true</isRootSpecial>
+		<questNameRules>
+			<rulesStrings>
+				<li>questName->The Forgotten [joiner_title]</li>
+				<li>questName->Stranger Named [joiner_nameDef]</li>
+				<li>questName->No One Remembers [joiner_nameDef]</li>
+				<li>questName->A Familiar Stranger</li>
+				<li>questName->The Return of [joiner_nameDef]</li>
+				<li>questName->The Unlisted Personnel</li>
+				<li>questName->Classified Memories</li>
+				<li>questName->[joiner_nameDef] Knows Too Much</li>
+				<li>questName->The Lost Colonist</li>
+				<li>questName->[joiner_nameDef]'s Request</li>
+			</rulesStrings>
+		</questNameRules>
+		<questDescriptionRules>
+			<rulesStrings>
+				<li>questDescription->A [joiner_age]-year-old [joiner_title] named [joiner_nameDef] has appeared near the perimeter and wants to join the colony.\n\n[joiner_pronoun] claims to have been a member of your colony, though no one here recognizes [joiner_objective]. It is hard to believe, yet [joiner_possessive] detailed knowledge of your containment complex and personnel proves unsettlingly accurate.\n\nYou can trust [joiner_objective] and accept the request, or simply ignore it until [joiner_pronoun] gives up and moves on, since there is no telling where [joiner_pronoun] truly got this information.</li>
+			</rulesStrings>
+		</questDescriptionRules>
+		<root Class="AnomaliesExpected.QuestNode_Root_TimePrisoner_Arrival"/>
+	</QuestScriptDef>
+
+</Defs>

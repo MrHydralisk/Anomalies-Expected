@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+	<AEForbiddenFruitImplant.label>имплант запретного знания</AEForbiddenFruitImplant.label>
+	<AEForbiddenFruitImplant.description>Установленный аномальный имплант коры головного мозга, который поддерживает связь между сознанием носителя и сущностью, способствуя обмену знаниями и мыслями, не тревожа сущность.</AEForbiddenFruitImplant.description>
+	<AEForbiddenFruitImplant.labelNoun>имплант запретного знания</AEForbiddenFruitImplant.labelNoun>
+	
+	
+
+	<AEGrinderStomach.label>желудок-измельчитель</AEGrinderStomach.label>
+	<AEGrinderStomach.description>Установленный аномальный искусственный желудок, повторяющий структуру мясорубки. Внутренние лезвия измельчают любые посторонние органические предметы, превращая их в источник питательных веществ. У носителя практически нет шансов получить пищевое отравление, и он невосприимчив к некоторым заболеваниям желудка. Чтобы поддерживать себя, он будет поглощать больше питательных веществ из носителя. Этот органический металл обладает свойствами самовосстановления, самостоятельно устраняя повреждения. Он радикально превосходит свой биологический аналог по нескольким аспектам.</AEGrinderStomach.description>
+	<AEGrinderStomach.labelNoun>желудок-измельчитель</AEGrinderStomach.labelNoun>
+	
+	<AEGrinderJaw.label>челюсть-измельчитель</AEGrinderJaw.label>
+	<AEGrinderJaw.description>Установленная аномальная искусственная челюсть, повторяющая структуру мясорубки. Вращающиеся внутри острые как бритва лезвия измельчают любой источник пищи в легкоусвояемую кашицу, что позволяет значительно ускорить ее потребление. Его огромная сила позволяет носителю даже откусывать конечности живым противникам. Интенсивные вибрации причиняют носителю боль, но челюсть также усиливает голос пользователя, делая его более успокаивающим. Этот органический металл обладает свойствами самовосстановления, самостоятельно устраняя повреждения. Он радикально превосходит свой биологический аналог по нескольким аспектам.</AEGrinderJaw.description>
+	<AEGrinderJaw.comps.HediffComp_VerbGiver.tools.grinder_jaw.label>челюсть-измельчитель</AEGrinderJaw.comps.HediffComp_VerbGiver.tools.grinder_jaw.label>
+	<AEGrinderJaw.labelNoun>челюсть-измельчитель</AEGrinderJaw.labelNoun>
+	
+
+	<AEGrinderStomachHidden.label>желудок-измельчитель</AEGrinderStomachHidden.label>
+	<AEGrinderStomachHidden.description>Установленный аномальный искусственный желудок. Внутренние лезвия измельчают любые посторонние органические предметы, превращая их в источник питательных веществ. У носителя практически нет шансов получить пищевое отравление, и он невосприимчив к некоторым заболеваниям желудка. Чтобы поддерживать себя, он будет поглощать больше питательных веществ из носителя. Этот органический металл обладает свойствами самовосстановления, самостоятельно устраняя повреждения. Он радикально превосходит свой биологический аналог по нескольким аспектам.</AEGrinderStomachHidden.description>
+	<AEGrinderStomachHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>Обнаружено некий имплант заменяющий желудок субъекта.</AEGrinderStomachHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>
+	<AEGrinderStomachHidden.labelNoun>желудок-измельчитель</AEGrinderStomachHidden.labelNoun>
+	
+	<AEGrinderJawHidden.label>челюсть-измельчитель</AEGrinderJawHidden.label>
+	<AEGrinderJawHidden.description>Установленная аномальная искусственная челюсть. Вращающиеся внутри острые как бритва лезвия измельчают любой источник пищи в легкоусвояемую кашицу, что позволяет значительно ускорить ее потребление. Его огромная сила позволяет носителю даже откусывать конечности живым противникам. Интенсивные вибрации причиняют носителю боль, но челюсть также усиливает голос пользователя, делая его более успокаивающим. Этот органический металл обладает свойствами самовосстановления, самостоятельно устраняя повреждения. Он радикально превосходит свой биологический аналог по нескольким аспектам.</AEGrinderJawHidden.description>
+	<AEGrinderJawHidden.comps.HediffComp_VerbGiver.tools.grinder_jaw.label>челюсть-измельчитель</AEGrinderJawHidden.comps.HediffComp_VerbGiver.tools.grinder_jaw.label>
+	<AEGrinderJawHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>Обнаружено некий имплант заменяющий челюсть субъекта.</AEGrinderJawHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>
+	<AEGrinderJawHidden.labelNoun>челюсть-измельчитель</AEGrinderJawHidden.labelNoun>
+	
+	
+	
+	<AEThermalReflectiveSkinImplant.label>термо-отражающая кожная железа</AEThermalReflectiveSkinImplant.label>
+	<AEThermalReflectiveSkinImplant.description>Установленная аномальная термо-отражающая кожная железа, которая повторяет структуру отражающей поверхности Передатчика. Клеточная структура кожи изменяется, чтобы отражать как световое, так и тепловое излучение, обеспечивая исключительную защиту от ожогов и тепловых атак. Измененная поверхность прекрасно рассеивает свет, создавая завораживающую игру цветов и сияющее свечение, которое уникальным и поразительным образом повышает привлекательность пользователя. Однако это превращение также делает кожу более хрупкой и восприимчивой к физическим повреждениям.</AEThermalReflectiveSkinImplant.description>
+	<AEThermalReflectiveSkinImplant.labelNoun>термо-отражающая кожная железа</AEThermalReflectiveSkinImplant.labelNoun>
+	
+	
+	
+	<AESnowCoreImplant.label>имплантат с ледяным ядром</AESnowCoreImplant.label>
+	<AESnowCoreImplant.description>Установленный аномальный имплантат, повторяющий ледяное ядро Снежной Армии, позволяет носителю выживать при пониженных температурах. Наноразмерные фроститы вызывают кристаллизацию клеток при ранении, ускоряя регенерацию при пониженных температурах. Однако эта кристаллизация делает клетки уязвимыми к высоким температурам, дестабилизируя их структуру. Тело носителя также понижает температуру окружающего воздуха.\n\nПолучает двойной урон от огня.\nМаксимальный эффект при -100 градусах, включая регенерацию отсутствующих частей.</AESnowCoreImplant.description>
+	<AESnowCoreImplant.labelNoun>имплантат с ледяным ядром</AESnowCoreImplant.labelNoun>
+	
+	
+	<AESnowCoreImplantHidden.label>имплантат с ледяным ядром</AESnowCoreImplantHidden.label>
+	<AESnowCoreImplantHidden.description>Установленный замёрзший имплантат позволяет носителю выживать при пониженных температурах. Что-то вызывает кристаллизацию клеток при ранении, ускоряя регенерацию при пониженных температурах. Однако эта кристаллизация делает клетки уязвимыми к высоким температурам, дестабилизируя их структуру. Тело носителя также понижает температуру окружающего воздуха.\n\nПолучает двойной урон от огня.\nМаксимальный эффект при -100 градусах\nПозволяет регенерацию отсутствующих частей после -50 градусов.</AESnowCoreImplantHidden.description>
+	<AESnowCoreImplantHidden.labelNoun>имплантат с ледяным ядром</AESnowCoreImplantHidden.labelNoun>
+	<AESnowCoreImplantHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>Обнаружено образование похожее на имплант с ледяным ядром в теле субъекта.</AESnowCoreImplantHidden.comps.HediffComp_SurgeryInspectable.surgicalDetectionDesc>
+	
+	
+	
+	<Hediff_AEBrokenStatueSpine.label>позвоночник сломанной статуи</Hediff_AEBrokenStatueSpine.label>
+	<Hediff_AEBrokenStatueSpine.description>Имплантированный аномальный спинной мозг, извлеченный из разрушенной сломанной статуи. Он целиком состоит из белого мрамора, но все еще содержит спинномозговую жидкость. Хотя он больше не может самостоятельно собраться в BS-01, он, по-видимому, частично сохраняет свой аномальный эффект, увеличивая скорость передвижения, когда за ним никто не наблюдает.</Hediff_AEBrokenStatueSpine.description>
+	<Hediff_AEBrokenStatueSpine.labelNoun>позвоночник сломанной статуи</Hediff_AEBrokenStatueSpine.labelNoun>
+	<Hediff_AEBrokenStatueSpine.stages.observed.label>под наблюдением</Hediff_AEBrokenStatueSpine.stages.observed.label>
+	<Hediff_AEBrokenStatueSpine.stages.out_of_sight.label>вне поля зрения</Hediff_AEBrokenStatueSpine.stages.out_of_sight.label>
+  
+</LanguageData>
