@@ -44,7 +44,9 @@ Currently available:
 * 9 Anomaly of advanced category
 * 1 Anomaly of ultimate category
 * 3 Mysterious cargo
-* 2 Creepjoiner
+* 3 Creepjoiner
+* 1 Ending
+* 1 Scenario
 
 Includes a designator for multi-selection of entities for captured in the orders category.
 Also have mod settings with option to adjust Void Provocation ritual cooldown.
@@ -57,7 +59,7 @@ Also have mod settings with option to adjust Void Provocation ritual cooldown.
 
 ## Mod Compatibility
 
-Currently doesn't have native patch for CE, but still can be played with CE without major issues. I not playing with CE to make patch, so ask CE.
+I not playing with CE, but CE team added compatability patch for AE. When new anomalies added that patch might require an update, so if you encounter any CE related issue, then report it straight to them, since they maintain patch on their own.
 
 Anomalies Expected can be used as dependency framework for anyone who want to make their own anomalies mod that utilize AE approach to anomaly and Anomaly DLC fixes it applies. 
 
