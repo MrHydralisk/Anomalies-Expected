@@ -66,5 +66,10 @@
 
 	<Hediff_AEChronoComa.label>хронокома</Hediff_AEChronoComa.label>
 	<Hediff_AEChronoComa.description>Этот человек насильно извлёк Спидометр из своего тела. Разрыв связи таким путём поместил носителя в временную кому.</Hediff_AEChronoComa.description>
+	
+	
+	
+	<Hediff_AESpeedometerFragment.label>осколок спидометра</Hediff_AESpeedometerFragment.label>
+	<Hediff_AESpeedometerFragment.description>Оставшиеся фрагменты имплантированного Спидометра, внедрённые в тело носителя и периодически ускоряющие и замедляющие все биологические процессы. Ввиду нестабильности осколки самопроизвольно и непредсказуемо переключаются между ускоренным и замедленным состояниями. Будучи отрезанным от нормального течения времени, носитель больше не стареет и не страдает от катастрофического выброса энергии.</Hediff_AESpeedometerFragment.description>
   
 </LanguageData>

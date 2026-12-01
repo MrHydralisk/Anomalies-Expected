@@ -100,6 +100,8 @@
 	<AE_IncidentDef_ObeliskClockworkSpawn.letterLabel>Часовой обелиск</AE_IncidentDef_ObeliskClockworkSpawn.letterLabel>
 	<AE_IncidentDef_ObeliskClockworkSpawn.letterText>Ваш поселенец со Спидометром заметил, что поблизости появился какой-то объект. При ближайшем рассмотрении он оказался похож на обелиск с часовым механизмом. Впрочем, он был здесь всегда, так что не совсем понятно, почему поселенец так удивлён его появлению.</AE_IncidentDef_ObeliskClockworkSpawn.letterText>
 
+	<AE_IncidentDef_CreepJoinerJoin_TimePrisoner.label>прибытие узника времени</AE_IncidentDef_CreepJoinerJoin_TimePrisoner.label>
+
 
 
 	<AE_IncidentDef_BrokenStatueSpawn.label>груда мраморных блоков</AE_IncidentDef_BrokenStatueSpawn.label>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ScenPart_AE_RequireEnding.label>требуется концовка</ScenPart_AE_RequireEnding.label>
+
+	<ScenPart_AE_TimePrisoner.label>первый поселенец является узником времени</ScenPart_AE_TimePrisoner.label>
+	<ScenPart_AE_TimePrisoner.description>Ваш первый персонаж будет иметь осколки Спидометра в теле и изначальный хроноциферблат при себе.</ScenPart_AE_TimePrisoner.description>
+
+	<ScenPart_AE_AgitatedVoid.label>взбудораженная Пустота</ScenPart_AE_AgitatedVoid.label>
+
+
+</Defs>

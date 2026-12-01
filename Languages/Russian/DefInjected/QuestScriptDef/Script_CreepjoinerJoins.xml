@@ -18,5 +18,24 @@
 	<AE_CreepJoinerArrival_Grinder.questNameRules.rulesStrings>
 		<li>questDescription->жуткий странник</li>
 	</AE_CreepJoinerArrival_Grinder.questNameRules.rulesStrings>
+	
+	
+	
+	<AE_CreepJoinerArrival_TimePrisoner.questDescriptionRules.rulesStrings>
+		<li>questDescription->[joiner_title] по имени [joiner_nameDef] ([joiner_age] [joiner_age_year]) [joiner_gender ? появился : появилась] у периметра и хочет присоединиться к поселению.\n\n[joiner_pronoun] утверждает, что раньше [joiner_gender ? состоял : состояла] в вашем поселении, хотя здесь никто [joiner_objective] не узнаёт. В это трудно поверить, однако [joiner_possessive] подробные знания о вашем комплексе содержания и его персонале оказываются пугающе точными.\n\nВы можете поверить [joiner_objective] и принять запрос или просто проигнорировать его, пока [joiner_pronoun] не сдастся и не уйдёт, ведь неизвестно, откуда на самом деле получены эти сведения.</li>
+	</AE_CreepJoinerArrival_TimePrisoner.questDescriptionRules.rulesStrings>
+
+	<AE_CreepJoinerArrival_TimePrisoner.questNameRules.rulesStrings>
+		<li>questName->[joiner_gender ? Забытый : Забытая] [joiner_title]</li>
+		<li>questName->[joiner_gender ? Незнакомец : Незнакомка] по имени [joiner_nameDef]</li>
+		<li>questName->Никто не помнит [joiner_nameDef]</li>
+		<li>questName->[joiner_gender ? Знакомый незнакомец : Знакомая незнакомка]</li>
+		<li>questName->Возвращение [joiner_nameDef]</li>
+		<li>questName->Неучтённый сотрудник</li>
+		<li>questName->Засекреченные воспоминания</li>
+		<li>questName->[joiner_nameDef] знает слишком много</li>
+		<li>questName->[joiner_gender ? Потерянный поселенец : Потерянная поселенка]</li>
+		<li>questName->Запрос от [joiner_nameDef]</li>
+	</AE_CreepJoinerArrival_TimePrisoner.questNameRules.rulesStrings>
   
 </LanguageData>

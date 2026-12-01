@@ -4,7 +4,7 @@
 	<ScenarioDef ParentName="ScenarioBase">
 		<defName>AE_TimePrisoner</defName>
 		<label>Time Prisoner</label>
-		<description>After an eternity trapped inside a dark, non-Euclidean facility of various anomalies, you finally tore a rift back into reality by clashing the chrono-energy of a prime chrono dial against the unstable Speedometer fragments embedded in your body.\n\nEmerging onto an unfamiliar rimworld with the stolen sundial still in hand, you have decided to stop running and build a new settlement here. Yet your violent escape has left the veil to the void worn thin and deeply agitated, drawing strange horrors toward your new home on their own.\n\nNote: This is an anomaly oriented scenario and is not recommended for players that new to anomaly.</description>
+		<description>After an eternity trapped inside a dark, non-Euclidean facility of various anomalies, you finally tore a rift back into reality by clashing the chrono-energy of a prime chrono dial against the unstable Speedometer fragments embedded in your body.\n\nEmerging onto an unfamiliar rimworld with the stolen chrono вшфл still in hand, you have decided to stop running and build a new settlement here. Yet your violent escape has left the veil to the void worn thin and deeply agitated, drawing strange horrors toward your new home on their own.\n\nNote: This is an anomaly oriented scenario and is not recommended for players that new to anomaly.</description>
 		<scenario>
 			<summary>A lone survivor who escaped a timeless prison, pursued by an agitated void.</summary>
 			<playerFaction>

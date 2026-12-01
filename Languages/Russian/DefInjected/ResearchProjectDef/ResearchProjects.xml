@@ -147,4 +147,10 @@
 	<AEAnalyzeBrokenStatue.label>анализировать сломанную статую</AEAnalyzeBrokenStatue.label>
 	<AEAnalyzeBrokenStatue.description>Исследование аномалий сломанной статуи, чтобы найти применение её эффекту окаменения и использовать методы ментального воздействия на неё для перенаправления её агрессии на выбранную область.</AEAnalyzeBrokenStatue.description>
 	
+	
+	
+	<AECallWatcher.label>призыв Наблюдателя</AECallWatcher.label>
+	<AECallWatcher.description>Изучить ритуал призыва Наблюдателя.</AECallWatcher.description>
+
+	
 </LanguageData>
