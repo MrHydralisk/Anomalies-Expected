@@ -93,26 +93,16 @@ namespace AnomaliesExpected
 
         public static void RM_FinishProject_Postfix(ResearchProjectDef proj, bool doCompletionDialog = false, Pawn researcher = null, bool doCompletionLetter = true)
         {
-            if (proj.knowledgeCategory != null)
+            ResearchProjectDefExtension rpdExt = proj?.GetModExtension<ResearchProjectDefExtension>();
+            if (rpdExt == null) 
+            { 
+                return; 
+            }
+            foreach (ThingDef thingDef in rpdExt.DiscoverableThingDefs)
             {
-                foreach (Def def in proj.UnlockedDefs)
+                if (thingDef.hiddenWhileUndiscovered && Find.HiddenItemsManager.Hidden(thingDef))
                 {
-                    if (def is ThingDef thingDef && thingDef.hiddenWhileUndiscovered && Find.HiddenItemsManager.Hidden(thingDef))
-                    {
-                        if (!thingDef.IsResearchFinished)
-                        {
-                            continue;
-                        }
-                        if (thingDef.recipeMaker != null && !(thingDef.recipeMaker.researchPrerequisite?.IsFinished ?? true) || (thingDef.recipeMaker.researchPrerequisites?.Any(r => !r.IsFinished) ?? false))
-                        {
-                            continue;
-                        }
-                        var recipes = DefDatabase<RecipeDef>.AllDefsListForReading.Where(r => r.ProducedThingDef == thingDef);
-                        if (!recipes.Any() || recipes.Any(r => r.AvailableNow))
-                        {
-                            Find.HiddenItemsManager.SetDiscovered(thingDef);
-                        }
-                    }
+                    Find.HiddenItemsManager.SetDiscovered(thingDef);
                 }
             }
         }

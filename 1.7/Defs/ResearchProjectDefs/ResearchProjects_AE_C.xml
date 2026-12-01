@@ -16,6 +16,13 @@
 		<knowledgeCategory>Advanced</knowledgeCategory>
 		<researchViewX>7</researchViewX>
 		<researchViewY>4</researchViewY>
+		<modExtensions>
+			<li Class="AnomaliesExpected.ResearchProjectDefExtension">
+				<DiscoverableThingDefs>
+					<li>AE_ChronoDial</li>
+				</DiscoverableThingDefs>
+			</li>
+		</modExtensions>
 	</ResearchProjectDef>
 	
 	

@@ -59,6 +59,7 @@
 		<thingCategories>
 			<li>BuildingsFurniture</li>
 		</thingCategories>
+		<hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
 		<designationCategory>Anomaly</designationCategory>
 		<statBases>
 			<MaxHitPoints>225</MaxHitPoints>
