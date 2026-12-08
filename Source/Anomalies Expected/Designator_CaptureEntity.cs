@@ -94,21 +94,6 @@ namespace AnomaliesExpected
             {
                 return;
             }
-            bool somethingSucceeded = false;
-            List<Building_HoldingPlatform> reservedPlatforms = [];
-            foreach (Designation des in Map.designationManager.AllDesignations)
-            {
-                if (des.def == DesignationDefOfLocal.AE_CaptureEntity && des.target.HasThing && des.target.Thing is Thing entity)
-                {
-                    CompHoldingPlatformTarget targetComp = entity.TryGetComp<CompHoldingPlatformTarget>()
-                    ;
-                    if (targetComp != null && targetComp.targetHolder is Building_HoldingPlatform platform && !platform.Destroyed && !platform.Occupied)
-                    {
-                        reservedPlatforms.Add(platform);
-                    }
-                }
-            }
-            HoldingPlatforms = [.. Map.listerBuildings.AllBuildingsColonistOfClass<Building_HoldingPlatform>().Where(b => !b.Occupied && !reservedPlatforms.Contains(b))];
             HoldingTargets.Clear();
             foreach (IntVec3 cell in cells)
             {
@@ -128,10 +113,34 @@ namespace AnomaliesExpected
                     }
                 }
             }
+            Finalize(DesignateHoldingTargets() > 0);
+            if (TutorSystem.TutorialMode)
+            {
+                TutorSystem.Notify_Event(new EventPack(TutorTagDesignate, cells));
+            }
+        }
+
+        protected int DesignateHoldingTargets()
+        {
+            int designatedCount = 0;
+            List<Building_HoldingPlatform> reservedPlatforms = [];
+            foreach (Designation des in Map.designationManager.AllDesignations)
+            {
+                if (des.def == DesignationDefOfLocal.AE_CaptureEntity && des.target.HasThing && des.target.Thing is Thing entity)
+                {
+                    CompHoldingPlatformTarget targetComp = entity.TryGetComp<CompHoldingPlatformTarget>()
+                    ;
+                    if (targetComp != null && targetComp.targetHolder is Building_HoldingPlatform platform && !platform.Destroyed && !platform.Occupied)
+                    {
+                        reservedPlatforms.Add(platform);
+                    }
+                }
+            }
+            HoldingPlatforms = [.. Map.listerBuildings.AllBuildingsColonistOfClass<Building_HoldingPlatform>().Where(b => !b.Occupied && !reservedPlatforms.Contains(b))];
             if (HoldingTargets.Count == 1)
             {
                 DesignateThing(HoldingTargets.First().parent);
-                somethingSucceeded = true;
+                designatedCount++;
             }
             else if (HoldingTargets.Count > 1)
             {
@@ -166,6 +175,7 @@ namespace AnomaliesExpected
                             }
                             platformsAmount--;
                             isDesignated = true;
+                            designatedCount++;
                             break;
                         }
                     }
@@ -189,18 +199,14 @@ namespace AnomaliesExpected
                                 }
                                 platformsAmount--;
                                 isDesignated = true;
+                                designatedCount++;
                                 break;
                             }
                         }
                     }
                 }
-                somethingSucceeded = true;
             }
-            Finalize(somethingSucceeded);
-            if (TutorSystem.TutorialMode)
-            {
-                TutorSystem.Notify_Event(new EventPack(TutorTagDesignate, cells));
-            }
+            return designatedCount;
         }
 
         public static float EntityPriority(ThingWithComps entity)
@@ -280,6 +286,44 @@ namespace AnomaliesExpected
             if (targetComp?.targetHolder != null && !targetComp.CurrentlyHeldOnPlatform)
             {
                 targetComp.targetHolder = null;
+            }
+        }
+
+        public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+        {
+            get
+            {
+                yield return new FloatMenuOption("AnomaliesExpected.Designator.CaptureAllEntity.Label".Translate(), () =>
+                {
+                    if (!StudyUtility.HoldingPlatformAvailableOnCurrentMap())
+                    {
+                        Messages.Message("NoHoldingPlatformsAvailable".Translate(), MessageTypeDefOf.RejectInput, false);
+                    }
+                    else
+                    {
+                        HoldingTargets.Clear();
+                        foreach (Thing thing in Map.listerThings.AllThings.ToList())
+                        {
+                            if (!thing.Fogged() && CanDesignateThing(thing).Accepted)
+                            {
+                                CompHoldingPlatformTarget targetComp = thing.TryGetComp<CompHoldingPlatformTarget>();
+                                if (targetComp != null)
+                                {
+                                    HoldingTargets.Add(targetComp);
+                                }
+                            }
+                        }
+                        int designatedCount = DesignateHoldingTargets();
+                        if (designatedCount > 0)
+                        {
+                            Messages.Message("AnomaliesExpected.Designator.CaptureAllEntity.Message.Found".Translate(designatedCount), MessageTypeDefOf.NeutralEvent, false);
+                        }
+                        else
+                        {
+                            Messages.Message("AnomaliesExpected.Designator.CaptureAllEntity.Message.NotFound".Translate(), MessageTypeDefOf.RejectInput, false);
+                        }
+                    }
+                });
             }
         }
     }

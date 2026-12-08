@@ -3,5 +3,8 @@
 
 	<AnomaliesExpected.Designator.MessageMustDesignateCapturable>Нужно указать тёмных сущностей, которым можно захватить.</AnomaliesExpected.Designator.MessageMustDesignateCapturable>
 	<AnomaliesExpected.Designator.CaptureEntity.Desc>Тёмная сущность будет у вас в плену. Существо нужно удерживать на фиксирующей платформе. После фиксации его можно будет изучать.</AnomaliesExpected.Designator.CaptureEntity.Desc>
-	
+	<AnomaliesExpected.Designator.CaptureAllEntity.Label>Назначить захват всех доступных тёмных сущностей на карте.</AnomaliesExpected.Designator.CaptureAllEntity.Label>
+	<AnomaliesExpected.Designator.CaptureAllEntity.Message.Found>Назначено тёмных сущностей для захвата: {0}.</AnomaliesExpected.Designator.CaptureAllEntity.Message.Found>
+	<AnomaliesExpected.Designator.CaptureAllEntity.Message.NotFound>Доступных для захвата тёмных сущностей не найдено.</AnomaliesExpected.Designator.CaptureAllEntity.Message.NotFound>
+
 </LanguageData>

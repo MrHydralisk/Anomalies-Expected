@@ -3,5 +3,8 @@
 
 	<AnomaliesExpected.Designator.MessageMustDesignateCapturable>Must designate capturable entities.</AnomaliesExpected.Designator.MessageMustDesignateCapturable>
 	<AnomaliesExpected.Designator.CaptureEntity.Desc>Capture entity. It must be restrained on a holding platform. Once restrained, it can be studied.</AnomaliesExpected.Designator.CaptureEntity.Desc>
+	<AnomaliesExpected.Designator.CaptureAllEntity.Label>Designate all capturable entities on a map.</AnomaliesExpected.Designator.CaptureAllEntity.Label>
+	<AnomaliesExpected.Designator.CaptureAllEntity.Message.Found>Designated {0} entities for capture.</AnomaliesExpected.Designator.CaptureAllEntity.Message.Found>
+	<AnomaliesExpected.Designator.CaptureAllEntity.Message.NotFound>No capturable entities found.</AnomaliesExpected.Designator.CaptureAllEntity.Message.NotFound>
 	
 </LanguageData>
