@@ -118,6 +118,7 @@ namespace AnomaliesExpected
                 }
             }
             base.End();
+            SingleMap.weatherDecider.StartNextWeather();
         }
 
         public void Notify_Activated()

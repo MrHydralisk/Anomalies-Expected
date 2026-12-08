@@ -131,6 +131,7 @@
 		<defName>AE_Watcher</defName>
 		<label>watcher's gaze</label>
 		<isBad>true</isBad>
+		<canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
 		<description>You feel like something or someone watching you.</description>
 		<favorability>VeryBad</favorability>
 		<perceivePriority>0</perceivePriority>
