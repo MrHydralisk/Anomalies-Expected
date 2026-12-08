@@ -79,6 +79,8 @@ namespace AnomaliesExpected
             }
 
             val.Patch(AccessTools.Method(typeof(Page_SelectScenario), "CanDoNext"), prefix: new HarmonyMethod(patchType, "PSS_CanDoNext_Prefix"));
+
+            val.Patch(AccessTools.Method(typeof(DesignationManager), "RemoveDesignation"), postfix: new HarmonyMethod(patchType, "DM_RemoveDesignation_Postfix"));
         }
 
         public static bool RPD_IsHidden_Prefix(ref bool __result, ResearchProjectDef __instance)
@@ -94,9 +96,9 @@ namespace AnomaliesExpected
         public static void RM_FinishProject_Postfix(ResearchProjectDef proj, bool doCompletionDialog = false, Pawn researcher = null, bool doCompletionLetter = true)
         {
             ResearchProjectDefExtension rpdExt = proj?.GetModExtension<ResearchProjectDefExtension>();
-            if (rpdExt == null) 
-            { 
-                return; 
+            if (rpdExt == null)
+            {
+                return;
             }
             foreach (ThingDef thingDef in rpdExt.DiscoverableThingDefs)
             {
@@ -531,6 +533,14 @@ namespace AnomaliesExpected
                 }
             }
             return true;
+        }
+
+        public static void DM_RemoveDesignation_Postfix(Designation des)
+        {
+            if (des != null && des.def == DesignationDefOfLocal.AE_CaptureEntity && des.target.HasThing)
+            {
+                Designator_CaptureEntity.RemoveDesignation(des.target.Thing);
+            }
         }
     }
 }

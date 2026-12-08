@@ -9,11 +9,24 @@ namespace AnomaliesExpected
 {
     public class Designator_CaptureEntity : Designator
     {
-        private List<Building_HoldingPlatform> HoldingPlatforms = new List<Building_HoldingPlatform>();
+        private List<Building_HoldingPlatform> HoldingPlatforms = [];
+        private List<CompHoldingPlatformTarget> HoldingTargets = [];
 
         public override DrawStyleCategoryDef DrawStyleCategory => DrawStyleCategoryDefOf.FilledRectangle;
 
         protected override DesignationDef Designation => DesignationDefOfLocal.AE_CaptureEntity;
+
+        public static readonly SimpleCurve BleedingPriorityCurve =
+        [
+            new CurvePoint(1000, 0.01f),
+            new CurvePoint(6000, 0.25f),
+            new CurvePoint(10000, 0.5f),
+            new CurvePoint(30000, 1f),
+            new CurvePoint(60000, 2f)
+        ];
+
+        IntVec3 checkedCell = IntVec3.Invalid;
+        IEnumerable<Thing> captureEntitiesInCell = [];
 
         public Designator_CaptureEntity()
         {
@@ -36,74 +49,13 @@ namespace AnomaliesExpected
             {
                 return "NoHoldingPlatformsAvailable".Translate();
             }
-            if (!CaptureEntitiesInCell(c).Any())
+            checkedCell = c;
+            captureEntitiesInCell = CaptureEntitiesInCell(c);
+            if (!captureEntitiesInCell.Any())
             {
                 return "AnomaliesExpected.Designator.MessageMustDesignateCapturable".Translate();
             }
             return true;
-        }
-
-        public override AcceptanceReport CanDesignateThing(Thing t)
-        {
-            CompHoldingPlatformTarget compHoldingPlatformTarget = t.TryGetComp<CompHoldingPlatformTarget>();
-            return compHoldingPlatformTarget != null && compHoldingPlatformTarget.StudiedAtHoldingPlatform && !compHoldingPlatformTarget.CurrentlyHeldOnPlatform && compHoldingPlatformTarget.CanBeCaptured && t.Spawned;
-        }
-
-        public override void DesignateMultiCell(IEnumerable<IntVec3> cells)
-        {
-            if (TutorSystem.TutorialMode && !TutorSystem.AllowAction(new EventPack(TutorTagDesignate, cells)))
-            {
-                return;
-            }
-            bool somethingSucceeded = false;
-            bool flag = false;
-            HoldingPlatforms = base.Map.listerBuildings.AllBuildingsColonistOfClass<Building_HoldingPlatform>().Where(b => !b.Occupied).ToList();
-            foreach (IntVec3 cell in cells)
-            {
-                if (CanDesignateCell(cell).Accepted)
-                {
-                    DesignateSingleCell(cell);
-                    somethingSucceeded = true;
-                    if (!flag)
-                    {
-                        flag = ShowWarningForCell(cell);
-                    }
-                }
-            }
-            Finalize(somethingSucceeded);
-            if (TutorSystem.TutorialMode)
-            {
-                TutorSystem.Notify_Event(new EventPack(TutorTagDesignate, cells));
-            }
-        }
-
-        public override void DesignateSingleCell(IntVec3 loc)
-        {
-            foreach (Thing thing in CaptureEntitiesInCell(loc))
-            {
-                DesignateThing(thing);
-            }
-        }
-
-        public override void DesignateThing(Thing t)
-        {
-            if (HoldingPlatforms.NullOrEmpty())
-            {
-                return;
-            }
-            base.Map.designationManager.RemoveAllDesignationsOn(t);
-            base.Map.designationManager.AddDesignation(new Designation(t, Designation));
-            CompHoldingPlatformTarget compHoldingPlatformTarget = t.TryGetComp<CompHoldingPlatformTarget>();
-            Thing building = GenClosest.ClosestThing_Global_Reachable(t.Position, base.Map, HoldingPlatforms, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors), 9999f, null, delegate (Thing t)
-            {
-                CompEntityHolder CompEntityHolder = t.TryGetComp<CompEntityHolder>();
-                return (CompEntityHolder != null && CompEntityHolder.ContainmentStrength >= t.GetStatValue(StatDefOf.MinimumContainmentStrength)) ? (CompEntityHolder.ContainmentStrength / Mathf.Max(t.PositionHeld.DistanceTo(t.Position), 1f)) : 0f;
-            });
-            if (building != null)
-            {
-                compHoldingPlatformTarget.targetHolder = building;
-                HoldingPlatforms.Remove(building as Building_HoldingPlatform);
-            }
         }
 
         private IEnumerable<Thing> CaptureEntitiesInCell(IntVec3 c)
@@ -119,6 +71,215 @@ namespace AnomaliesExpected
                 {
                     yield return thingList[i];
                 }
+            }
+        }
+
+        public override AcceptanceReport CanDesignateThing(Thing t)
+        {
+            if (!t.Spawned)
+            {
+                return false;
+            }
+            CompHoldingPlatformTarget targetComp = t.TryGetComp<CompHoldingPlatformTarget>();
+            if (targetComp == null || !targetComp.StudiedAtHoldingPlatform || targetComp.CurrentlyHeldOnPlatform || !targetComp.CanBeCaptured)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public override void DesignateMultiCell(IEnumerable<IntVec3> cells)
+        {
+            if (TutorSystem.TutorialMode && !TutorSystem.AllowAction(new EventPack(TutorTagDesignate, cells)))
+            {
+                return;
+            }
+            bool somethingSucceeded = false;
+            List<Building_HoldingPlatform> reservedPlatforms = [];
+            foreach (Designation des in Map.designationManager.AllDesignations)
+            {
+                if (des.def == DesignationDefOfLocal.AE_CaptureEntity && des.target.HasThing && des.target.Thing is Thing entity)
+                {
+                    CompHoldingPlatformTarget targetComp = entity.TryGetComp<CompHoldingPlatformTarget>()
+                    ;
+                    if (targetComp != null && targetComp.targetHolder is Building_HoldingPlatform platform && !platform.Destroyed && !platform.Occupied)
+                    {
+                        reservedPlatforms.Add(platform);
+                    }
+                }
+            }
+            HoldingPlatforms = [.. Map.listerBuildings.AllBuildingsColonistOfClass<Building_HoldingPlatform>().Where(b => !b.Occupied && !reservedPlatforms.Contains(b))];
+            HoldingTargets.Clear();
+            foreach (IntVec3 cell in cells)
+            {
+                if (CanDesignateCell(cell).Accepted)
+                {
+                    if (checkedCell != cell)
+                    {
+                        captureEntitiesInCell = CaptureEntitiesInCell(cell);
+                    }
+                    foreach (Thing thing in captureEntitiesInCell)
+                    {
+                        CompHoldingPlatformTarget targetComp = thing.TryGetComp<CompHoldingPlatformTarget>();
+                        if (targetComp != null)
+                        {
+                            HoldingTargets.Add(targetComp);
+                        }
+                    }
+                }
+            }
+            if (HoldingTargets.Count == 1)
+            {
+                DesignateThing(HoldingTargets.First().parent);
+                somethingSucceeded = true;
+            }
+            else if (HoldingTargets.Count > 1)
+            {
+                int platformsAmount = HoldingPlatforms.Count;
+                SortedDictionary<int, List<Building_HoldingPlatform>> platformGroups = new(HoldingPlatforms.GroupBy(bhp => bhp.GetComp<CompEntityHolder>() is CompEntityHolder compEntityHolder ? Mathf.FloorToInt(compEntityHolder.ContainmentStrength) : 0).ToDictionary(g => g.Key, g => g.ToList()));
+                HoldingTargets = [.. HoldingTargets.Select(chpt => (chpt, EntityPriority(chpt.parent))).OrderByDescending(e => e.Item2).Select(e => e.chpt)];
+                foreach (CompHoldingPlatformTarget targetComp in HoldingTargets)
+                {
+                    if (platformsAmount <= 0)
+                    {
+                        break;
+                    }
+                    ThingWithComps Entity = targetComp.parent;
+                    IntVec3 pos = Entity.Position;
+                    float containmentNeeded = Entity.GetStatValue(StatDefOf.MinimumContainmentStrength);
+                    bool isDesignated = false;
+                    for (int i = 0; i < platformGroups.Count; i++)
+                    {
+                        var kvp = platformGroups.ElementAt(i);
+                        if (kvp.Key < containmentNeeded)
+                        {
+                            continue;
+                        }
+                        Thing building = GenClosest.ClosestThing_Global_Reachable(pos, Map, kvp.Value, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors));
+                        if (building != null)
+                        {
+                            Designate(Entity, building);
+                            kvp.Value.Remove(building as Building_HoldingPlatform);
+                            if (kvp.Value.Count <= 0)
+                            {
+                                platformGroups.Remove(kvp.Key);
+                            }
+                            platformsAmount--;
+                            isDesignated = true;
+                            break;
+                        }
+                    }
+                    if (!isDesignated)
+                    {
+                        for (int i = platformGroups.Count - 1; i >= 0; i--)
+                        {
+                            var kvp = platformGroups.ElementAt(i);
+                            if (kvp.Key >= containmentNeeded)
+                            {
+                                continue;
+                            }
+                            Thing building = GenClosest.ClosestThing_Global_Reachable(pos, Map, kvp.Value, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors));
+                            if (building != null)
+                            {
+                                Designate(Entity, building);
+                                kvp.Value.Remove(building as Building_HoldingPlatform);
+                                if (kvp.Value.Count <= 0)
+                                {
+                                    platformGroups.Remove(kvp.Key);
+                                }
+                                platformsAmount--;
+                                isDesignated = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                somethingSucceeded = true;
+            }
+            Finalize(somethingSucceeded);
+            if (TutorSystem.TutorialMode)
+            {
+                TutorSystem.Notify_Event(new EventPack(TutorTagDesignate, cells));
+            }
+        }
+
+        public static float EntityPriority(ThingWithComps entity)
+        {
+            float priority = 1;
+            float study = 0.5f;
+            CompStudiable studiable = entity.GetComp<CompStudiable>();
+            if (studiable != null)
+            {
+                study = studiable.AnomalyKnowledge * 2 * GenDate.TicksPerDay / studiable.Props.frequencyTicks;
+                if (studiable.KnowledgeCategory == KnowledgeCategoryDefOf.Advanced)
+                {
+                    study *= 2;
+                }
+            }
+            priority *= Mathf.Max(study, 0.01f);
+            float bioferrite = 0.01f;
+            float bleeding = 2;
+            if (entity is Pawn pawn)
+            {
+                bioferrite = CompProducesBioferrite.BioferritePerDay(pawn);
+                bleeding = BleedingPriorityCurve.Evaluate(HealthUtility.TicksUntilDeathDueToBloodLoss(pawn));
+            }
+            else
+            {
+                CompProducesBioferrite bioComp = entity.GetComp<CompProducesBioferrite>();
+                if (bioComp != null)
+                {
+                    bioferrite = bioComp.Props.bioferriteDensity;
+                }
+            }
+            priority *= Mathf.Max(bioferrite / 2, 0.01f);
+            priority *= bleeding;
+            return priority;
+        }
+
+        public override void DesignateSingleCell(IntVec3 loc)
+        {
+            foreach (Thing thing in CaptureEntitiesInCell(loc))
+            {
+                DesignateThing(thing);
+            }
+        }
+
+        public override void DesignateThing(Thing thing)
+        {
+            if (HoldingPlatforms.NullOrEmpty())
+            {
+                return;
+            }
+            CompHoldingPlatformTarget targetComp = thing.TryGetComp<CompHoldingPlatformTarget>();
+            Thing building = GenClosest.ClosestThing_Global_Reachable(thing.Position, Map, HoldingPlatforms, PathEndMode.ClosestTouch, TraverseParms.For(TraverseMode.PassDoors), 9999f, null, delegate (Thing t)
+            {
+                CompEntityHolder holderComp = t.TryGetComp<CompEntityHolder>();
+                return (holderComp != null && holderComp.ContainmentStrength >= t.GetStatValue(StatDefOf.MinimumContainmentStrength)) ? (holderComp.ContainmentStrength / Mathf.Max(t.PositionHeld.DistanceTo(t.Position), 1f)) : 0f;
+            });
+            if (building != null)
+            {
+                Designate(thing, building);
+            }
+        }
+
+        public void Designate(Thing entity, Thing platform)
+        {
+            Map.designationManager.RemoveAllDesignationsOn(entity);
+            Map.designationManager.AddDesignation(new Designation(entity, Designation));
+            CompHoldingPlatformTarget targetComp = entity.TryGetComp<CompHoldingPlatformTarget>();
+            if (targetComp != null)
+            {
+                targetComp.targetHolder = platform;
+            }
+        }
+
+        public static void RemoveDesignation(Thing thing)
+        {
+            CompHoldingPlatformTarget targetComp = thing.TryGetComp<CompHoldingPlatformTarget>();
+            if (targetComp?.targetHolder != null && !targetComp.CurrentlyHeldOnPlatform)
+            {
+                targetComp.targetHolder = null;
             }
         }
     }
