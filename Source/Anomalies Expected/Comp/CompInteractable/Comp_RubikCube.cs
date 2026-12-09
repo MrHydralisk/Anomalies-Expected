@@ -14,6 +14,10 @@ namespace AnomaliesExpected
 
         public Dictionary<IntVec2, Rect> Facelets = [];
         public List<Rect> shiftingFacelets = [];
+        public bool isHorizontal = false;
+        public int shiftLineIndex = 0;
+        public bool shiftDirection = true;
+
         protected float lineWidth;
 
         public new CompProperties_RubikCube Props => (CompProperties_RubikCube)props;
@@ -46,6 +50,9 @@ namespace AnomaliesExpected
                             }
                         case RubikCubeState.Activating:
                             {
+                                isHorizontal = Rand.Bool;
+                                shiftLineIndex = Rand.RangeInclusive(0, 2);
+                                shiftDirection = Rand.Bool;
                                 tickNewState = tickLastState + Props.tickPerActivation;
                                 break;
                             }
@@ -53,9 +60,10 @@ namespace AnomaliesExpected
                             {
                                 tickNewState = tickLastState + Props.tickPerShift;
                                 shiftingFacelets.Clear();
-                                for (int sx = 0; sx < 3; sx++)
+                                for (int i = 0; i < 3; i++)
                                 {
-                                    shiftingFacelets.Add(Facelets[new(sx, 0)]);
+                                    IntVec2 coord = isHorizontal ? new IntVec2(i, shiftLineIndex) : new IntVec2(shiftLineIndex, i);
+                                    shiftingFacelets.Add(Facelets[coord]);
                                 }
                                 if (Find.CurrentMap == parent.Map)
                                 {
@@ -78,7 +86,6 @@ namespace AnomaliesExpected
         }
         protected RubikCubeState state = RubikCubeState.Passive;
         public bool isShifting => State == RubikCubeState.Shifting;
-        public bool isHorizontal = false;
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
@@ -99,6 +106,15 @@ namespace AnomaliesExpected
                     int maxZ = (z == 2) ? (mapSize.z - 1) : ((z + 1) * secHeight - 1);
                     Facelets.Add(new IntVec2(x, z), Rect.MinMaxRect(minX + inset, minZ + inset, maxX + 1f - inset, maxZ + 1f - inset));
 
+                }
+            }
+            if (respawningAfterLoad && isShifting)
+            {
+                shiftingFacelets.Clear();
+                for (int i = 0; i < 3; i++)
+                {
+                    IntVec2 coord = isHorizontal ? new IntVec2(i, shiftLineIndex) : new IntVec2(shiftLineIndex, i);
+                    shiftingFacelets.Add(Facelets[coord]);
                 }
             }
         }
@@ -135,27 +151,61 @@ namespace AnomaliesExpected
                     float oldScale = cos / sum;
                     float newScale = sin / sum;
                     IntVec3 mapSize = parent.Map.Size;
-                    if (newScale > 0.005f)
+                    for (int i = 0; i < shiftingFacelets.Count; i++)
                     {
-                        for (int i = 0; i < shiftingFacelets.Count; i++)
-                        {
-                            Rect r = shiftingFacelets[i];
-                            float x0 = r.xMin * newScale;
-                            float x1 = r.xMax * newScale;
-                            DrawRectOutline(x0, x1, r.yMin, r.yMax, altitude, LineMatYellow, width);
-                        }
-                    }
-                    if (oldScale > 0.005f)
-                    {
-                        for (int i = 0; i < shiftingFacelets.Count; i++)
-                        {
-                            Rect r = shiftingFacelets[i];
-                            float x0 = mapSize.x - (mapSize.x - r.xMin) * oldScale;
-                            float x1 = mapSize.x - (mapSize.x - r.xMax) * oldScale;
-                            DrawRectOutline(x0, x1, r.yMin, r.yMax, altitude, LineMatYellow, width);
-                        }
-                    }
+                        Rect r = shiftingFacelets[i];
 
+                        if (isHorizontal)
+                        {
+                            if (shiftDirection)
+                            {
+                                if (newScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin * newScale, r.xMax * newScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                }
+                                if (oldScale > 0.005f)
+                                {
+                                    DrawRectOutline(mapSize.x - (mapSize.x - r.xMin) * oldScale, mapSize.x - (mapSize.x - r.xMax) * oldScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                }
+                            }
+                            else
+                            {
+                                if (newScale > 0.005f)
+                                {
+                                    DrawRectOutline(mapSize.x - (mapSize.x - r.xMin) * newScale, mapSize.x - (mapSize.x - r.xMax) * newScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                }
+                                if (oldScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin * oldScale, r.xMax * oldScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (shiftDirection)
+                            {
+                                if (newScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin, r.xMax, r.yMin * newScale, r.yMax * newScale, altitude, LineMatYellow, width);
+                                }
+                                if (oldScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin, r.xMax, mapSize.z - (mapSize.z - r.yMin) * oldScale, mapSize.z - (mapSize.z - r.yMax) * oldScale, altitude, LineMatYellow, width);
+                                }
+                            }
+                            else
+                            {
+                                if (newScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin, r.xMax, mapSize.z - (mapSize.z - r.yMin) * newScale, mapSize.z - (mapSize.z - r.yMax) * newScale, altitude, LineMatYellow, width);
+                                }
+                                if (oldScale > 0.005f)
+                                {
+                                    DrawRectOutline(r.xMin, r.xMax, r.yMin * oldScale, r.yMax * oldScale, altitude, LineMatYellow, width);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -215,7 +265,8 @@ namespace AnomaliesExpected
             foreach ((IntVec2 pos, Rect rect) in Facelets)
             {
                 Material mat = LineMatWhite;
-                if (pos.z == 0)
+                bool isTargetLine = isHorizontal ? (pos.z == shiftLineIndex) : (pos.x == shiftLineIndex);
+                if (isTargetLine)
                 {
                     if (isShifting)
                     {
@@ -228,6 +279,17 @@ namespace AnomaliesExpected
                 }
                 DrawRectOutline(rect.xMin, rect.xMax, rect.yMin, rect.yMax, altitude, mat, width);
             }
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref state, "state", RubikCubeState.Passive);
+            Scribe_Values.Look(ref tickLastState, "tickLastState", -1);
+            Scribe_Values.Look(ref tickNewState, "tickNewState", -1);
+            Scribe_Values.Look(ref isHorizontal, "isHorizontal", false);
+            Scribe_Values.Look(ref shiftLineIndex, "shiftLineIndex", 0);
+            Scribe_Values.Look(ref shiftDirection, "shiftDirection", true);
         }
     }
 }
