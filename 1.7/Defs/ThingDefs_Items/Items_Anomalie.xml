@@ -1017,5 +1017,101 @@
 			<li>ITab_StudyNotes</li>
 		</inspectorTabs>
 	</ThingDef>
+	
+	
+	
+	
+  
+  <ThingDef>
+    <defName>AE_RubikCube</defName>
+    <label>rubik's cube</label>
+    <description>A cube that fits snugly in the hand. Golden in color, it is always invitingly warm to the touch, like a trusted pet or a hug from a good friend. Those that look closely are rewarded for their attention by the delightful way light plays across its welcoming surface.\n\nThe cube seems impervious to most damage.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <genericMarketSellable>false</genericMarketSellable>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <alwaysHaulable>true</alwaysHaulable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <pathCost>14</pathCost>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Item/Special/GoldenCube</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1</Mass>
+      <Beauty>400</Beauty>
+      <Flammability>0</Flammability>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <inspectorTabs>
+      <li>ITab_StudyNotes</li>
+    </inspectorTabs>
+    <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <comps>
+      <li Class="AnomaliesExpected.CompProperties_RubikCube">
+        
+        <!-- Interactable -->
+
+        <activeTicks>1</activeTicks>
+        <ticksToActivate>540</ticksToActivate>
+        <activateTexPath>UI/Commands/DeactivateGoldenCube</activateTexPath>
+        
+        <activateLabelString>Deactivate golden cube</activateLabelString>
+        <activateDescString>Destroy the golden cube, breaking its psychic hold. This will cause any cube-interested people to enter a temporary berserk rage. If they're in a caravan, they will be permanently lost.\n\nRequires 1 shard.</activateDescString>
+        <guiLabelString>Choose who should deactivate this.</guiLabelString>
+        <jobString>deactivate</jobString>
+        <activatingStringPending>deactivating {0}</activatingStringPending>
+        <activatingString>deactivating {0}: {1}s</activatingString>
+
+        <fleckOnUsed>PsycastAreaEffect</fleckOnUsed>
+        <fleckOnUsedScale>10</fleckOnUsedScale>
+        <soundActivate>PsychicAnimalPulserCast</soundActivate>
+
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+		
+		<tickPerShift>480</tickPerShift>
+		<tickPerActivation>500</tickPerActivation>
+		<tickPerDeactivation>500</tickPerDeactivation>
+		<lineWidth>0.25</lineWidth>
+      </li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li>
+            <threshold>4</threshold>
+            <label>Golden cube study progress</label>
+            <text>{PAWN_nameDef}'s investigation of the golden cube has revealed more. It is able to psychically influence anyone who interacts with it. Those under the cube's influence will experience extreme withdrawal if they're separated from it.\n\n{PAWN_nameDef} thinks that there may be a way to deactivate the cube, but {PAWN_pronoun} will need to study it further.</text>
+          </li>
+          <li>
+            <thresholdRange>24~40</thresholdRange>
+            <label>Golden cube study complete</label>
+            <text>{PAWN_nameDef}'s investigation of the golden cube has revealed that it can be deactivated using an archotech shard. Doing so will destroy the cube, breaking its psychic hold over your colonists.\n\nHowever, the psychic whiplash from the cube's destruction will send any cube-interested people into a berserk rage. Those in caravans will abandon your colony entirely.\n\nSelect the golden cube to deactivate it.</text>
+          </li>
+        </studyNotes>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
   
 </Defs>
