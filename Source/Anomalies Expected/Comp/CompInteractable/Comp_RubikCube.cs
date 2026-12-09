@@ -108,6 +108,11 @@ namespace AnomaliesExpected
             State = RubikCubeState.Activating;
         }
 
+        public override bool DontDrawParent()
+        {
+            return State == RubikCubeState.Passive && !Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(parent.PositionHeld);
+        }
+
         public override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             base.DrawAt(drawLoc, flip);

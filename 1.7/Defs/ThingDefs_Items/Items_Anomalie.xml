@@ -709,7 +709,7 @@
 						<ThreatClass>0</ThreatClass>
 						<isSyncWithDB>true</isSyncWithDB>
 					</li>
-				</studyNotes>				
+				</studyNotes>
 				<studyNotesManualUnlockable>
 					<li Class="AnomaliesExpected.AEStudyNote">
 						<AnomalyDesc>A dark circular gauge with faded numbers marking increments up to six. A thin, red needle rests near the lower end of the scale, hinting at a mechanism designed to measure some kind of rate or velocity.\n\nAppears to be able to merge with flesh. Decelerating human-likes nearby in the absence of a host.\n\nClassified as Class-0 (Safe) anomaly.</AnomalyDesc>
@@ -760,7 +760,7 @@
 					<li Class="AnomaliesExpected.AEStudyNote">
 						<threshold>0.09</threshold>
 						<label>Speedometer Chrono Destabilization incident report</label>
-						<text>Chrono Destabilized\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nA Subject hosting the anomalous speedometer surpassed typical biological lifespan, coinciding with the onset of physiological irregularities. Subsequent medical evaluation revealed systemic abnormalities necessitating further analysis and eventual removal of the device. Post-removal, a gradual return to baseline health indicators was observed. The findings suggest a temporal destabilization phenomenon linked to prolonged speedometer integration in aged individuals.\n\nObservations:\n{PAWN_nameDef}, bearing the implanted speedometer, reached an age exceeding average life expectancy for their species.\nDuring a routine medical assessment, the Subject presented with notable physiological abnormalities.\n{PAWN_nameDef} was admitted to the medical facility for comprehensive diagnostic testing.\nFollowing the acquisition and analysis of medical data, the anomalous speedometer was surgically removed from the Subject's body.\n\nOutcome:\nPost-removal of the speedometer, the Subject's health status began a slow but progressive recovery towards a normal physiological state.\n\nMedical Report:\nExamination reveals a concerning phenomenon directly correlated with the protracted presence of the implanted Speedometer in an aging host. Cellular analysis indicates a severe temporal dysregulation throughout the organism. Discrete cell populations exhibit markedly divergent temporal activity, with some undergoing extreme acceleration of metabolic and proliferative processes, while others display pronounced deceleration. This asynchronous cellular behavior, designated "Chrono Destabilization", induces significant structural compromise and functional decline across all organ systems. Without neutralization of the Speedometer's influence, this progressive destabilization would likely prove fatal.\nFollowing the extraction of the Speedometer, preliminary data indicates a gradual resolution of the Chrono Destabilization effects. The observed cellular asynchronicity is diminishing over time, suggesting a trajectory towards complete cessation of the temporal disruption and a return to baseline physiological homeostasis following a sufficient period of post-exposure recovery. Extended monitoring is required to fully characterize the timeline and completeness of this recuperation.\n\nDiscussion:\nThe observed onset of Chrono Destabilization in an aged subject suggests a potential limitation in the speedometer's ability to maintain coherent temporal regulation across diverse cell populations in individuals exceeding typical lifespan. This dysregulation, if unchecked, appears to be a terminal condition for the host. A similar destabilization is also theorized to occur upon interaction with ageless cellular structures. Prolonged exposure to Chrono Destabilization for approximately two standard years results in significant cellular degradation. A comparable duration without the speedometer's influence is estimated for the restoration of cellular normalcy. The removal of the speedometer initiates a gradual dissipation of the Chrono Destabilization effects within the host.\n\nRecommendations:\nThe utilization of the speedometer should be restricted to personnel whose age falls within the average life expectancy for their species to mitigate the risk of inducing Chrono Destabilization. </text>
+						<text>Chrono Destabilized\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nA Subject hosting the anomalous speedometer surpassed typical biological lifespan, coinciding with the onset of physiological irregularities. Subsequent medical evaluation revealed systemic abnormalities necessitating further analysis and eventual removal of the device. Post-removal, a gradual return to baseline health indicators was observed. The findings suggest a temporal destabilization phenomenon linked to prolonged speedometer integration in aged individuals.\n\nObservations:\n{PAWN_nameDef}, bearing the implanted speedometer, reached an age exceeding average life expectancy for their species.\nDuring a routine medical assessment, the Subject presented with notable physiological abnormalities.\n{PAWN_nameDef} was admitted to the medical facility for comprehensive diagnostic testing.\nFollowing the acquisition and analysis of medical data, the anomalous speedometer was surgically removed from the Subject's body.\n\nOutcome:\nPost-removal of the speedometer, the Subject's health status began a slow but progressive recovery towards a normal physiological state.\n\nMedical Report:\nExamination reveals a concerning phenomenon directly correlated with the protracted presence of the implanted Speedometer in an aging host. Cellular analysis indicates a severe temporal dysregulation throughout the organism. Discrete cell populations exhibit markedly divergent temporal activity, with some undergoing extreme acceleration of metabolic and proliferative processes, while others display pronounced deceleration. This asynchronous cellular behavior, designated "Chrono Destabilization", induces significant structural compromise and functional decline across all organ systems. Without neutralization of the Speedometer's influence, this progressive destabilization would likely prove fatal.\nFollowing the extraction of the Speedometer, preliminary data indicates a gradual resolution of the Chrono Destabilization effects. The observed cellular asynchronicity is diminishing over time, suggesting a trajectory towards complete cessation of the temporal disruption and a return to baseline physiological homeostasis following a sufficient period of post-exposure recovery. Extended monitoring is required to fully characterize the timeline and completeness of this recuperation.\n\nDiscussion:\nThe observed onset of Chrono Destabilization in an aged subject suggests a potential limitation in the speedometer's ability to maintain coherent temporal regulation across diverse cell populations in individuals exceeding typical lifespan. This dysregulation, if unchecked, appears to be a terminal condition for the host. A similar destabilization is also theorized to occur upon interaction with ageless cellular structures. Prolonged exposure to Chrono Destabilization for approximately two standard years results in significant cellular degradation. A comparable duration without the speedometer's influence is estimated for the restoration of cellular normalcy. The removal of the speedometer initiates a gradual dissipation of the Chrono Destabilization effects within the host.\n\nRecommendations:\nThe utilization of the speedometer should be restricted to personnel whose age falls within the average life expectancy for their species to mitigate the risk of inducing Chrono Destabilization.</text>
 					</li>
 				</studyNotesManualUnlockable>
 			</li>
@@ -1022,96 +1022,96 @@
 	
 	
   
-  <ThingDef>
-    <defName>AE_RubikCube</defName>
-    <label>rubik's cube</label>
-    <description>A cube that fits snugly in the hand. Golden in color, it is always invitingly warm to the touch, like a trusted pet or a hug from a good friend. Those that look closely are rewarded for their attention by the delightful way light plays across its welcoming surface.\n\nThe cube seems impervious to most damage.</description>
-    <thingClass>ThingWithComps</thingClass>
-    <category>Item</category>
-    <genericMarketSellable>false</genericMarketSellable>
-    <drawerType>MapMeshAndRealTime</drawerType>
-    <tickerType>Normal</tickerType>
-    <rotatable>false</rotatable>
-    <altitudeLayer>Item</altitudeLayer>
-    <selectable>true</selectable>
-    <useHitPoints>false</useHitPoints>
-    <healthAffectsPrice>false</healthAffectsPrice>
-    <alwaysHaulable>true</alwaysHaulable>
-    <drawGUIOverlay>true</drawGUIOverlay>
-    <pathCost>14</pathCost>
-    <graphicData>
-      <graphicClass>Graphic_Single</graphicClass>
-      <texPath>Things/Item/Special/GoldenCube</texPath>
-    </graphicData>
-    <statBases>
-      <Mass>1</Mass>
-      <Beauty>400</Beauty>
-      <Flammability>0</Flammability>
-      <MarketValue>1200</MarketValue>
-    </statBases>
-    <thingCategories>
-      <li>ItemsMisc</li>
-    </thingCategories>
-    <inspectorTabs>
-      <li>ITab_StudyNotes</li>
-    </inspectorTabs>
-    <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
-    <allowedArchonexusCount>1</allowedArchonexusCount>
-    <comps>
-      <li Class="AnomaliesExpected.CompProperties_RubikCube">
+	<ThingDef>
+		<defName>AE_RubikCube</defName>
+		<label>rubik's cube</label>
+		<description>A cube that fits snugly in the hand. Golden in color, it is always invitingly warm to the touch, like a trusted pet or a hug from a good friend. Those that look closely are rewarded for their attention by the delightful way light plays across its welcoming surface.\n\nThe cube seems impervious to most damage.</description>
+		<thingClass>ThingWithComps</thingClass>
+		<category>Item</category>
+		<genericMarketSellable>false</genericMarketSellable>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<drawOffscreen>true</drawOffscreen>
+		<tickerType>Normal</tickerType>
+		<rotatable>false</rotatable>
+		<altitudeLayer>Item</altitudeLayer>
+		<selectable>true</selectable>
+		<useHitPoints>false</useHitPoints>
+		<healthAffectsPrice>false</healthAffectsPrice>
+		<alwaysHaulable>true</alwaysHaulable>
+		<drawGUIOverlay>true</drawGUIOverlay>
+		<pathCost>14</pathCost>
+		<graphicData>
+			<graphicClass>Graphic_Single</graphicClass>
+			<texPath>Things/Item/Special/GoldenCube</texPath>
+		</graphicData>
+		<statBases>
+			<Mass>1</Mass>
+			<Beauty>400</Beauty>
+			<Flammability>0</Flammability>
+			<MarketValue>1200</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>ItemsMisc</li>
+		</thingCategories>
+		<inspectorTabs>
+			<li>ITab_StudyNotes</li>
+		</inspectorTabs>
+		<hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
+		<allowedArchonexusCount>1</allowedArchonexusCount>
+		<comps>
+			<li Class="AnomaliesExpected.CompProperties_RubikCube">
         
-        <!-- Interactable -->
+				<!-- Interactable -->
 
-        <activeTicks>1</activeTicks>
-        <ticksToActivate>540</ticksToActivate>
-        <activateTexPath>UI/Commands/DeactivateGoldenCube</activateTexPath>
+				<activeTicks>1</activeTicks>
+				<ticksToActivate>540</ticksToActivate>
+				<activateTexPath>UI/Commands/DeactivateGoldenCube</activateTexPath>
         
-        <activateLabelString>Deactivate golden cube</activateLabelString>
-        <activateDescString>Destroy the golden cube, breaking its psychic hold. This will cause any cube-interested people to enter a temporary berserk rage. If they're in a caravan, they will be permanently lost.\n\nRequires 1 shard.</activateDescString>
-        <guiLabelString>Choose who should deactivate this.</guiLabelString>
-        <jobString>deactivate</jobString>
-        <activatingStringPending>deactivating {0}</activatingStringPending>
-        <activatingString>deactivating {0}: {1}s</activatingString>
+				<activateLabelString>Deactivate golden cube</activateLabelString>
+				<activateDescString>Destroy the golden cube, breaking its psychic hold. This will cause any cube-interested people to enter a temporary berserk rage. If they're in a caravan, they will be permanently lost.\n\nRequires 1 shard.</activateDescString>
+				<guiLabelString>Choose who should deactivate this.</guiLabelString>
+				<jobString>deactivate</jobString>
+				<activatingStringPending>deactivating {0}</activatingStringPending>
+				<activatingString>deactivating {0}: {1}s</activatingString>
 
-        <fleckOnUsed>PsycastAreaEffect</fleckOnUsed>
-        <fleckOnUsedScale>10</fleckOnUsedScale>
-        <soundActivate>PsychicAnimalPulserCast</soundActivate>
+				<fleckOnUsed>PsycastAreaEffect</fleckOnUsed>
+				<fleckOnUsedScale>10</fleckOnUsedScale>
+				<soundActivate>PsychicAnimalPulserCast</soundActivate>
 
-        <targetingParameters>
-          <canTargetBuildings>false</canTargetBuildings>
-          <canTargetAnimals>false</canTargetAnimals>
-          <canTargetMechs>false</canTargetMechs>
-          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
-        </targetingParameters>
+				<targetingParameters>
+					<canTargetBuildings>false</canTargetBuildings>
+					<canTargetAnimals>false</canTargetAnimals>
+					<canTargetMechs>false</canTargetMechs>
+					<onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+				</targetingParameters>
 		
-		<tickPerShift>480</tickPerShift>
-		<tickPerActivation>500</tickPerActivation>
-		<tickPerDeactivation>500</tickPerDeactivation>
-		<lineWidth>0.25</lineWidth>
-      </li>
-      <li Class="CompProperties_Studiable">
-        <frequencyTicks>120000</frequencyTicks>
-        <knowledgeCategory>Advanced</knowledgeCategory>
-        <anomalyKnowledge>2</anomalyKnowledge>
-        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
-        <showToggleGizmo>true</showToggleGizmo>
-      </li>
-      <li Class="CompProperties_StudyUnlocks">
-        <studyNotes>
-          <li>
-            <threshold>4</threshold>
-            <label>Golden cube study progress</label>
-            <text>{PAWN_nameDef}'s investigation of the golden cube has revealed more. It is able to psychically influence anyone who interacts with it. Those under the cube's influence will experience extreme withdrawal if they're separated from it.\n\n{PAWN_nameDef} thinks that there may be a way to deactivate the cube, but {PAWN_pronoun} will need to study it further.</text>
-          </li>
-          <li>
-            <thresholdRange>24~40</thresholdRange>
-            <label>Golden cube study complete</label>
-            <text>{PAWN_nameDef}'s investigation of the golden cube has revealed that it can be deactivated using an archotech shard. Doing so will destroy the cube, breaking its psychic hold over your colonists.\n\nHowever, the psychic whiplash from the cube's destruction will send any cube-interested people into a berserk rage. Those in caravans will abandon your colony entirely.\n\nSelect the golden cube to deactivate it.</text>
-          </li>
-        </studyNotes>
-      </li>
-      <li Class="CompProperties_Forbiddable" />
-    </comps>
-  </ThingDef>
+				<tickPerShift>480</tickPerShift>
+				<tickPerActivation>500</tickPerActivation>
+				<tickPerDeactivation>500</tickPerDeactivation>
+			</li>
+			<li Class="CompProperties_Studiable">
+				<frequencyTicks>120000</frequencyTicks>
+				<knowledgeCategory>Advanced</knowledgeCategory>
+				<anomalyKnowledge>2</anomalyKnowledge>
+				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+				<showToggleGizmo>true</showToggleGizmo>
+			</li>
+			<li Class="CompProperties_StudyUnlocks">
+				<studyNotes>
+					<li>
+						<threshold>4</threshold>
+						<label>Golden cube study progress</label>
+						<text>{PAWN_nameDef}'s investigation of the golden cube has revealed more. It is able to psychically influence anyone who interacts with it. Those under the cube's influence will experience extreme withdrawal if they're separated from it.\n\n{PAWN_nameDef} thinks that there may be a way to deactivate the cube, but {PAWN_pronoun} will need to study it further.</text>
+					</li>
+					<li>
+						<thresholdRange>24~40</thresholdRange>
+						<label>Golden cube study complete</label>
+						<text>{PAWN_nameDef}'s investigation of the golden cube has revealed that it can be deactivated using an archotech shard. Doing so will destroy the cube, breaking its psychic hold over your colonists.\n\nHowever, the psychic whiplash from the cube's destruction will send any cube-interested people into a berserk rage. Those in caravans will abandon your colony entirely.\n\nSelect the golden cube to deactivate it.</text>
+					</li>
+				</studyNotes>
+			</li>
+			<li Class="CompProperties_Forbiddable"/>
+		</comps>
+	</ThingDef>
   
 </Defs>
