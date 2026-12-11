@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using System.Collections.Generic;
 using Verse;
 
 namespace AnomaliesExpected
@@ -12,6 +13,7 @@ namespace AnomaliesExpected
         public FloatRange startShakeRange = new(0.25f, 0.60f);
         public float endShakeBase = 0.85f;
         public FloatRange endShakeRange = new(0.55f, 1.20f);
+        public HediffDef slowdownHediffDef;
 
         public CompProperties_RubikCube()
         {

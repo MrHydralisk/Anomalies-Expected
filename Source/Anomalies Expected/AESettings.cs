@@ -26,6 +26,7 @@ namespace AnomaliesExpected
         public bool BrokenStatueLetter = true;
         public bool DevModeInfo = false;
         public bool IsIgnoringObserver = false;
+        public bool NotifyRubikCube = true;
         public List<string> FinishedEndings = new List<string>();
 
         public bool OpenEnding(string endingKey)
@@ -63,6 +64,7 @@ namespace AnomaliesExpected
             Scribe_Values.Look(ref BrokenStatueLetter, "BrokenStatueLetter", defaultValue: true);
             Scribe_Values.Look(ref DevModeInfo, "DevModeInfo", defaultValue: false);
             Scribe_Values.Look(ref IsIgnoringObserver, "IsIgnoringObserver", defaultValue: false);
+            Scribe_Values.Look(ref NotifyRubikCube, "NotifyRubikCube", defaultValue: true);
             Scribe_Collections.Look(ref FinishedEndings, "FinishedEndings", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

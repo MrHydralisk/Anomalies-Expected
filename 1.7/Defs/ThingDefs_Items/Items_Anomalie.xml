@@ -1064,7 +1064,7 @@
 				<!-- Interactable -->
 
 				<activeTicks>1</activeTicks>
-				<ticksToActivate>540</ticksToActivate>
+				<ticksToActivate>500</ticksToActivate>
 				<activateTexPath>UI/Commands/DeactivateGoldenCube</activateTexPath>
         
 				<activateLabelString>Deactivate golden cube</activateLabelString>
@@ -1086,8 +1086,9 @@
 				</targetingParameters>
 		
 				<tickPerShift>480</tickPerShift>
-				<tickPerActivation>500</tickPerActivation>
-				<tickPerDeactivation>500</tickPerDeactivation>
+				<tickPerActivation>960</tickPerActivation>
+				<tickPerDeactivation>240</tickPerDeactivation>
+				<slowdownHediffDef>AE_RubikShiftSlowdown</slowdownHediffDef>
 			</li>
 			<li Class="CompProperties_Studiable">
 				<frequencyTicks>120000</frequencyTicks>

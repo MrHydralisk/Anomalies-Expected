@@ -40,6 +40,10 @@
 	
 	
 	
+	<AnomaliesExpected.Settings.RubikCube.NotifyRubikCube>Notify of Rubik Cube.</AnomaliesExpected.Settings.RubikCube.NotifyRubikCube>
+	
+	
+	
 	<AnomaliesExpected.Settings.ResearchTab.Unlock>Try Unlock Anomalies Expected Research Tab</AnomaliesExpected.Settings.ResearchTab.Unlock>
 	
 	<AnomaliesExpected.Settings.DevMode.Info>Show additional information for debug.</AnomaliesExpected.Settings.DevMode.Info>

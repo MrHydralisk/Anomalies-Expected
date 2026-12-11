@@ -57,6 +57,8 @@ namespace AnomaliesExpected
             options.CheckboxLabeled("AnomaliesExpected.Settings.BrokenStatue.DisableSpineBreaker".Translate(), ref Settings.BrokenStatueDisableSpineBreaker);
             options.CheckboxLabeled("AnomaliesExpected.Settings.BrokenStatue.Letter".Translate().RawText, ref Settings.BrokenStatueLetter);
             options.GapLine();
+            options.CheckboxLabeled("AnomaliesExpected.Settings.RubikCube.NotifyRubikCube".Translate(), ref Settings.NotifyRubikCube);
+            options.GapLine();
             if (Current.Game != null && options.ButtonText("AnomaliesExpected.Settings.ResearchTab.Unlock".Translate().RawText))
             {
                 Find.ResearchManager.Notify_MonolithLevelChanged(Find.Anomaly.Level);

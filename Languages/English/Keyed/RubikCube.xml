@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<AnomaliesExpected.RubikCube.Move.-1>Random</AnomaliesExpected.RubikCube.Move.-1>
+	<AnomaliesExpected.RubikCube.Move.0>U</AnomaliesExpected.RubikCube.Move.0>
+	<AnomaliesExpected.RubikCube.Move.1>U'</AnomaliesExpected.RubikCube.Move.1>
+	<AnomaliesExpected.RubikCube.Move.2>UD'</AnomaliesExpected.RubikCube.Move.2>
+	<AnomaliesExpected.RubikCube.Move.3>U'D</AnomaliesExpected.RubikCube.Move.3>
+	<AnomaliesExpected.RubikCube.Move.4>D</AnomaliesExpected.RubikCube.Move.4>
+	<AnomaliesExpected.RubikCube.Move.5>D'</AnomaliesExpected.RubikCube.Move.5>
+	<AnomaliesExpected.RubikCube.Move.6>L</AnomaliesExpected.RubikCube.Move.6>
+	<AnomaliesExpected.RubikCube.Move.7>L'</AnomaliesExpected.RubikCube.Move.7>
+	<AnomaliesExpected.RubikCube.Move.8>L'R</AnomaliesExpected.RubikCube.Move.8>
+	<AnomaliesExpected.RubikCube.Move.9>LR'</AnomaliesExpected.RubikCube.Move.9>
+	<AnomaliesExpected.RubikCube.Move.10>R</AnomaliesExpected.RubikCube.Move.10>
+	<AnomaliesExpected.RubikCube.Move.11>R'</AnomaliesExpected.RubikCube.Move.11>
+	
+	<AnomaliesExpected.RubikCube.SelectMove>Shift: {0}</AnomaliesExpected.RubikCube.SelectMove>
+	<AnomaliesExpected.RubikCube.SelectMoveDesc>Select which {0} slice rotation will trigger on activation.\n\nCurrent: {1}</AnomaliesExpected.RubikCube.SelectMoveDesc>
+	<AnomaliesExpected.RubikCube.CannotChangeWhileActive>Cannot change rotation while the cube is active.</AnomaliesExpected.RubikCube.CannotChangeWhileActive>
+	
+	 <AnomaliesExpected.RubikCube.ShiftStarted>{0} twists, shifting space across a sector line.</AnomaliesExpected.RubikCube.ShiftStarted>
+</LanguageData>

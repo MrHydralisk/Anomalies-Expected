@@ -32,6 +32,10 @@
 	<AnomaliesExpected.Settings.ObeliskClockwork.HandDay>Уведомлять о дневной стрелке Часового Обелиска.</AnomaliesExpected.Settings.ObeliskClockwork.HandDay>
 	<AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>Включить патч, чтобы скрыть уведомления о вылечивании раны от быстрого старения. [Вступает в силу при запуске игры]</AnomaliesExpected.Settings.Patch.DisableNotifyHealedAging>
 	<AnomaliesExpected.Settings.ChronoDial.Effect>Отображать эффект хроноциферблата.</AnomaliesExpected.Settings.ChronoDial.Effect>
+	
+	
+	
+	<AnomaliesExpected.Settings.RubikCube.NotifyRubikCube>Уведомлять о сдвиге Кубика Рубика.</AnomaliesExpected.Settings.RubikCube.NotifyRubikCube>
 
 
 
