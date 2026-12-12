@@ -9,14 +9,18 @@ using Verse.AI.Group;
 namespace AnomaliesExpected
 {
     [StaticConstructorOnStartup]
-    public class Comp_RubikCube : CompInteractable
+    public class Comp_RubikCube : CompInteractable, IActivity
     {
         private static readonly Material LineMatWhite = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.white, 4050);
         private static readonly Material LineMatYellow = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.yellow, 4051);
 
+        public CompActivity ActivityComp => activityComp ??= parent.GetComp<CompActivity>();
+        protected CompActivity activityComp;
+
         public Dictionary<IntVec2, Rect> Facelets = [];
         public List<Rect> shiftingFacelets = [];
         public int curMove = 6;
+        public int movesDone = 0;
         public int nextMove = -1;
         private static readonly List<(bool isHorizontal, int lineIndex, bool direction)> RubikMoves =
         [
@@ -67,18 +71,34 @@ namespace AnomaliesExpected
                             {
                                 parent.SetForbidden(isWasForbidden, warnOnFail: false);
                                 tickNewState = -1;
+                                int prevMove = nextMove;
+                                nextMove = -1;
+                                if (prevMove != -2)
+                                {
+                                    float gain = (Props.activityGainOnInteraction.RandomInRange * 20) / 100f;
+                                    ActivityComp.AdjustActivity(gain);
+                                }
+                                else
+                                {
+                                    ActivityComp.SetActivity( 0f);
+                                    ActivityComp.EnterPassiveState();
+                                }
                                 break;
                             }
                         case RubikCubeState.Activating:
                             {
-                                if (nextMove == -1)
+                                if (nextMove > -1)
                                 {
-                                    var move = RubikMoves.RandomElementByWeight(m => m.lineIndex == 1 ? 1 : 2);
-                                    curMove = RubikMoves.IndexOf(move);
+                                    curMove = nextMove;
                                 }
                                 else
                                 {
-                                    curMove = nextMove;
+                                    var move = RubikMoves.RandomElementByWeight(m => (m.lineIndex == 1 ? 1 : 2) * ((m.isHorizontal == isHorizontalShift && m.lineIndex == shiftLineIndex) ? 1 : 4));
+                                    curMove = RubikMoves.IndexOf(move);
+                                    if (nextMove == -2)
+                                    {
+                                        movesDone--;
+                                    }
                                 }
                                 tickNewState = tickLastState + Mathf.RoundToInt(Props.tickPerActivation * curMapMult);
                                 isWasForbidden = parent.IsForbidden(Faction.OfPlayer);
@@ -95,7 +115,7 @@ namespace AnomaliesExpected
                                     shiftingFacelets.Add(Facelets[coord]);
                                 }
                                 StartPawnShift();
-                                if (AEMod.Settings.NotifyRubikCube)
+                                if (AEMod.Settings.NotifyRubikCube && nextMove == -2)
                                 {
                                     Messages.Message("AnomaliesExpected.RubikCube.ShiftStarted".Translate(parent.Label), parent, MessageTypeDefOf.NeutralEvent);
                                 }
@@ -157,6 +177,7 @@ namespace AnomaliesExpected
 
         protected override void OnInteracted(Pawn caster)
         {
+            movesDone++;
             State = RubikCubeState.Activating;
         }
 
@@ -264,12 +285,19 @@ namespace AnomaliesExpected
             base.CompTick();
             if (tickNewState > -1 && Find.TickManager.TicksGame > tickNewState)
             {
-                int value = (int)State + 1;
-                if (value >= Enum.GetNames<RubikCubeState>().Length)
+                if (State == RubikCubeState.Shifting && nextMove == -2 && movesDone > 0)
                 {
-                    value = 0;
+                    State = RubikCubeState.Activating;
                 }
-                State = (RubikCubeState)value;
+                else
+                {
+                    int value = (int)State + 1;
+                    if (value >= Enum.GetNames<RubikCubeState>().Length)
+                    {
+                        value = 0;
+                    }
+                    State = (RubikCubeState)value;
+                }
             }
             if (State != RubikCubeState.Passive && parent.Spawned && !parent.IsForbidden(Faction.OfPlayer))
             {
@@ -632,7 +660,7 @@ namespace AnomaliesExpected
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
             };
-            if (State != RubikCubeState.Passive)
+            if (State != RubikCubeState.Passive || nextMove == -2)
             {
                 selectMoveGizmo.Disable("AnomaliesExpected.RubikCube.CannotChangeWhileActive".Translate());
             }
@@ -656,11 +684,43 @@ namespace AnomaliesExpected
             return $"AnomaliesExpected.RubikCube.Move.{i}".Translate();
         }
 
+        public void OnActivityActivated()
+        {
+            nextMove = -2;
+            movesDone = Mathf.Max(movesDone, 1);
+            tickNewState = Find.TickManager.TicksGame + Props.tickPerActivity.RandomInRange;
+        }
+
+        public void OnPassive()
+        {
+        }
+
+        public bool ShouldGoPassive()
+        {
+            return State == RubikCubeState.Passive;
+        }
+
+        public bool CanBeSuppressed()
+        {
+            return false;
+        }
+
+        public bool CanActivate()
+        {
+            return State == RubikCubeState.Passive;
+        }
+
+        public string ActivityTooltipExtra()
+        {
+            return null;
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref state, "state", RubikCubeState.Passive);
             Scribe_Values.Look(ref curMove, "curMove", 6);
+            Scribe_Values.Look(ref movesDone, "movesDone", 0);
             Scribe_Values.Look(ref nextMove, "nextMove", -1);
             Scribe_Values.Look(ref tickLastState, "tickLastState", -1);
             Scribe_Values.Look(ref tickNewState, "tickNewState", -1);
@@ -670,9 +730,9 @@ namespace AnomaliesExpected
             {
                 if (activeShiftingPawns == null)
                 {
-                    activeShiftingPawns = new List<ShiftingPawnEntry>();
+                    activeShiftingPawns = [];
                 }
-                curMove = Mathf.Clamp(6, 0, RubikMoves.Count);
+                curMove = Mathf.Clamp(curMove, 0, RubikMoves.Count);
             }
         }
     }

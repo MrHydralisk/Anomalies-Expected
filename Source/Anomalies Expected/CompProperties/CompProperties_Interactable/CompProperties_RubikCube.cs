@@ -8,6 +8,8 @@ namespace AnomaliesExpected
         public int tickPerShift = 480;
         public int tickPerActivation = 500;
         public int tickPerDeactivation = 500;
+        public IntRange tickPerActivity = new(2500, 10000);
+        public IntRange activityGainOnInteraction = new(0, 3);
         public float startShakeBase = 0.40f;
         public FloatRange startShakeRange = new(0.25f, 0.60f);
         public float endShakeBase = 0.85f;

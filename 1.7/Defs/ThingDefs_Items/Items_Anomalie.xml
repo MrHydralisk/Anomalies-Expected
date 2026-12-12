@@ -1088,6 +1088,9 @@
 				<tickPerShift>480</tickPerShift>
 				<tickPerActivation>960</tickPerActivation>
 				<tickPerDeactivation>240</tickPerDeactivation>
+				<tickPerActivity>2500~10000</tickPerActivity>
+				
+				<activityGainOnInteraction>0~3</activityGainOnInteraction><!-- 1 = 20% -->
 				
 				<countTilesOnlyAfter>10</countTilesOnlyAfter>
 				<damagePerTileMult>0.15</damagePerTileMult>
@@ -1121,6 +1124,20 @@
 				</studyNotes>
 			</li>
 			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_Activity">
+				<workerClass>AnomaliesExpected.ThingActivityWorker</workerClass>
+				<startingRange>0.0</startingRange>
+				<changePerDayBase>0</changePerDayBase>
+				<changePerDayOutside>0.5</changePerDayOutside>
+				<warning>0.9</warning>
+				<activityResearchFactorCurve>
+					<points>
+						<li>0, 0.5</li>
+						<li>0.5, 1</li>
+						<li>0.99, 2</li>
+					</points>
+				</activityResearchFactorCurve>
+			</li>
 		</comps>
 	</ThingDef>
   
