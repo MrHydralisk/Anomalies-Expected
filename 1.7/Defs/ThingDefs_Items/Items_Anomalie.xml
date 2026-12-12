@@ -1042,7 +1042,7 @@
 		<pathCost>14</pathCost>
 		<graphicData>
 			<graphicClass>Graphic_Single</graphicClass>
-			<texPath>Things/Item/Special/GoldenCube</texPath>
+			<texPath>Things/Item/Special/AE_RubikCube</texPath>
 		</graphicData>
 		<statBases>
 			<Mass>1</Mass>
@@ -1104,8 +1104,8 @@
 			</li>
 			<li Class="CompProperties_Studiable">
 				<frequencyTicks>120000</frequencyTicks>
-				<knowledgeCategory>Advanced</knowledgeCategory>
-				<anomalyKnowledge>2</anomalyKnowledge>
+				<knowledgeCategory>Basic</knowledgeCategory>
+				<anomalyKnowledge>1</anomalyKnowledge>
 				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
 				<showToggleGizmo>true</showToggleGizmo>
 			</li>

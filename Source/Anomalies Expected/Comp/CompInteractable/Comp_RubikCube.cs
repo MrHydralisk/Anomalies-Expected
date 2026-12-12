@@ -13,6 +13,7 @@ namespace AnomaliesExpected
     {
         private static readonly Material LineMatWhite = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.white, 4050);
         private static readonly Material LineMatYellow = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.yellow, 4051);
+        private static readonly Material LineMatRed = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.red, 4051);
 
         public CompActivity ActivityComp => activityComp ??= parent.GetComp<CompActivity>();
         protected CompActivity activityComp;
@@ -218,7 +219,7 @@ namespace AnomaliesExpected
                             {
                                 if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(edgeMin + r.xMin * sin, edgeMin + r.xMax * sin, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMin + r.xMin * sin, edgeMin + r.xMax * sin, r.yMin, r.yMax, altitude, LineMatRed, width);
                                 }
                                 if (cos > 0.005f)
                                 {
@@ -229,7 +230,7 @@ namespace AnomaliesExpected
                             {
                                 if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(edgeMax - (mapSize.x - r.xMin) * sin, edgeMax - (mapSize.x - r.xMax) * sin, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMax - (mapSize.x - r.xMin) * sin, edgeMax - (mapSize.x - r.xMax) * sin, r.yMin, r.yMax, altitude, LineMatRed, width);
                                 }
                                 if (cos > 0.005f)
                                 {
@@ -243,7 +244,7 @@ namespace AnomaliesExpected
                             {
                                 if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, edgeMin + r.yMin * sin, edgeMin + r.yMax * sin, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMin + r.yMin * sin, edgeMin + r.yMax * sin, altitude, LineMatRed, width);
                                 }
                                 if (cos > 0.005f)
                                 {
@@ -254,7 +255,7 @@ namespace AnomaliesExpected
                             {
                                 if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, edgeMax - (mapSize.z - r.yMin) * sin, edgeMax - (mapSize.z - r.yMax) * sin, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMax - (mapSize.z - r.yMin) * sin, edgeMax - (mapSize.z - r.yMax) * sin, altitude, LineMatRed, width);
                                 }
                                 if (cos > 0.005f)
                                 {
@@ -298,6 +299,10 @@ namespace AnomaliesExpected
                     }
                     State = (RubikCubeState)value;
                 }
+            }
+            if (State == RubikCubeState.Passive && !Find.Selector.IsSelected(parent))
+            {
+                lineWidth = 0f;
             }
             if (State != RubikCubeState.Passive && parent.Spawned && !parent.IsForbidden(Faction.OfPlayer))
             {
@@ -422,15 +427,33 @@ namespace AnomaliesExpected
         public void DrawGrid()
         {
             float altitude = AltitudeLayer.MetaOverlays.AltitudeFor();
-            lineWidth = Mathf.Max(2, Screen.height / 270) * (2f * Find.CameraDriver.RootSize) / Screen.height;
-            float width = lineWidth;
-            if (State == RubikCubeState.Activating)
+            float width = Mathf.Max(2, Screen.height / 270) * (2f * Find.CameraDriver.RootSize) / Screen.height;
+            switch (State)
             {
-                width *= Mathf.Clamp01((Find.TickManager.TicksGame - tickLastState) / TicksBetweenStates) * 2;
-            }
-            else if (State == RubikCubeState.Deactivating)
-            {
-                width *= Mathf.Clamp01((tickNewState - Find.TickManager.TicksGame) / TicksBetweenStates) * 2;
+                case (RubikCubeState.Activating):
+                    {
+                        width *= Mathf.Clamp01((Find.TickManager.TicksGame - tickLastState) / TicksBetweenStates) * 2;
+                        lineWidth = Mathf.Max(lineWidth, width);
+                        break;
+                    }
+                case (RubikCubeState.Shifting):
+                    {
+                        lineWidth = width * 2f;
+                        break;
+                    }
+                case (RubikCubeState.Deactivating):
+                    {
+                        if (Find.Selector.IsSelected(parent))
+                        {
+                            lineWidth = width;
+                        }
+                        else
+                        {
+                            width *= Mathf.Clamp01((tickNewState - Find.TickManager.TicksGame) / TicksBetweenStates) * 2f;
+                            lineWidth = Mathf.Min(lineWidth, width);
+                        }
+                        break;
+                    }
             }
             foreach ((IntVec2 pos, Rect rect) in Facelets)
             {
@@ -438,16 +461,25 @@ namespace AnomaliesExpected
                 bool isTargetLine = isHorizontalShift ? (pos.z == shiftLineIndex) : (pos.x == shiftLineIndex);
                 if (isTargetLine)
                 {
-                    if (isShifting)
+                    switch (State)
                     {
-                        continue;
-                    }
-                    else if (State != RubikCubeState.Passive)
-                    {
-                        mat = LineMatYellow;
+                        case (RubikCubeState.Activating):
+                            {
+                                mat = LineMatYellow;
+                                break;
+                            }
+                        case (RubikCubeState.Shifting):
+                            {
+                                continue;
+                            }
+                        case (RubikCubeState.Deactivating):
+                            {
+                                mat = LineMatRed;
+                                break;
+                            }
                     }
                 }
-                DrawRectOutline(rect.xMin, rect.xMax, rect.yMin, rect.yMax, altitude, mat, width);
+                DrawRectOutline(rect.xMin, rect.xMax, rect.yMin, rect.yMax, altitude, mat, lineWidth);
             }
         }
 
@@ -713,6 +745,17 @@ namespace AnomaliesExpected
         public string ActivityTooltipExtra()
         {
             return null;
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            List<string> inspectStrings = new List<string>();
+            if (movesDone > 0)
+            {
+                inspectStrings.Add("AnomaliesExpected.RubikCube.InspectString.StoredTension".Translate(movesDone));
+            }
+            inspectStrings.Add(base.CompInspectStringExtra());
+            return String.Join("\n", inspectStrings);
         }
 
         public override void PostExposeData()

@@ -19,4 +19,6 @@
 	<AnomaliesExpected.RubikCube.CannotChangeWhileActive>Нельзя изменить поворот, пока куб активен.</AnomaliesExpected.RubikCube.CannotChangeWhileActive>
 
 	<AnomaliesExpected.RubikCube.ShiftStarted>{0} проворачивается, сдвигая пространство вдоль линии секторов.</AnomaliesExpected.RubikCube.ShiftStarted>
+
+	<AnomaliesExpected.RubikCube.InspectString.StoredTension>Произведено поворотов: {0}.</AnomaliesExpected.RubikCube.InspectString.StoredTension>
 </LanguageData>
