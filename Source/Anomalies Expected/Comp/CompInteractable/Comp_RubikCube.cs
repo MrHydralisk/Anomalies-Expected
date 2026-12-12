@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 using Verse.AI.Group;
@@ -176,16 +177,17 @@ namespace AnomaliesExpected
                 DrawGrid();
                 if (isShifting)
                 {
-                    float width = lineWidth * 2;
+                    float width = lineWidth * 2f;
                     float altitude = AltitudeLayer.MetaOverlays.AltitudeFor();
                     float percent = Mathf.Clamp01((Find.TickManager.TicksGame - tickLastState) / TicksBetweenStates);
                     float angle = percent * Mathf.PI * 0.5f;
                     float cos = Mathf.Cos(angle);
                     float sin = Mathf.Sin(angle);
-                    float sum = cos + sin;
-                    float oldScale = cos / sum;
-                    float newScale = sin / sum;
                     IntVec3 mapSize = parent.Map.Size;
+                    float axisLen = isHorizontalShift ? mapSize.x : mapSize.z;
+                    float halfExpand = 0.5f * axisLen * (cos + sin - 1f);
+                    float edgeMin = -halfExpand;
+                    float edgeMax = axisLen + halfExpand;
                     for (int i = 0; i < shiftingFacelets.Count; i++)
                     {
                         Rect r = shiftingFacelets[i];
@@ -193,24 +195,24 @@ namespace AnomaliesExpected
                         {
                             if (shiftDirection)
                             {
-                                if (newScale > 0.005f)
+                                if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin * newScale, r.xMax * newScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMin + r.xMin * sin, edgeMin + r.xMax * sin, r.yMin, r.yMax, altitude, LineMatYellow, width);
                                 }
-                                if (oldScale > 0.005f)
+                                if (cos > 0.005f)
                                 {
-                                    DrawRectOutline(mapSize.x - (mapSize.x - r.xMin) * oldScale, mapSize.x - (mapSize.x - r.xMax) * oldScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMax - (mapSize.x - r.xMin) * cos, edgeMax - (mapSize.x - r.xMax) * cos, r.yMin, r.yMax, altitude, LineMatYellow, width);
                                 }
                             }
                             else
                             {
-                                if (newScale > 0.005f)
+                                if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(mapSize.x - (mapSize.x - r.xMin) * newScale, mapSize.x - (mapSize.x - r.xMax) * newScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMax - (mapSize.x - r.xMin) * sin, edgeMax - (mapSize.x - r.xMax) * sin, r.yMin, r.yMax, altitude, LineMatYellow, width);
                                 }
-                                if (oldScale > 0.005f)
+                                if (cos > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin * oldScale, r.xMax * oldScale, r.yMin, r.yMax, altitude, LineMatYellow, width);
+                                    DrawRectOutline(edgeMin + r.xMin * cos, edgeMin + r.xMax * cos, r.yMin, r.yMax, altitude, LineMatYellow, width);
                                 }
                             }
                         }
@@ -218,24 +220,24 @@ namespace AnomaliesExpected
                         {
                             if (shiftDirection)
                             {
-                                if (newScale > 0.005f)
+                                if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, r.yMin * newScale, r.yMax * newScale, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMin + r.yMin * sin, edgeMin + r.yMax * sin, altitude, LineMatYellow, width);
                                 }
-                                if (oldScale > 0.005f)
+                                if (cos > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, mapSize.z - (mapSize.z - r.yMin) * oldScale, mapSize.z - (mapSize.z - r.yMax) * oldScale, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMax - (mapSize.z - r.yMin) * cos, edgeMax - (mapSize.z - r.yMax) * cos, altitude, LineMatYellow, width);
                                 }
                             }
                             else
                             {
-                                if (newScale > 0.005f)
+                                if (sin > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, mapSize.z - (mapSize.z - r.yMin) * newScale, mapSize.z - (mapSize.z - r.yMax) * newScale, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMax - (mapSize.z - r.yMin) * sin, edgeMax - (mapSize.z - r.yMax) * sin, altitude, LineMatYellow, width);
                                 }
-                                if (oldScale > 0.005f)
+                                if (cos > 0.005f)
                                 {
-                                    DrawRectOutline(r.xMin, r.xMax, r.yMin * oldScale, r.yMax * oldScale, altitude, LineMatYellow, width);
+                                    DrawRectOutline(r.xMin, r.xMax, edgeMin + r.yMin * cos, edgeMin + r.yMax * cos, altitude, LineMatYellow, width);
                                 }
                             }
                         }
@@ -283,49 +285,97 @@ namespace AnomaliesExpected
                 return;
             }
             Map map = parent.MapHeld;
+            if (map == null)
+            {
+                return;
+            }
             int tickCur = Find.TickManager.TicksGame;
+            float percent = isShifting ? Mathf.Clamp01((float)(tickCur - tickLastState) / TicksBetweenStates) : 1f;
+            float angle = percent * Mathf.PI * 0.5f;
+            float cos = Mathf.Cos(angle);
+            float sin = Mathf.Sin(angle);
+            float axisMax = isHorizontalShift ? map.Size.x : map.Size.z;
+            float half = 0.5f * axisMax * (cos + sin - 1f);
+            float edgeMin = -half;
+            float edgeMax = axisMax + half;
+            float edgeCoord = (percent >= 1f) ? (shiftDirection ? axisMax : 0f) : (shiftDirection ? (edgeMin + sin * axisMax) : (edgeMax - sin * axisMax));
+            int edgeTile = Mathf.RoundToInt(edgeCoord);
+            float impactAngle = isHorizontalShift ? (shiftDirection ? 90f : 270f) : (shiftDirection ? 0f : 180f);
             for (int i = activeShiftingPawns.Count - 1; i >= 0; i--)
             {
                 ShiftingPawnEntry entry = activeShiftingPawns[i];
                 Pawn pawn = entry.pawn;
-                if (pawn == null || pawn.Dead || !pawn.Spawned || (map != null && pawn.Map != map))
+                if (pawn == null || pawn.Dead || !pawn.Spawned || pawn.Map != map)
                 {
                     activeShiftingPawns.RemoveAt(i);
                     continue;
                 }
-                float t = Mathf.Clamp01((float)(tickCur - entry.startTick) / entry.flightTicks);
-                float angle = t * Mathf.PI * 0.5f;
-                float cos = Mathf.Cos(angle);
-                float sin = Mathf.Sin(angle);
-                t = sin / (cos + sin);
-                if (t >= 1f)
+                int startCoord = isHorizontalShift ? entry.startCell.x : entry.startCell.z;
+                int destCoord = isHorizontalShift ? entry.destCell.x : entry.destCell.z;
+                bool isEdgeReachedStart = shiftDirection ? (edgeTile >= startCoord) : (edgeTile <= startCoord);
+                if (!isEdgeReachedStart && percent < 1f)
                 {
-                    if (pawn.Position != entry.destCell && entry.destCell.InBounds(pawn.Map))
+                    continue;
+                }
+                if (entry.tickCaught < 0)
+                {
+                    entry.tickCaught = tickCur;
+                    int remainingShiftTicks = Mathf.Max(1, tickNewState - tickCur - 1);
+                    pawn.stances?.stunner?.StunFor(remainingShiftTicks, parent, addBattleLog: false, showMote: false);
+                }
+                bool isEdgeReachedDest = (percent >= 1f) || (shiftDirection ? (edgeTile >= destCoord) : (edgeTile <= destCoord));
+                if (isEdgeReachedDest)
+                {
+                    if (pawn.Position != entry.destCell && entry.destCell.InBounds(map))
                     {
+                        bool isWallSkip = (entry.destCell - pawn.Position).LengthHorizontalSquared > 2f;
                         pawn.Position = entry.destCell;
-                        pawn.Notify_Teleported(endCurrentJob: true, resetTweenedPos: false);
+                        pawn.Notify_Teleported(endCurrentJob: true, resetTweenedPos: isWallSkip);
                     }
                     pawn.pather?.StopDead();
                     pawn.GetLord()?.CurLordToil?.UpdateAllDuties();
                     pawn.jobs?.EndCurrentJob(Verse.AI.JobCondition.InterruptForced, startNewJob: true);
                     pawn.jobs?.CheckForJobOverride();
-                    if (entry.breakRoofOnLanding)
+                    float dmgMult = Props.damagePerTileMult * pawn.BodySize;
+                    bool isAppliedDmg = false;
+                    for (int c = 0; c < entry.pendingCrushDamages.Count; c++)
                     {
-                        BreakThinRoofAt(pawn.Map, entry.destCell);
+                        if (pawn.Dead)
+                        {
+                            break;
+                        }
+                        float dmg = entry.pendingCrushDamages[c];
+                        if (dmg <= 0)
+                        {
+                            continue;
+                        }
+                        DamageInfo damageInfo = new DamageInfo(DamageDefOf.Crush, dmg * dmgMult * (pawn.Downed ? Props.damageDownedMult : 1), angle: impactAngle, instigator: parent);
+                        damageInfo.SetBodyRegion(BodyPartHeight.Undefined, BodyPartDepth.Outside);
+                        pawn.TakeDamage(damageInfo);
+                        isAppliedDmg = true;
                     }
-                    if (entry.postLandSlowTicks > 0)
+                    if (isAppliedDmg)
                     {
-                        ApplyShiftSlowdown(pawn, entry.postLandSlowTicks, Props.slowdownHediffDef);
+                        FleckMaker.ThrowDustPuffThick(pawn.Position.ToVector3Shifted(), map, 1.5f, Color.gray);
+                    }
+                    if (entry.slowdownSeverity > 0f)
+                    {
+                        ApplyScaledHediff(pawn, Props.slowdownHediffDef, entry.slowdownSeverity, entry.debuffDuration);
+                    }
+                    if (entry.instabilitySeverity > 0f)
+                    {
+                        ApplyScaledHediff(pawn, Props.tunnelingHediffDef, entry.instabilitySeverity, entry.debuffDuration);
                     }
                     activeShiftingPawns.RemoveAt(i);
                 }
                 else
                 {
-                    IntVec3 stepCell = new IntVec3(Mathf.RoundToInt(Mathf.Lerp(entry.startCell.x, entry.destCell.x, t)), 0, Mathf.RoundToInt(Mathf.Lerp(entry.startCell.z, entry.destCell.z, t)));
-                    if (stepCell != pawn.Position && stepCell.InBounds(pawn.Map))
+                    IntVec3 stepCell = isHorizontalShift ? new IntVec3(edgeTile, 0, entry.startCell.z) : new IntVec3(entry.startCell.x, 0, edgeTile);
+                    if (stepCell != pawn.Position && stepCell.InBounds(map) && stepCell.GetRegion(map) != null)
                     {
+                        bool isWallSkip = (stepCell - pawn.Position).LengthHorizontalSquared > 2f;
                         pawn.Position = stepCell;
-                        pawn.Notify_Teleported(endCurrentJob: false, resetTweenedPos: false);
+                        pawn.Notify_Teleported(endCurrentJob: false, resetTweenedPos: isWallSkip);
                     }
                 }
             }
@@ -381,197 +431,172 @@ namespace AnomaliesExpected
                 return;
             }
             int totalDuration = tickPerSjifting;
-            int halfDuration = Mathf.Max(1, totalDuration / 2);
-            int tickCur = Find.TickManager.TicksGame;
-            CellRect[] rects = new CellRect[3];
+            CellRect[] shiftingAreas = new CellRect[3];
             for (int i = 0; i < 3; i++)
             {
-                IntVec2 key = isHorizontalShift ? new IntVec2(i, shiftLineIndex) : new IntVec2(shiftLineIndex, i);
-                Rect r = Facelets[key];
-                rects[i] = CellRect.FromLimits(Mathf.FloorToInt(r.xMin), Mathf.FloorToInt(r.yMin), Mathf.CeilToInt(r.xMax - 1f), Mathf.CeilToInt(r.yMax - 1f));
+                IntVec2 coord = isHorizontalShift ? new IntVec2(i, shiftLineIndex) : new IntVec2(shiftLineIndex, i);
+                Rect facelet = Facelets[coord];
+                shiftingAreas[i] = CellRect.FromLimits(Mathf.FloorToInt(facelet.xMin), Mathf.FloorToInt(facelet.yMin), Mathf.CeilToInt(facelet.xMax - 1f), Mathf.CeilToInt(facelet.yMax - 1f));
             }
             if (!shiftDirection)
             {
-                Array.Reverse(rects);
+                Array.Reverse(shiftingAreas);
             }
-            CellRect middleAndLastBounds = rects[1].Encapsulate(rects[2]);
-            CellRect FirstToLastBounds = rects[0].Encapsulate(middleAndLastBounds);
-            List<Pawn>[] sectorPawns = [[], [], []];
-            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+            CellRect fullLineBounds = shiftingAreas[0].Encapsulate(shiftingAreas[2]);
+            List<Pawn> linePawns = map.mapPawns.AllPawnsSpawned.Where(p => fullLineBounds.Contains(p.Position) && !p.Dead && !activeShiftingPawns.Any(e => e.pawn == p)).ToList();
+            linePawns.Sort((a, b) =>
             {
-                if (pawn.Dead)
-                {
-                    continue;
-                }
+                int coordA = isHorizontalShift ? a.Position.x : a.Position.z;
+                int coordB = isHorizontalShift ? b.Position.x : b.Position.z;
+                return shiftDirection ? coordB.CompareTo(coordA) : coordA.CompareTo(coordB);
+            });
+            HashSet<IntVec3> reservedDestCells = new HashSet<IntVec3>();
+            IntVec3 dirStep = isHorizontalShift ? new IntVec3(shiftDirection ? 1 : -1, 0, 0) : new IntVec3(0, 0, shiftDirection ? 1 : -1);
+            foreach (Pawn pawn in linePawns)
+            {
+                IntVec3 pos = pawn.Position;
+                int sectorIndex = 0;
                 for (int i = 0; i < 3; i++)
                 {
-                    CellRect rect = rects[i];
-                    if (rect.Contains(pawn.Position))
+                    if (shiftingAreas[i].Contains(pos))
                     {
-                        sectorPawns[i].Add(pawn);
+                        sectorIndex = i;
                         break;
                     }
                 }
-            }
-            HashSet<IntVec3> reservedCells = new HashSet<IntVec3>();
-            IntVec3 dirStep = isHorizontalShift ? new IntVec3(shiftDirection ? 1 : -1, 0, 0) : new IntVec3(0, 0, shiftDirection ? 1 : -1);
-            for (int sectorIdx = 0; sectorIdx < 3; sectorIdx++)
-            {
-                CellRect srcRect = rects[sectorIdx];
-                foreach (Pawn pawn in sectorPawns[sectorIdx])
+                int debuffDuration = (3 - sectorIndex) * GenDate.TicksPerHour;
+                pawn.stances?.stunner?.StunFor(Mathf.Max(1, totalDuration - 1), parent, addBattleLog: false, showMote: false);
+                SimulateShiftingLine(map, pos, fullLineBounds, dirStep, reservedDestCells, out IntVec3 destCell, out List<float> crushDamages, out int obstaclesPassed, out int obstaclesSkipped);
+                reservedDestCells.Add(destCell);
+                float slowdownSeverity = obstaclesPassed * 0.01f;
+                float instabilitySeverity = obstaclesSkipped * 0.01f;
+                if (destCell != pos)
                 {
-                    IntVec3 origin = pawn.Position;
-                    RoofDef startRoof = origin.GetRoof(map);
-                    bool underThickRoof = startRoof != null && startRoof.isThickRoof;
-                    bool underThinRoof = startRoof != null && !startRoof.isThickRoof;
-                    bool isLongJump = false;
-                    IntVec3 targetCell = origin;
-                    if (sectorIdx == 0 && !underThickRoof)
+                    activeShiftingPawns.Add(new ShiftingPawnEntry
                     {
-                        if (TryFindInTargetRect(map, origin, srcRect, rects[2], reservedCells, out targetCell))
-                        {
-                            isLongJump = true;
-                        }
-                        else if (TryFindInTargetRect(map, origin, srcRect, rects[1], reservedCells, out targetCell))//TryFindClosestToLastOnLine(map, origin, rects[1], dirStep, reservedCells, out targetCell))
-                        {
-                            isLongJump = true;
-                        }
-                        else
-                        {
-                            TrySlideAlongLineUntilObstacle(map, origin, FirstToLastBounds, dirStep, out targetCell);
-                        }
-                    }
-                    else if (sectorIdx == 1)
-                    {
-                        TrySlideAlongLineUntilObstacle(map, origin, middleAndLastBounds, dirStep, out targetCell);
-                    }
-                    else
-                    {
-                        TrySlideAlongLineUntilObstacle(map, origin, FirstToLastBounds, dirStep, out targetCell);
-                    }
-                    if (targetCell != origin)
-                    {
-                        reservedCells.Add(targetCell);
-                        if (isLongJump && underThinRoof)
-                        {
-                            BreakThinRoofAt(map, origin);
-                        }
-                        int flightTicks = isLongJump ? totalDuration : halfDuration;//
-                        int postLandSlowTicks = isLongJump ? 0 : (totalDuration - halfDuration);//
-                        pawn.stances?.stunner?.StunFor(flightTicks, parent, addBattleLog: false, showMote: false);
-                        activeShiftingPawns.Add(new ShiftingPawnEntry
-                        {
-                            pawn = pawn,
-                            startCell = origin,
-                            destCell = targetCell,
-                            startTick = tickCur,
-                            flightTicks = flightTicks,
-                            postLandSlowTicks = postLandSlowTicks,
-                            breakRoofOnLanding = isLongJump
-                        });
-                    }
-                    else
-                    {
-                        ApplyShiftSlowdown(pawn, totalDuration, Props.slowdownHediffDef);
-                    }
+                        pawn = pawn,
+                        startCell = pos,
+                        destCell = destCell,
+                        pendingCrushDamages = crushDamages,
+                        debuffDuration = debuffDuration,
+                        slowdownSeverity = slowdownSeverity,
+                        instabilitySeverity = instabilitySeverity
+                    });
                 }
             }
         }
 
-        private bool TrySlideAlongLineUntilObstacle(Map map, IntVec3 origin, CellRect boundsRect, IntVec3 dirStep/*, HashSet<IntVec3> reserved*/, out IntVec3 result)
+        public void SimulateShiftingLine(Map map, IntVec3 startCell, CellRect bounds, IntVec3 dirStep, HashSet<IntVec3> reserved, out IntVec3 destCell, out List<float> crushDamages, out int obstaclesPassed, out int obstaclesSkipped)
         {
-            IntVec3 best = origin;
-            IntVec3 next = origin + dirStep;
-            while (boundsRect.Contains(next))
+            IntVec3 curCell = startCell;
+            int passedTiles = 0;
+            crushDamages = [];
+            obstaclesPassed = 0;
+            obstaclesSkipped = 0;
+            while (true)
             {
-                if (!IsValidLineStepCell(map, next, boundsRect/*, reserved*/))
+                IntVec3 nextCell = curCell + dirStep;
+                if (!nextCell.InBounds(map) || !bounds.Contains(nextCell))
+                {
+                    if (passedTiles > Props.countTilesOnlyAfter)
+                    {
+                        float dmg = passedTiles * Props.damageBorderCollisionMult;
+                        if (dmg > 0)
+                        {
+                            crushDamages.Add(dmg);
+                        }
+                    }
+                    break;
+                }
+                if (reserved.Contains(nextCell))
+                {
+                    if (passedTiles > Props.countTilesOnlyAfter)
+                    {
+                        float dmg = passedTiles * Props.damagePawnCollisionMult;
+                        if (dmg > 0)
+                        {
+                            crushDamages.Add(dmg);
+                        }
+                    }
+                    break;
+                }
+                if (nextCell.Walkable(map) && !nextCell.Fogged(map))
+                {
+                    if (!nextCell.Standable(map))
+                    {
+                        obstaclesPassed++;
+                    }
+                    curCell = nextCell;
+                    passedTiles++;
+                }
+                else if (!nextCell.Walkable(map))
+                {
+                    if (passedTiles > Props.countTilesOnlyAfter)
+                    {
+                        float dmg = passedTiles;
+                        if (dmg > 0)
+                        {
+                            crushDamages.Add(dmg);
+                        }
+                    }
+                    passedTiles = 0;
+                    int wallThickness = 0;
+                    IntVec3 skipCell = nextCell;
+                    while (skipCell.InBounds(map) && bounds.Contains(skipCell) && !skipCell.Walkable(map))
+                    {
+                        wallThickness++;
+                        skipCell += dirStep;
+                    }
+                    if (skipCell.InBounds(map) && bounds.Contains(skipCell) && !skipCell.Fogged(map) && skipCell.Walkable(map) && !reserved.Contains(skipCell))
+                    {
+                        obstaclesPassed += wallThickness;
+                        obstaclesSkipped += wallThickness;
+                        if (!skipCell.Standable(map))
+                        {
+                            obstaclesPassed++;
+                        }
+                        curCell = skipCell;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+                else
                 {
                     break;
                 }
-                if (next.Standable(map))
-                {
-                    best = next;
-                }
-                next += dirStep;
             }
-            result = best;
-            return best != origin;
+            destCell = curCell;
         }
 
-        private bool IsValidLineStepCell(Map map, IntVec3 c, CellRect allowedRect/*, HashSet<IntVec3> reserved*/)
+        public static void ApplyScaledHediff(Pawn pawn, HediffDef hediffDef, float severity, int durationTicks)
         {
-            if (!c.InBounds(map) || !allowedRect.Contains(c))
-            {
-                return false;
-            }
-            //if (reserved.Contains(c))
-            //{
-            //    return false;
-            //}
-            if (!c.Walkable(map) || c.Fogged(map))
-            {
-                return false;
-            }
-            return true;
-        }
-
-        private bool IsValidLandingCell(Map map, IntVec3 c, CellRect allowedRect, HashSet<IntVec3> reserved)
-        {
-            if (!c.InBounds(map) || !allowedRect.Contains(c))
-            {
-                return false;
-            }
-            if (reserved.Contains(c))
-            {
-                return false;
-            }
-            if (!c.Standable(map) || c.Fogged(map))
-            {
-                return false;
-            }
-            RoofDef roof = c.GetRoof(map);
-            if (roof != null && roof.isThickRoof)
-            {
-                return false;
-            }
-            return true;
-        }
-
-        public static void BreakThinRoofAt(Map map, IntVec3 cell)
-        {
-            RoofDef roof = cell.GetRoof(map);
-            if (roof != null && !roof.isThickRoof)
-            {
-                RoofCollapserImmediate.DropRoofInCells(cell, map);
-            }
-        }
-
-        private bool TryFindInTargetRect(Map map, IntVec3 origin, CellRect srcRect, CellRect dstRect, HashSet<IntVec3> reserved, out IntVec3 result)
-        {
-            int relX = Mathf.Clamp(origin.x - srcRect.minX, 0, dstRect.Width - 1);
-            int relZ = Mathf.Clamp(origin.z - srcRect.minZ, 0, dstRect.Height - 1);
-            IntVec3 ideal = new IntVec3(dstRect.minX + relX, 0, dstRect.minZ + relZ);
-            if (IsValidLandingCell(map, ideal, dstRect, reserved))
-            {
-                result = ideal;
-                return true;
-            }
-            return CellFinder.TryFindRandomCellNear(ideal, map, Mathf.Max(dstRect.Width, dstRect.Height), c => dstRect.Contains(c) && IsValidLandingCell(map, c, dstRect, reserved), out result);
-        }
-
-        public static void ApplyShiftSlowdown(Pawn pawn, int durationTicks, HediffDef hediffDef = null)
-        {
-            if (pawn == null || pawn.Dead || durationTicks <= 0 || hediffDef == null)
+            if (pawn == null || pawn.Dead || hediffDef == null || severity <= 0f || durationTicks <= 0)
             {
                 return;
             }
-            Hediff hediff = HediffMaker.MakeHediff(hediffDef, pawn);
-            HediffComp_Disappears comp = hediff.TryGetComp<HediffComp_Disappears>();
-            if (comp != null)
+            Hediff hediffCur = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+            if (hediffCur != null)
             {
-                comp.ticksToDisappear = durationTicks;
+                hediffCur.Severity += severity;
+                HediffComp_Disappears existingComp = hediffCur.TryGetComp<HediffComp_Disappears>();
+                if (existingComp != null)
+                {
+                    existingComp.ticksToDisappear = Mathf.Max(existingComp.ticksToDisappear, durationTicks);
+                }
             }
-            pawn.health.AddHediff(hediff);
+            else
+            {
+                Hediff hediffNew = HediffMaker.MakeHediff(hediffDef, pawn);
+                hediffNew.Severity = severity;
+                HediffComp_Disappears comp = hediffNew.TryGetComp<HediffComp_Disappears>();
+                if (comp != null)
+                {
+                    comp.ticksToDisappear = durationTicks;
+                }
+                pawn.health.AddHediff(hediffNew);
+            }
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -641,7 +666,6 @@ namespace AnomaliesExpected
             Scribe_Values.Look(ref tickNewState, "tickNewState", -1);
             Scribe_Values.Look(ref isWasForbidden, "isWasForbidden", false);
             Scribe_Collections.Look(ref activeShiftingPawns, "activeShiftingPawns", LookMode.Deep);
-
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (activeShiftingPawns == null)

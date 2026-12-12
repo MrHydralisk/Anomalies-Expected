@@ -1100,20 +1100,43 @@
 		<label>spatial inertia</label>
 		<description>Residual spatial distortion anchors this creature in place, heavily slowing its movement until the structure finishes shifting.</description>
 		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.94, 0.84, 0.8)</defaultLabelColor>
+		<maxSeverity>1.0</maxSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>480</disappearsAfterTicks>
+				<disappearsAfterTicks>2500</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 		</comps>
 		<stages>
 			<li>
-				<capMods>
-					<li>
-						<capacity>Moving</capacity>
-						<postFactor>0.25</postFactor>
-					</li>
-				</capMods>
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statFactors>
+					<MoveSpeed>0.25</MoveSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>AE_RubikTunnelingInstability</defName>
+		<label>spatial instability</label>
+		<description>Passing directly through solid matter has destabilized this creature's cellular structure, increasing incoming damage.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.94, 0.84, 0.8)</defaultLabelColor>
+		<maxSeverity>2.0</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>2500</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statOffsets>
+					<IncomingDamageFactor>2.0</IncomingDamageFactor>
+				</statOffsets>
 			</li>
 		</stages>
 	</HediffDef>

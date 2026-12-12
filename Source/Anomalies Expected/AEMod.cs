@@ -6,7 +6,10 @@ namespace AnomaliesExpected
 {
     public class AEMod : Mod
     {
-        public static AESettings Settings { get; private set; }
+        public static AESettings Settings
+        {
+            get; private set;
+        }
 
         private float prevHeight = float.MaxValue;
         private Vector2 scrollPos;

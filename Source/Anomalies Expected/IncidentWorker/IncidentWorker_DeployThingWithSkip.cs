@@ -23,7 +23,8 @@ namespace AnomaliesExpected
             IntVec3 intVec = DropCellFinder.RandomDropSpot(map);
             foreach (Thing thing in things)
             {
-                bool isPlaced = GenPlace.TryPlaceThing(thing, intVec, map, ThingPlaceMode.Near, null); if (isPlaced)
+                bool isPlaced = GenPlace.TryPlaceThing(thing, intVec, map, ThingPlaceMode.Near, null);
+                if (isPlaced)
                 {
                     TargetInfo targetInfo = new TargetInfo(thing.Position, thing.Map);
                     SoundDefOf.Psycast_Skip_Entry.PlayOneShot(targetInfo);

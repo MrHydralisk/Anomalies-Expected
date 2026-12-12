@@ -1088,7 +1088,16 @@
 				<tickPerShift>480</tickPerShift>
 				<tickPerActivation>960</tickPerActivation>
 				<tickPerDeactivation>240</tickPerDeactivation>
+				
+				<countTilesOnlyAfter>10</countTilesOnlyAfter>
+				<damagePerTileMult>0.15</damagePerTileMult>
+				<damageDownedMult>0.25</damageDownedMult>
+				<damagePawnCollisionMult>0.5</damagePawnCollisionMult>
+				<damageBorderCollisionMult>0.2</damageBorderCollisionMult>
+				
+				<hediffDurationPerDistance>5000</hediffDurationPerDistance>
 				<slowdownHediffDef>AE_RubikShiftSlowdown</slowdownHediffDef>
+				<tunnelingHediffDef>AE_RubikTunnelingInstability</tunnelingHediffDef>
 			</li>
 			<li Class="CompProperties_Studiable">
 				<frequencyTicks>120000</frequencyTicks>
