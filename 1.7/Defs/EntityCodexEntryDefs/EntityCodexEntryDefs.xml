@@ -386,4 +386,24 @@
 		</modExtensions>
 	</EntityCodexEntryDef>
 
+	<EntityCodexEntryDef>
+		<defName>AE_EntityCodexEntry_RubikCube</defName>
+		<label>rubik's cube</label>
+		<category>Basic</category>
+		<uiIconPath>UI/CodexEntries/AE_RubikCube</uiIconPath>
+		<useDescriptionFrom>AE_RubikCube</useDescriptionFrom>
+		<linkedThings>
+			<li>AE_RubikCube</li>
+		</linkedThings>
+		<provocationIncidents>
+			<li>AE_IncidentDef_RubikCubeSpawn</li>
+		</provocationIncidents>
+		<orderInCategory>1300</orderInCategory>
+		<modExtensions>
+			<li Class="AnomaliesExpected.EntityCodexEntryDefExtension">
+				<groupName>Daedatron</groupName>
+			</li>
+		</modExtensions>
+	</EntityCodexEntryDef>
+
 </Defs>

@@ -31,6 +31,7 @@ While usually I try to explain in mod description how mod content work in detail
 ![Text](/Mod%20Page/Images/Content/AEDesc16.png)
 ![Text](/Mod%20Page/Images/Content/AEDesc17.png)
 ![Text](/Mod%20Page/Images/Content/AEDesc18.png)
+![Text](/Mod%20Page/Images/Content/AEDesc19.png)
 
 Anomalies Classification:
 * Class 0 anomaly "Safe".
@@ -40,7 +41,7 @@ Anomalies Classification:
 * Class 4 anomaly "Critical".
 
 Currently available:
-* 8 Anomaly of basic category
+* 9 Anomaly of basic category
 * 9 Anomaly of advanced category
 * 1 Anomaly of ultimate category
 * 3 Mysterious cargo

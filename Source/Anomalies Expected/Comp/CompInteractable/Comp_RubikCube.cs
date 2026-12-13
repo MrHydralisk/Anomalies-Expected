@@ -79,9 +79,9 @@ namespace AnomaliesExpected
                                     float gain = (Props.activityGainOnInteraction.RandomInRange * 20) / 100f;
                                     ActivityComp.AdjustActivity(gain);
                                 }
-                                else
+                                else if (movesDone == 0)
                                 {
-                                    ActivityComp.SetActivity( 0f);
+                                    ActivityComp.SetActivity(0f);
                                     ActivityComp.EnterPassiveState();
                                 }
                                 break;
@@ -120,7 +120,7 @@ namespace AnomaliesExpected
                                 {
                                     Messages.Message("AnomaliesExpected.RubikCube.ShiftStarted".Translate(parent.Label), parent, MessageTypeDefOf.NeutralEvent);
                                 }
-                                if (Find.CurrentMap == parent.Map)
+                                if (Find.CurrentMap == parent.MapHeld)
                                 {
                                     Find.CameraDriver.shaker.DoShake(Props.startShakeRange.ClampToRange(Props.startShakeBase * curMapMult));
                                 }
@@ -129,9 +129,17 @@ namespace AnomaliesExpected
                         case RubikCubeState.Deactivating:
                             {
                                 tickNewState = tickLastState + Mathf.RoundToInt(Props.tickPerDeactivation * curMapMult);
-                                if (Find.CurrentMap == parent.Map)
+                                if (Find.CurrentMap == parent.MapHeld)
                                 {
                                     Find.CameraDriver.shaker.DoShake(Props.endShakeRange.ClampToRange(Props.endShakeBase * curMapMult));
+                                }
+                                if (nextMove == -2)
+                                {
+                                    StudyUnlocks.UnlockStudyNoteManual(1);
+                                }
+                                else
+                                {
+                                    StudyUnlocks.UnlockStudyNoteManual(0);
                                 }
                                 break;
                             }
@@ -145,11 +153,16 @@ namespace AnomaliesExpected
 
         public List<ShiftingPawnEntry> activeShiftingPawns = new List<ShiftingPawnEntry>();
 
+        protected CompAEStudyUnlocks StudyUnlocks => studyUnlocksCached ?? (studyUnlocksCached = parent.TryGetComp<CompAEStudyUnlocks>());
+        private CompAEStudyUnlocks studyUnlocksCached;
+
+        public override bool HideInteraction => (StudyUnlocks?.NextIndex ?? 1) < 1;
+
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             Facelets.Clear();
-            IntVec3 mapSize = parent.Map.Size;
+            IntVec3 mapSize = parent.MapHeld.Size;
             mapMult = mapSize.ToVector2() / 250;
             int secWidth = mapSize.x / 3;
             int secHeight = mapSize.z / 3;
@@ -176,10 +189,23 @@ namespace AnomaliesExpected
             }
         }
 
+        public override AcceptanceReport CanInteract(Pawn activateBy = null, bool checkOptionalItems = true)
+        {
+            if (State != RubikCubeState.Passive || nextMove == -2)
+            {
+                return "AnomaliesExpected.RubikCube.CannotChangeWhileActive".Translate();
+            }
+            return base.CanInteract(activateBy, checkOptionalItems);
+        }
+
         protected override void OnInteracted(Pawn caster)
         {
             movesDone++;
             State = RubikCubeState.Activating;
+            if (caster?.needs?.joy != null)
+            {
+                caster.needs.joy.GainJoy(1, JoyKindDefOfLocal.AE_AnomalousCuriosity);
+            }
         }
 
         public override bool DontDrawParent()
@@ -192,7 +218,8 @@ namespace AnomaliesExpected
             base.DrawAt(drawLoc, flip);
             if (State != RubikCubeState.Passive)
             {
-                if (parent.Map == null || parent.Map != Find.CurrentMap)
+                Map map = parent.MapHeld;
+                if (map == null || map != Find.CurrentMap)
                 {
                     return;
                 }
@@ -205,7 +232,7 @@ namespace AnomaliesExpected
                     float angle = percent * Mathf.PI * 0.5f;
                     float cos = Mathf.Cos(angle);
                     float sin = Mathf.Sin(angle);
-                    IntVec3 mapSize = parent.Map.Size;
+                    IntVec3 mapSize = map.Size;
                     float axisLen = isHorizontalShift ? mapSize.x : mapSize.z;
                     float halfExpand = 0.5f * axisLen * (cos + sin - 1f);
                     float edgeMin = -halfExpand;
@@ -304,7 +331,7 @@ namespace AnomaliesExpected
             {
                 lineWidth = 0f;
             }
-            if (State != RubikCubeState.Passive && parent.Spawned && !parent.IsForbidden(Faction.OfPlayer))
+            if ((State != RubikCubeState.Passive || nextMove == -2) && parent.Spawned && !parent.IsForbidden(Faction.OfPlayer))
             {
                 parent.SetForbidden(true, warnOnFail: false);
             }
@@ -364,6 +391,10 @@ namespace AnomaliesExpected
                         bool isWallSkip = (entry.destCell - pawn.Position).LengthHorizontalSquared > 2f;
                         pawn.Position = entry.destCell;
                         pawn.Notify_Teleported(endCurrentJob: true, resetTweenedPos: isWallSkip);
+                        if (isWallSkip)
+                        {
+                            FleckMaker.ThrowDustPuff(pawn.Position.ToVector3Shifted(), map, 1f);
+                        }
                     }
                     pawn.pather?.StopDead();
                     pawn.GetLord()?.CurLordToil?.UpdateAllDuties();
@@ -384,6 +415,7 @@ namespace AnomaliesExpected
                         }
                         DamageInfo damageInfo = new DamageInfo(DamageDefOf.Crush, dmg * dmgMult * (pawn.Downed ? Props.damageDownedMult : 1), angle: impactAngle, instigator: parent);
                         damageInfo.SetBodyRegion(BodyPartHeight.Undefined, BodyPartDepth.Outside);
+                        damageInfo.SetAllowDamagePropagation(true, new IntRange(2, 3));
                         pawn.TakeDamage(damageInfo);
                         isAppliedDmg = true;
                     }
@@ -417,7 +449,8 @@ namespace AnomaliesExpected
         public override void PostDrawExtraSelectionOverlays()
         {
             base.PostDrawExtraSelectionOverlays();
-            if (parent.Map == null || parent.Map != Find.CurrentMap || State != RubikCubeState.Passive)
+            Map map = parent.MapHeld;
+            if (map == null || map != Find.CurrentMap || State != RubikCubeState.Passive)
             {
                 return;
             }
@@ -443,15 +476,9 @@ namespace AnomaliesExpected
                     }
                 case (RubikCubeState.Deactivating):
                     {
-                        if (Find.Selector.IsSelected(parent))
-                        {
-                            lineWidth = width;
-                        }
-                        else
-                        {
-                            width *= Mathf.Clamp01((tickNewState - Find.TickManager.TicksGame) / TicksBetweenStates) * 2f;
-                            lineWidth = Mathf.Min(lineWidth, width);
-                        }
+                        float minWidth = Find.Selector.IsSelected(parent) ? width : 0f;
+                        width *= Mathf.Clamp01((tickNewState - Find.TickManager.TicksGame) / TicksBetweenStates) * 2f;
+                        lineWidth = Mathf.Max(minWidth, Mathf.Min(lineWidth, width));
                         break;
                     }
             }
@@ -669,34 +696,37 @@ namespace AnomaliesExpected
                 }
                 yield return gizmo;
             }
-            Command_Action selectMoveGizmo = new Command_Action
+            if (StudyUnlocks.isStudyNoteManualUnlocked(0))
             {
-                defaultLabel = "AnomaliesExpected.RubikCube.SelectMove".Translate(TranslateMove(nextMove)),
-                defaultDesc = "AnomaliesExpected.RubikCube.SelectMoveDesc".Translate(parent.Label, TranslateMove(nextMove)),
-                icon = ContentFinder<Texture2D>.Get("UI/Designators/Tame"),
-                action = delegate
+                Command_Action selectMoveGizmo = new Command_Action
                 {
-                    List<FloatMenuOption> options = new List<FloatMenuOption>();
-                    for (int i = 0; i < RubikMoves.Count; i++)
+                    defaultLabel = "AnomaliesExpected.RubikCube.SelectMove".Translate(TranslateMove(nextMove)),
+                    defaultDesc = "AnomaliesExpected.RubikCube.SelectMoveDesc".Translate(parent.Label, TranslateMove(nextMove)),
+                    icon = ContentFinder<Texture2D>.Get("UI/Designators/Tame"),
+                    action = delegate
                     {
-                        int index = i;
-                        options.Add(new FloatMenuOption(TranslateMove(index), () =>
+                        List<FloatMenuOption> options = new List<FloatMenuOption>();
+                        for (int i = 0; i < RubikMoves.Count; i++)
                         {
-                            nextMove = index;
+                            int index = i;
+                            options.Add(new FloatMenuOption(TranslateMove(index), () =>
+                            {
+                                nextMove = index;
+                            }));
+                        }
+                        options.Add(new FloatMenuOption(TranslateMove(-1), () =>
+                        {
+                            nextMove = -1;
                         }));
+                        Find.WindowStack.Add(new FloatMenu(options));
                     }
-                    options.Add(new FloatMenuOption(TranslateMove(-1), () =>
-                    {
-                        nextMove = -1;
-                    }));
-                    Find.WindowStack.Add(new FloatMenu(options));
+                };
+                if (State != RubikCubeState.Passive || nextMove == -2)
+                {
+                    selectMoveGizmo.Disable("AnomaliesExpected.RubikCube.CannotChangeWhileActive".Translate());
                 }
-            };
-            if (State != RubikCubeState.Passive || nextMove == -2)
-            {
-                selectMoveGizmo.Disable("AnomaliesExpected.RubikCube.CannotChangeWhileActive".Translate());
+                yield return selectMoveGizmo;
             }
-            yield return selectMoveGizmo;
             if (DebugSettings.ShowDevGizmos)
             {
                 yield return new Command_Action
@@ -721,6 +751,7 @@ namespace AnomaliesExpected
             nextMove = -2;
             movesDone = Mathf.Max(movesDone, 1);
             tickNewState = Find.TickManager.TicksGame + Props.tickPerActivity.RandomInRange;
+            parent.SetForbidden(true, warnOnFail: false);
         }
 
         public void OnPassive()
@@ -729,7 +760,7 @@ namespace AnomaliesExpected
 
         public bool ShouldGoPassive()
         {
-            return State == RubikCubeState.Passive;
+            return State == RubikCubeState.Passive && nextMove != -2;
         }
 
         public bool CanBeSuppressed()
@@ -750,7 +781,7 @@ namespace AnomaliesExpected
         public override string CompInspectStringExtra()
         {
             List<string> inspectStrings = new List<string>();
-            if (movesDone > 0)
+            if (StudyUnlocks.isStudyNoteManualUnlocked(1) && movesDone > 0)
             {
                 inspectStrings.Add("AnomaliesExpected.RubikCube.InspectString.StoredTension".Translate(movesDone));
             }
@@ -767,6 +798,7 @@ namespace AnomaliesExpected
             Scribe_Values.Look(ref nextMove, "nextMove", -1);
             Scribe_Values.Look(ref tickLastState, "tickLastState", -1);
             Scribe_Values.Look(ref tickNewState, "tickNewState", -1);
+            Scribe_Values.Look(ref lineWidth, "lineWidth", 0);
             Scribe_Values.Look(ref isWasForbidden, "isWasForbidden", false);
             Scribe_Collections.Look(ref activeShiftingPawns, "activeShiftingPawns", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -775,7 +807,7 @@ namespace AnomaliesExpected
                 {
                     activeShiftingPawns = [];
                 }
-                curMove = Mathf.Clamp(curMove, 0, RubikMoves.Count);
+                curMove = Mathf.Clamp(curMove, 0, RubikMoves.Count - 1);
             }
         }
     }

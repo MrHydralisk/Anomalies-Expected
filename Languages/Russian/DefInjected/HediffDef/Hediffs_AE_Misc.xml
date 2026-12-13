@@ -71,5 +71,13 @@
 	
 	<Hediff_AESpeedometerFragment.label>осколок спидометра</Hediff_AESpeedometerFragment.label>
 	<Hediff_AESpeedometerFragment.description>Оставшиеся фрагменты имплантированного Спидометра, внедрённые в тело носителя и периодически ускоряющие и замедляющие все биологические процессы. Ввиду нестабильности осколки самопроизвольно и непредсказуемо переключаются между ускоренным и замедленным состояниями. Будучи отрезанным от нормального течения времени, носитель больше не стареет и не страдает от катастрофического выброса энергии.</Hediff_AESpeedometerFragment.description>
-  
+	
+	
+
+	<AE_RubikShiftSlowdown.label>пространственная инерция</AE_RubikShiftSlowdown.label>
+	<AE_RubikShiftSlowdown.description>Остаточное пространственное искажение удерживает это существо на месте, значительно замедляя его передвижение.</AE_RubikShiftSlowdown.description>
+
+	<AE_RubikTunnelingInstability.label>пространственная нестабильность</AE_RubikTunnelingInstability.label>
+	<AE_RubikTunnelingInstability.description>Прохождение непосредственно сквозь твёрдую материю дестабилизировало клеточную структуру этого существа, увеличивая получаемый урон.</AE_RubikTunnelingInstability.description>
+
 </LanguageData>

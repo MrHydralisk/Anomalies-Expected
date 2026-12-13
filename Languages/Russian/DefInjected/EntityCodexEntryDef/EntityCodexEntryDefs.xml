@@ -44,4 +44,7 @@
 	<AE_EntityCodexEntry_Watcher.label>наблюдатель</AE_EntityCodexEntry_Watcher.label>
 	<AE_EntityCodexEntry_Watcher.modExtensions.0.groupName>Ховала</AE_EntityCodexEntry_Watcher.modExtensions.0.groupName>
 
+	<AE_EntityCodexEntry_RubikCube.label>кубик Рубика</AE_EntityCodexEntry_RubikCube.label>
+	<AE_EntityCodexEntry_RubikCube.modExtensions.0.groupName>Дедатрон</AE_EntityCodexEntry_RubikCube.modExtensions.0.groupName>
+  
 </LanguageData>

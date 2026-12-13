@@ -1025,8 +1025,12 @@
 	<ThingDef>
 		<defName>AE_RubikCube</defName>
 		<label>rubik's cube</label>
-		<description>A cube that fits snugly in the hand. Golden in color, it is always invitingly warm to the touch, like a trusted pet or a hug from a good friend. Those that look closely are rewarded for their attention by the delightful way light plays across its welcoming surface.\n\nThe cube seems impervious to most damage.</description>
+		<description>A palm-sized, multi-segmented cube covered in brightly colored square tiles. It looks like an ordinary puzzle toy.</description>
 		<thingClass>ThingWithComps</thingClass>
+		<graphicData>
+			<graphicClass>Graphic_Single</graphicClass>
+			<texPath>Things/Item/Special/AE_RubikCube</texPath>
+		</graphicData>
 		<category>Item</category>
 		<genericMarketSellable>false</genericMarketSellable>
 		<drawerType>MapMeshAndRealTime</drawerType>
@@ -1040,10 +1044,6 @@
 		<alwaysHaulable>true</alwaysHaulable>
 		<drawGUIOverlay>true</drawGUIOverlay>
 		<pathCost>14</pathCost>
-		<graphicData>
-			<graphicClass>Graphic_Single</graphicClass>
-			<texPath>Things/Item/Special/AE_RubikCube</texPath>
-		</graphicData>
 		<statBases>
 			<Mass>1</Mass>
 			<Beauty>400</Beauty>
@@ -1051,11 +1051,8 @@
 			<MarketValue>1200</MarketValue>
 		</statBases>
 		<thingCategories>
-			<li>ItemsMisc</li>
+			<li>ItemsAnomalies</li>
 		</thingCategories>
-		<inspectorTabs>
-			<li>ITab_StudyNotes</li>
-		</inspectorTabs>
 		<hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
 		<allowedArchonexusCount>1</allowedArchonexusCount>
 		<comps>
@@ -1065,17 +1062,17 @@
 
 				<activeTicks>1</activeTicks>
 				<ticksToActivate>500</ticksToActivate>
-				<activateTexPath>UI/Commands/DeactivateGoldenCube</activateTexPath>
+				<activateTexPath>UI/Buttons/MakeDefault</activateTexPath>
         
-				<activateLabelString>Deactivate golden cube</activateLabelString>
-				<activateDescString>Destroy the golden cube, breaking its psychic hold. This will cause any cube-interested people to enter a temporary berserk rage. If they're in a caravan, they will be permanently lost.\n\nRequires 1 shard.</activateDescString>
-				<guiLabelString>Choose who should deactivate this.</guiLabelString>
-				<jobString>deactivate</jobString>
-				<activatingStringPending>deactivating {0}</activatingStringPending>
-				<activatingString>deactivating {0}: {1}s</activatingString>
+				<activateLabelString>Rotate</activateLabelString>
+				<activateDescString>Will rotate one layer of the Rubik's cube.</activateDescString>
+				<guiLabelString>Choose who should rotate this.</guiLabelString>
+				<jobString>rotate</jobString>
+				<activatingStringPending>rotating {0}</activatingStringPending>
+				<activatingString>rotating {0}: {1}s</activatingString>
 
 				<fleckOnUsed>PsycastAreaEffect</fleckOnUsed>
-				<fleckOnUsedScale>10</fleckOnUsedScale>
+				<fleckOnUsedScale>3</fleckOnUsedScale>
 				<soundActivate>PsychicAnimalPulserCast</soundActivate>
 
 				<targetingParameters>
@@ -1109,19 +1106,42 @@
 				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
 				<showToggleGizmo>true</showToggleGizmo>
 			</li>
-			<li Class="CompProperties_StudyUnlocks">
+			<li Class="AnomaliesExpected.CompProperties_AEStudyUnlocks">
+				<compClass>AnomaliesExpected.CompAEStudyUnlocks</compClass>
 				<studyNotes>
-					<li>
-						<threshold>4</threshold>
-						<label>Golden cube study progress</label>
-						<text>{PAWN_nameDef}'s investigation of the golden cube has revealed more. It is able to psychically influence anyone who interacts with it. Those under the cube's influence will experience extreme withdrawal if they're separated from it.\n\n{PAWN_nameDef} thinks that there may be a way to deactivate the cube, but {PAWN_pronoun} will need to study it further.</text>
+					<li Class="AnomaliesExpected.AEStudyNote">
+						<AnomalyDesc>A palm-sized, multi-segmented cube covered in brightly colored square tiles. Despite the complete absence of internal axles, springs, or visible seams between its 26 outer segments, its layers rotate effortlessly.\n\nClassified as Class-0 (Safe) anomaly.</AnomalyDesc>
+						<threshold>0.01</threshold>
+						<label>#1/2 Rubik's cube study report</label>
+						<text>Structural Examination of Rubik's Cube\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nPhysical and structural evaluation of the multi-segmented Rubik's Cube was conducted to determine its composition and internal mechanics. The object proved completely indestructible. Classified as Class-0 (Safe), controlled rotational testing is recommended to observe potential operational effects.\n\nObservations:\nSubject was presented with the cube and instructed to examine its exterior surface.\n{PAWN_nameDef} confirmed the object possesses 26 visible exterior segments arranged in a 3x3x3 configuration.\nSubject attempted to wedge a steel scalpel between two adjacent colored tiles to inspect the interior core. The blade failed to penetrate the boundary seam, leaving no scratch or deformation on the surface.\n{PAWN_nameDef} subjected the object to high-temperature exposure and hydraulic compression. The cube remained cool to the touch immediately afterward with no visible structural damage.\n\nOutcome:\nThroughout physical stress testing, the object displayed no hostile reaction.\nScans failed to penetrate the exterior shell.\n\nDiscussion:\nThe object replicates a classic rotational puzzle cube while possessing unexplained durability.\nTemporary Rubik's Cube has been classified as Class-0 (Safe) anomaly.\n\nRecommendations:\nControlled tests involving deliberate layer turns should be conducted in order to observe its effects.</text>
+						<ThreatClass>0</ThreatClass>
+						<isSyncWithDB>true</isSyncWithDB>
 					</li>
-					<li>
-						<thresholdRange>24~40</thresholdRange>
-						<label>Golden cube study complete</label>
-						<text>{PAWN_nameDef}'s investigation of the golden cube has revealed that it can be deactivated using an archotech shard. Doing so will destroy the cube, breaking its psychic hold over your colonists.\n\nHowever, the psychic whiplash from the cube's destruction will send any cube-interested people into a berserk rage. Those in caravans will abandon your colony entirely.\n\nSelect the golden cube to deactivate it.</text>
+					<li Class="AnomaliesExpected.AEStudyNote">
+						<AnomalyLabel>R.U.B.I.K.</AnomalyLabel>
+						<AnomalyDesc>A palm-sized multidimensional key in the shape of a multi-segmented cube covered in brightly colored square tiles. When one of its layers is rotated ninety degrees, an entire sector is dragged along the axis of rotation resembling a Rubik's Cube move, sliding creatures across the ground and forcing them through solid obstacles.\n\nAll affected subjects accumulate spatial inertia upon passing small obstacles and spatial instability upon passing through impenetrable obstacles.\n\nMultiple manual rotations can trigger a backlash in the form of autonomous self-rotations.\n\nClassified as Class-1 (Caution) anomaly.</AnomalyDesc>
+						<threshold>12</threshold>
+						<label>#2/2 Rubik's cube study report</label>
+						<text>Theory Regarding Rubik's Cube\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nSpecific rotational sequences revealed encoded archotech glyphs identifying the Rubik's Cube as the Rotational Unit Boundary Interface Key (R.U.B.I.K.). Theoretical modeling indicates the object functions as a control terminal for a colossal extraplanar megastructure whose rotating segments intersect our dimension, periodically self-correcting accumulated alignment errors.\n\nOutcome:\nExecuting specific sequences of layer rotations caused encoded text glyphs to manifest along the seams, indicating that the object's designation is an acronym.\n\nDiscussion:\nAnalysis of projections generated across various rotations revealed that none accurately mirrored the local terrain being shiftedc. Instead, every projection maintained a uniform cubic geometry, indicating a connection to an external structure.\nCombining the text fragments extracted across multiple rotational sequences uncovered a deeper designation behind the name Rubik's Cube.\n\nHypothesis:\n{PAWN_nameDef} has proposed a hypothesis regarding the origins of R.U.B.I.K. Based on partially decoded archotech glyphs displayed when rotating its layers in a specific sequence, the object's true designation is Rotational Unit Boundary Interface Key, developed by an archotech intelligence as a control terminal for enormous megastructures. It serves to rearrange segments of such constructs located beyond our plane of existence. The regional shifts experienced locally are projections of a massive structure piercing our dimension. Because our manual alterations to this structe mostly invalid, structural errors accumulate until the key autonomously rearranges the segments to restore a stable configuration. While the exact number of these constructs remains unknown, evidence indicates this megastructure is not unique.\n\nRecommendations:\nControlled Use: Utilizing R.U.B.I.K. remains advantageous for both tactical displacement and personnel recreation, provided strict protocols are enforced to evacuate all personnel from the affected grid sector prior to each rotation.</text>
+						<ThreatClass>1</ThreatClass>
+						<isSyncWithDB>true</isSyncWithDB>
 					</li>
 				</studyNotes>
+				<studyNotesManualUnlockable>
+					<li Class="AnomaliesExpected.AEStudyNote">
+						<AnomalyDesc>A palm-sized, multi-segmented cube covered in brightly colored square tiles. When one of its layers is rotated ninety degrees, an entire sector is dragged along the axis of rotation resembling a Rubik's Cube move, sliding creatures across the ground and forcing them through solid obstacles.\n\nAll affected subjects accumulate spatial inertia upon passing small obstacles and spatial instability upon passing through impenetrable obstacles.\n\nClassified as Class-1 (Caution) anomaly.</AnomalyDesc>
+						<threshold>0.05</threshold>
+						<label>Spatial Displacement incident report</label>
+						<text>Regional Spatial Displacement Event\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nDeliberate rotation of a single layer on the Rubik's Cube induced a large-scale spatial displacement across the surrounding territory. A cubic projection swept across a corresponding sector band, dragging creatures along its edge and forcing them through solid barriers while imparting strong recreational satisfaction to the operator. Reclassified as Class-1 (Caution), tactical and recreational utilization protocols are recommended.\n\nObservations:\nSubject was instructed to perform a deliberate ninety-degree clockwise rotation of the object's upper layer.\nImmediately upon completing the turn, outdoor cameras pointed to the north recorded a cubic projection of the surrounding region rotating around an external axis.\nCreatures were caught by the sweeping edge and pushed in its direction of travel, passing directly through solid objects.\nTesting was abruptly halted.\n\nOutcome:\nThe shifted sector dimensions corresponded to a single row of a 3x3 grid mapped over the facility's surrounding territory, aligned precisely with {PAWN_nameDef}'s rotation of the Rubik's Cube.\nMultiple affected creatures were transferred to the medical facility for clinical evaluation.\n{PAWN_nameDef} reported experiencing intense recreational satisfaction while manipulating the Rubik's Cube.\n\nMedical Report:\nCreature #1 sustained lower-limb passage through multiple small obstructions along its trajectory, resulting in severely reduced locomotion velocity. This condition has been designated as spatial inertia.\nCreature #2 underwent full-body passage through solid obstacles along its trajectory, resulting in measurable cellular structure destabilization. This condition has been designated as spatial instability.\nCreature #3 was dragged across a long distance before colliding with a solid wall, sustaining only minor exterior blunt trauma.\nHuman personnel caught within the projection exhibited retrograde amnesia regarding the transit event and displayed transient disorientation.\nSubject's biological parameters remained entirely within normal baseline ranges.\n\nDiscussion:\nThe object's rotations directly manipulate the surrounding region. Rather than merely rotating its miniature segments, each ninety-degree turn forces a projection of the corresponding local territory slice to slide across the terrain.\nIts spatial precision can be utilized to secure tactical advantages over adversaries, while its potent recreational value should not be overlooked.\nDue to its effects being triggered exclusively through manual manipulation, Rubik's Cube has been reclassified as Class-1 (Caution) anomaly.\n\nRecommendations:\nPotential tactical and recreational applications of manual rotations of Rubik's Cube should be evaluated and integrated into operational protocols.</text>
+						<ThreatClass>1</ThreatClass>
+					</li>
+					<li Class="AnomaliesExpected.AEStudyNote">
+						<AnomalyDesc>A palm-sized, multi-segmented cube covered in brightly colored square tiles. When one of its layers is rotated ninety degrees, an entire sector is dragged along the axis of rotation resembling a Rubik's Cube move, sliding creatures across the ground and forcing them through solid obstacles.\n\nAll affected subjects accumulate spatial inertia upon passing small obstacles and spatial instability upon passing through impenetrable obstacles.\n\nMultiple manual rotations can trigger a backlash in the form of autonomous self-rotations.\n\nClassified as Class-1 (Caution) anomaly.</AnomalyDesc>
+						<threshold>0.1</threshold>
+						<label>Automatic Rotation incident report</label>
+						<text>Automatic Rotation Event\n\nSubject: {PAWN_nameDef}\n\nAbstract:\nFollowing a routine manual turn, the Rubik's Cube initiated a series of autonomous rotations, triggering repeated regional spatial displacements. Analysis confirmed the number of self-rotations matched the cumulative total of prior manual interactions. Tracking manual operations and establishing evacuation protocols for recalibration events are recommended.\n\nObservations:\nFollowing a standard manual rotation of the Rubik's Cube, the object began rotating multiple times on its own, repeatedly triggering the regional spatial displacement effect.\nAfter a brief sequence, the Rubik's Cube ceased movement and returned to a passive state.\n\nOutcome:\nThe number of autonomous rotations executed by the cube equaled the exact number of manual rotations performed upon it prior to the event.\n{PAWN_nameDef} reported performing no irregular actions during the interaction.\n\nDiscussion:\nThe object demonstrates an autonomous recalibration response after accumulating multiple manual rotations, realigning itself according to an unknown internal pattern.\nBecause these autonomous sequences occur strictly as a delayed consequence of manual interactions, its current classification as a Class-1 (Caution) anomaly remains unchanged.\n\nRecommendations:\nProtocols to evacuate personnel and assets from active grid bands during self-recalibration events must be established, alongside strict logging of all manual operations performed on the object.</text>
+					</li>
+				</studyNotesManualUnlockable>
 			</li>
 			<li Class="CompProperties_Forbiddable"/>
 			<li Class="CompProperties_Activity">
@@ -1133,12 +1153,15 @@
 				<activityResearchFactorCurve>
 					<points>
 						<li>0, 0.5</li>
-						<li>0.5, 1</li>
-						<li>0.99, 2</li>
+						<li>0.4, 1</li>
+						<li>0.8, 1.5</li>
 					</points>
 				</activityResearchFactorCurve>
 			</li>
 		</comps>
+		<inspectorTabs>
+			<li>ITab_StudyNotes</li>
+		</inspectorTabs>
 	</ThingDef>
   
 </Defs>

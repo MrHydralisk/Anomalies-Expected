@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+	<AnomaliesExpected.RubikCube.Move.-2>Random</AnomaliesExpected.RubikCube.Move.-2>
 	<AnomaliesExpected.RubikCube.Move.-1>Random</AnomaliesExpected.RubikCube.Move.-1>
 	<AnomaliesExpected.RubikCube.Move.0>U</AnomaliesExpected.RubikCube.Move.0>
 	<AnomaliesExpected.RubikCube.Move.1>U'</AnomaliesExpected.RubikCube.Move.1>

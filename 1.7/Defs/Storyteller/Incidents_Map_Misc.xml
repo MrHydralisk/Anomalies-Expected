@@ -696,5 +696,34 @@
 			</li>
 		</modExtensions>
 	</IncidentDef>
+	
+	
+  
+	<IncidentDef>
+		<defName>AE_IncidentDef_RubikCubeSpawn</defName>
+		<label>rubik's cube</label>
+		<category>Misc</category>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>AnomaliesExpected.IncidentWorker_DeployThingWithSkip</workerClass>
+		<letterLabel>Found rubik cube</letterLabel>
+		<letterText>Your colonist noticed some object appeared nearby. At close inspection it seems like a palm-sized, multi-segmented cube covered in brightly colored square tiles. It looks like an ordinary puzzle toy.</letterText>
+		<letterDef>NeutralEvent</letterDef>
+		<earliestDay>30</earliestDay>
+		<baseChance>0.2</baseChance>
+		<requireColonistsPresent>True</requireColonistsPresent>
+		<minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+		<minRefireDays>60</minRefireDays>
+		<modExtensions>
+			<li Class="AnomaliesExpected.IncidentDefExtension">
+				<DeployableThingDefs>
+					<li>AE_RubikCube</li>
+				</DeployableThingDefs>
+				<ChanceFactorPowPerBuilding>0</ChanceFactorPowPerBuilding>
+				<FleckScale>0.46</FleckScale>
+			</li>
+		</modExtensions>
+	</IncidentDef>
 
 </Defs>

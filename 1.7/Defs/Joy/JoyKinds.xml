@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<JoyKindDef>
+		<defName>AE_AnomalousCuriosity</defName>
+		<label>anomalous curiosity</label>
+		<needsThing>true</needsThing>
+	</JoyKindDef>
+
+</Defs>

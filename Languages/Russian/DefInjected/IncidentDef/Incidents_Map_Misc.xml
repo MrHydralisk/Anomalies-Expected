@@ -114,4 +114,10 @@
 	<AE_IncidentDef_WatcherCondition.letterLabel>Под наблюдением</AE_IncidentDef_WatcherCondition.letterLabel>
 	<AE_IncidentDef_WatcherCondition.letterText>Ваш поселенец сообщает о всепроникающем чувстве тревоги, словно нечто пристально следит за каждым вашим движением.</AE_IncidentDef_WatcherCondition.letterText>
 
+
+
+	<AE_IncidentDef_RubikCubeSpawn.label>кубик Рубика</AE_IncidentDef_RubikCubeSpawn.label>
+	<AE_IncidentDef_RubikCubeSpawn.letterLabel>Найден кубик Рубика</AE_IncidentDef_RubikCubeSpawn.letterLabel>
+	<AE_IncidentDef_RubikCubeSpawn.letterText>Ваш колонист заметил неподалёку какой-то объект, появившийся из ниоткуда. При ближайшем рассмотрении он выглядит как многосегментный куб размером с ладонь, покрытый ярко окрашенными квадратными плитками. Внешне он напоминает обычную игрушку-головоломку.</AE_IncidentDef_RubikCubeSpawn.letterText>
+
 </LanguageData>

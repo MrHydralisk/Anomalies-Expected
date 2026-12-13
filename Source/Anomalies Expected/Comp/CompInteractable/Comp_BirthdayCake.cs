@@ -46,6 +46,10 @@ namespace AnomaliesExpected
         protected override void OnInteracted(Pawn caster)
         {
             CelebrateBirthday(caster);
+            if (caster?.needs?.joy != null)
+            {
+                caster.needs.joy.GainJoy(1, JoyKindDefOfLocal.AE_AnomalousCuriosity);
+            }
         }
     }
 }

@@ -1098,7 +1098,7 @@
 	<HediffDef>
 		<defName>AE_RubikShiftSlowdown</defName>
 		<label>spatial inertia</label>
-		<description>Residual spatial distortion anchors this creature in place, heavily slowing its movement until the structure finishes shifting.</description>
+		<description>Residual spatial distortion anchors this creature in place, heavily slowing its movement.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.94, 0.84, 0.8)</defaultLabelColor>
 		<maxSeverity>1.0</maxSeverity>
